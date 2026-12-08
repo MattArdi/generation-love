@@ -1,0 +1,94 @@
+{
+  "envelope_mm": [
+    248,
+    170,
+    308
+  ],
+  "volume_cm3": 137.4,
+  "module": "concept_2_solarpunk",
+  "name": "ROOTLINE",
+  "aesthetic": "Solarpunk",
+  "parts": {
+    "seed_pod": {
+      "material": "ceramic"
+    },
+    "pod_seams": {
+      "material": "gold"
+    },
+    "pv_leaves": {
+      "material": "pv_leaf"
+    },
+    "leaf_ribs": {
+      "material": "gold"
+    },
+    "pod_eye": {
+      "material": "amber"
+    },
+    "vine": {
+      "material": "verdigris"
+    },
+    "amber_nodes": {
+      "material": "amber"
+    },
+    "root_tendrils": {
+      "material": "verdigris"
+    },
+    "sprout_leaves": {
+      "material": "moss_leaf"
+    },
+    "sprout_ribs": {
+      "material": "gold"
+    },
+    "root_bulb": {
+      "material": "ceramic"
+    },
+    "root_fan": {
+      "material": "verdigris"
+    },
+    "neural_leads": {
+      "material": "lead"
+    }
+  },
+  "materials": {
+    "ceramic": {
+      "color": "#efe6d2",
+      "metalness": 0.0,
+      "roughness": 0.42
+    },
+    "verdigris": {
+      "color": "#5f9a7c",
+      "metalness": 0.55,
+      "roughness": 0.45
+    },
+    "pv_leaf": {
+      "color": "#1d4a46",
+      "metalness": 0.35,
+      "roughness": 0.18
+    },
+    "moss_leaf": {
+      "color": "#6f9a3c",
+      "metalness": 0.0,
+      "roughness": 0.6
+    },
+    "gold": {
+      "color": "#d8ad4f",
+      "metalness": 1.0,
+      "roughness": 0.28
+    },
+    "amber": {
+      "color": "#ffb347",
+      "emissive": "#ffa526",
+      "emissive_intensity": 0.4,
+      "metalness": 0.0,
+      "roughness": 0.25
+    },
+    "lead": {
+      "color": "#8fd16a",
+      "emissive": "#8fd16a",
+      "emissive_intensity": 0.45,
+      "metalness": 0.2,
+      "roughness": 0.5
+    }
+  },
+  "triangles": 206004
+}

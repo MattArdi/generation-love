@@ -1,0 +1,123 @@
+{
+  "envelope_mm": [
+    141,
+    134,
+    265
+  ],
+  "volume_cm3": 279.7,
+  "module": "concept_1_cyberpunk",
+  "name": "RONIN-9",
+  "aesthetic": "Cyberpunk",
+  "parts": {
+    "crown_housing": {
+      "material": "gunmetal"
+    },
+    "crown_brow": {
+      "material": "carbon"
+    },
+    "crown_fins": {
+      "material": "gunmetal"
+    },
+    "crown_keel": {
+      "material": "carbon"
+    },
+    "crown_jacks": {
+      "material": "copper"
+    },
+    "crown_antenna": {
+      "material": "carbon"
+    },
+    "crown_antenna_tip": {
+      "material": "neon_magenta"
+    },
+    "crown_visor": {
+      "material": "neon_magenta"
+    },
+    "crown_underglow": {
+      "material": "neon_cyan"
+    },
+    "crown_sockets": {
+      "material": "neon_magenta"
+    },
+    "segment_plates": {
+      "material": "gunmetal"
+    },
+    "segment_ridges": {
+      "material": "carbon"
+    },
+    "segment_lights": {
+      "material": "neon_cyan"
+    },
+    "segment_bolts": {
+      "material": "copper"
+    },
+    "neck_claws": {
+      "material": "carbon"
+    },
+    "spine_conduit": {
+      "material": "rubber"
+    },
+    "conduit_rings": {
+      "material": "copper"
+    },
+    "side_cables": {
+      "material": "rubber"
+    },
+    "cable_sleeves": {
+      "material": "copper"
+    },
+    "power_cell": {
+      "material": "gunmetal"
+    },
+    "power_cell_light": {
+      "material": "neon_magenta"
+    },
+    "neural_leads": {
+      "material": "lead"
+    }
+  },
+  "materials": {
+    "gunmetal": {
+      "color": "#2c3037",
+      "metalness": 0.85,
+      "roughness": 0.38
+    },
+    "carbon": {
+      "color": "#121315",
+      "metalness": 0.4,
+      "roughness": 0.55
+    },
+    "neon_magenta": {
+      "color": "#ff2bd6",
+      "emissive": "#ff2bd6",
+      "emissive_intensity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.4
+    },
+    "neon_cyan": {
+      "color": "#19e6ff",
+      "emissive": "#19e6ff",
+      "emissive_intensity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.4
+    },
+    "rubber": {
+      "color": "#1b1c1f",
+      "metalness": 0.0,
+      "roughness": 0.75
+    },
+    "copper": {
+      "color": "#b8733f",
+      "metalness": 1.0,
+      "roughness": 0.3
+    },
+    "lead": {
+      "color": "#ff2bd6",
+      "emissive": "#ff2bd6",
+      "emissive_intensity": 0.45,
+      "metalness": 0.2,
+      "roughness": 0.5
+    }
+  },
+  "triangles": 135903
+}

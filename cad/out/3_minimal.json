@@ -1,0 +1,78 @@
+{
+  "envelope_mm": [
+    130,
+    135,
+    202
+  ],
+  "volume_cm3": 38.6,
+  "module": "concept_3_minimal",
+  "name": "AXIS",
+  "aesthetic": "Clean / minimal",
+  "parts": {
+    "pebble": {
+      "material": "white"
+    },
+    "pebble_base": {
+      "material": "grey"
+    },
+    "status_light": {
+      "material": "light"
+    },
+    "band": {
+      "material": "white"
+    },
+    "pods": {
+      "material": "white"
+    },
+    "pod_bases": {
+      "material": "grey"
+    },
+    "collar": {
+      "material": "grey"
+    },
+    "collar_pads": {
+      "material": "white"
+    },
+    "terminal": {
+      "material": "white"
+    },
+    "terminal_light": {
+      "material": "light"
+    },
+    "neural_leads": {
+      "material": "lead"
+    }
+  },
+  "materials": {
+    "white": {
+      "color": "#ecebe7",
+      "metalness": 0.0,
+      "roughness": 0.36
+    },
+    "grey": {
+      "color": "#8d939b",
+      "metalness": 0.1,
+      "roughness": 0.5
+    },
+    "alu": {
+      "color": "#d7dbe0",
+      "metalness": 0.85,
+      "roughness": 0.28
+    },
+    "light": {
+      "color": "#8ccfff",
+      "emissive": "#7cc4ff",
+      "emissive_intensity": 1.6,
+      "metalness": 0.0,
+      "roughness": 0.3
+    },
+    "lead": {
+      "color": "#7cc4ff",
+      "emissive": "#7cc4ff",
+      "emissive_intensity": 0.45,
+      "metalness": 0.2,
+      "roughness": 0.5
+    }
+  },
+  "triangles": 26380
+}

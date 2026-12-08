@@ -1,0 +1,96 @@
+{
+  "envelope_mm": [
+    96,
+    86,
+    273
+  ],
+  "volume_cm3": 135.1,
+  "module": "concept_4_artdeco",
+  "name": "AURELIAN",
+  "aesthetic": "Art Deco / retro-futurist",
+  "parts": {
+    "fan_outer": {
+      "material": "brass"
+    },
+    "fan_mid": {
+      "material": "enamel"
+    },
+    "fan_inner": {
+      "material": "brass"
+    },
+    "keystone": {
+      "material": "enamel"
+    },
+    "keystone_trim": {
+      "material": "brass"
+    },
+    "valve": {
+      "material": "amber"
+    },
+    "valve_cage": {
+      "material": "brass"
+    },
+    "plates_enamel": {
+      "material": "enamel"
+    },
+    "plates_brass": {
+      "material": "brass"
+    },
+    "plates_jade": {
+      "material": "jade"
+    },
+    "rivets": {
+      "material": "brass"
+    },
+    "speed_lines": {
+      "material": "brass"
+    },
+    "speed_line_terminals": {
+      "material": "brass"
+    },
+    "base_fan_outer": {
+      "material": "brass"
+    },
+    "base_fan_inner": {
+      "material": "enamel"
+    },
+    "base_jewel": {
+      "material": "jade"
+    },
+    "neural_leads": {
+      "material": "lead"
+    }
+  },
+  "materials": {
+    "brass": {
+      "color": "#c9a33a",
+      "metalness": 1.0,
+      "roughness": 0.26
+    },
+    "enamel": {
+      "color": "#0e0e11",
+      "metalness": 0.2,
+      "roughness": 0.12
+    },
+    "jade": {
+      "color": "#1f7a62",
+      "metalness": 0.1,
+      "roughness": 0.15
+    },
+    "amber": {
+      "color": "#ffb02e",
+      "emissive": "#ff9a1f",
+      "emissive_intensity": 0.55,
+      "metalness": 0.0,
+      "roughness": 0.2
+    },
+    "lead": {
+      "color": "#ffb02e",
+      "emissive": "#ffb02e",
+      "emissive_intensity": 0.45,
+      "metalness": 0.2,
+      "roughness": 0.5
+    }
+  },
+  "triangles": 83954
+}

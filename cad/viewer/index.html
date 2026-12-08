@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spine Attachment Concepts</title>
+<meta name="claude:search" content="Interactive 3D viewer for four CAD concepts of a wearable spine and brain-stem attachment: cyberpunk, solarpunk, clean minimal and Art Deco. Orbit each model on a ghost head, neck and cervical spine, switch views, toggle the body and neural leads, and read materials and dimensions. Looks like a product design review turntable or a cyberware concept sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE design review: four concepts presented like a studio turntable, calm and exact
+   IDEA the review stand: one live model on a lit stage, its spec card beside it
+   PICTURE the orbitable 3D model on a ghost body, stage tinted per concept
+   COLOUR white or near-black page, ink, each concept's own accent and stage tone
+   TYPE Archivo 800 for names, Inter for text
+   LAYOUT laptop: tabs over stage (60%) with spec card right, compare strip below; phone: title, stage, tabs, card */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0f11);--ink:light-dark(#15171a,#ecedef);--mute:light-dark(#5b6068,#9aa0a8);--line:light-dark(#e3e4e7,#24272c);--panel:light-dark(#f6f6f7,#16181b);--acc:#ff2bd6;--stage:#0c0a12}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1320px;margin:0 auto}
+h1{font:800 clamp(30px,4vw,46px)/1.05 Archivo,Inter,sans-serif;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0;color:var(--mute);max-width:70ch}
+.main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);align-items:start}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.tab{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:left;cursor:pointer;min-height:56px;display:grid;gap:1px}
+.tab b{font:800 17px/1.15 Archivo,Inter,sans-serif}
+.tab span{font-size:13px;color:var(--mute)}
+.tab:hover{border-color:var(--mute)}
+.tab[aria-selected=true]{border-color:var(--c);box-shadow:inset 0 -3px 0 var(--c)}
+.tab:focus-visible,.tool:focus-visible,.cmp button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.stage{position:relative;height:min(76vh,780px);min-height:420px;border-radius:14px;overflow:hidden;background:var(--stage);transition:background .4s}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.load{position:absolute;left:16px;top:14px;color:#cfd2d7;font-size:14px;pointer-events:none}
+.hint{position:absolute;right:16px;top:14px;color:#8d929a;font-size:13px;pointer-events:none}
+.bar{position:absolute;left:10px;right:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between}
+.grp{display:flex;flex-wrap:wrap;gap:4px;background:rgba(10,11,13,.72);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:4px;backdrop-filter:blur(6px)}
+.tool{font:500 14px Inter,sans-serif;color:#d9dce0;background:transparent;border:0;border-radius:7px;padding:0 12px;min-height:38px;cursor:pointer}
+.tool:hover{background:rgba(255,255,255,.08)}
+.tool[aria-pressed=true]{background:rgba(255,255,255,.16);color:#fff}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,2vw,26px)}
+.sty{display:flex;align-items:center;gap:8px;color:var(--mute);font-weight:500}
+.sty i{width:12px;height:12px;border-radius:50%;background:var(--acc);flex:none}
+.card h2{font:800 clamp(32px,3.4vw,44px)/1.05 Archivo,Inter,sans-serif;letter-spacing:-.02em;margin:4px 0 8px}
+.pitch{margin:0 0 14px;font-weight:500}
+.card h3{font:600 15px Inter,sans-serif;margin:18px 0 6px}
+.card ul{margin:0;padding-left:18px}
+.card li{margin:3px 0}
+.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+.spec{border-top:1px solid var(--line);padding-top:6px}
+.spec small{display:block;color:var(--mute);font-size:13px}
+.spec b{font:600 18px Inter,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mats{display:grid;gap:6px;list-style:none;padding:0!important}
+.mats li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;align-items:start}
+.mats i{width:18px;height:18px;border-radius:5px;border:1px solid rgba(127,127,127,.35);margin-top:2px}
+.mats span{color:var(--mute)}
+.files code{font-size:13px;overflow-wrap:anywhere}
+.cmp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cmp button{font:inherit;color:var(--ink);background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.cmp img{width:100%;aspect-ratio:7/9;object-fit:cover;border-radius:10px;display:block;border:2px solid transparent}
+.cmp button[aria-current=true] img{border-color:var(--c)}
+.cmp b{font:800 17px Archivo,Inter,sans-serif;display:block;margin-top:6px}
+.cmp span{font-size:13px;color:var(--mute)}
+.sec{font:800 26px/1.1 Archivo,Inter,sans-serif;letter-spacing:-.02em;margin:0 0 14px}
+.arch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.arch p{margin:4px 0 0;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:22px}
+@media(min-width:901px){.main>section{position:sticky;top:12px}}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.stage{height:64vh}}
+@media(max-width:600px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.cmp{grid-template-columns:repeat(2,minmax(0,1fr))}.arch{grid-template-columns:minmax(0,1fr)}.hint{display:none}.stage{height:68vh;min-height:380px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Spine and brain-stem attachment: four concepts</h1>
+  <p class="lede">Same mounting architecture, four aesthetics. A cranial module on the occiput carries the brain-stem lead; eight dorsal segments from C1/C2 to T1/T2 each send one lead to the cord. Drag to orbit, scroll or pinch to zoom.</p>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap main">
+  <section>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="stage" id="stage">
+      <div class="load" id="load">Loading viewer</div>
+      <div class="hint">Drag to orbit · right-drag to pan</div>
+      <div class="bar">
+        <div class="grp" id="views"></div>
+        <div class="grp" id="toggles"></div>
+      </div>
+    </div>
+  </section>
+  <aside class="card" id="card" aria-live="polite"></aside>
+</div></main>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2 class="sec">Side by side</h2>
+  <div class="cmp" id="cmp"></div>
+  <div class="arch">
+    <div><b>Cranial module</b><p>Seated on the occiput above the nape hollow. One lead runs forward through the foramen magnum region to the medulla.</p></div>
+    <div><b>Dorsal chain</b><p>Eight segments placed between the spinous processes, C1/C2 to T1/T2, each with one lead to the cord. Lordosis is followed by a spline fitted to the dorsal skin line.</p></div>
+    <div><b>Files</b><p class="files">Each concept ships as a STEP assembly, a printable STL and a GLB. Parametric source in <code>cad/concept_*.py</code>; exports in <code>cad/out/</code>.</p></div>
+  </div>
+  <p class="note">Concept geometry modelled in CadQuery on an approximate adult reference body (neck circumference about 36 cm). The anatomy is simplified and not validated; leads are illustrative.</p>
+</div></section>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+{
+const C=[
+ {id:'ronin-9',file:'1_cyberpunk',name:'RONIN-9',style:'Cyberpunk',acc:'#ff2bd6',stage:'#0c0a12',
+  pitch:'Overtly mechanical cyberware: armour, heat sinks and exposed cabling.',
+  feat:['Faceted gunmetal crown with an armour brow, magenta visor slit, split heat-sink fins, two copper data jacks and an asymmetric antenna.','Eight chevron plates with lit cyan ridges and hex bolts; claws on the six cervical plates grip the sides of the neck.','Ribbed central conduit plus two sleeved external cables running down the neck into a vented power cell at T2.'],
+  mats:[['#2c3037','Gunmetal anodised aluminium','crown housing, plates, fins, power cell'],['#121315','Carbon composite','brow, keel, ridges, claws'],['#b8733f','Copper','data jacks, bolts, conduit rings, cable sleeves'],['#1b1c1f','Elastomer','central conduit, side cables'],['#ff2bd6','Magenta light line','visor, antenna tip, sockets, power cell'],['#19e6ff','Cyan light line','plate ridges, crown underglow']]},
+ {id:'rootline',file:'2_solarpunk',name:'ROOTLINE',style:'Solarpunk',acc:'#8fd16a',stage:'#0d130e',
+  pitch:'Grown rather than machined: a seed pod, a vine and roots that hold on.',
+  feat:['Lofted ceramic seed pod with gold meridian seams, crowned by five photovoltaic leaves with gold mid-ribs.','Verdigris vine with an amber bioluminescent node at each level; small leaf pairs sprout from alternate nodes.','Root tendrils wrap the neck and end in fern curls; a root bulb at T2 spreads four roots over the upper back.'],
+  mats:[['#efe6d2','Bone ceramic','seed pod, root bulb'],['#5f9a7c','Verdigris copper','vine, tendrils, root fan'],['#1d4a46','Photovoltaic leaf film','crown leaves'],['#6f9a3c','Moss biopolymer','sprout leaves'],['#d8ad4f','Gold','leaf ribs, pod seams'],['#ffb347','Amber bio-resin, lit','vertebral nodes, pod eye']]},
+ {id:'axis',file:'3_minimal',name:'AXIS',style:'Clean and minimal',acc:'#7cc4ff',stage:'#181b1f',
+  pitch:'A medical-consumer object that disappears into daily wear.',
+  feat:['Flat-backed pebble on the occiput with a hairline parting line and a single status light.','Slim 12 × 3.6 mm stadium-section band carrying eight lozenge pods, one per level, each on a graphite base.','One 3.6 mm collar arc at C4/C5 ending in two contact pads; a capsule terminal with a light slot at T1.'],
+  mats:[['#ecebe7','Warm white polymer','pebble, band, pods, pads, terminal'],['#8d939b','Graphite grey','pebble base, pod bases, collar'],['#8ccfff','Sky light','status light, terminal slot']]},
+ {id:'aurelian',file:'4_artdeco',name:'AURELIAN',style:'Art Deco, retro-futurist',acc:'#d8ad4f',stage:'#110e0a',
+  pitch:'Jazz-age machine jewellery: stepped, fluted and symmetrical.',
+  feat:['Three-tier sunburst fan (brass, enamel, brass) with fluted rays; a caged amber valve stands over a black enamel keystone.','Ziggurat plates in three steps: enamel base, brass middle, jade inlay, four rivets each.','Triple brass speed lines down each side; an inverted sunburst with a jade jewel closes the chain at T2.'],
+  mats:[['#c9a33a','Polished brass','fan tiers, plates, rivets, speed lines, cage'],['#0e0e11','Black enamel','fan middle tier, keystone, plate bases'],['#1f7a62','Jade','plate inlays, base jewel'],['#ffb02e','Amber glass, lit','valve']]},
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const stage=$('stage'),load=$('load');
+let cur=null,info={};
+
+$('tabs').innerHTML=C.map(c=>`<button class="tab" role="tab" id="tab-${c.id}" style="--c:${c.acc}" aria-selected="false" data-id="${c.id}"><b>${c.name}</b><span>${c.style}</span></button>`).join('');
+$('cmp').innerHTML=C.map(c=>`<button data-id="${c.id}" style="--c:${c.acc}" aria-current="false"><img src="${c.file}.jpg" alt="${c.name} rendered on the reference body" loading="lazy"><b>${c.name}</b><span>${c.style}</span></button>`).join('');
+const VIEWS={'3/4 rear':[[0.46,0.10,-0.74],[0,-0.072,-0.08]],'Side':[[0.88,-0.05,-0.12],[0,-0.075,-0.06]],'Rear':[[0,-0.04,-0.92],[0,-0.075,-0.08]],'Crown':[[0.20,0.08,-0.42],[0,-0.005,-0.10]]};
+$('views').innerHTML=Object.keys(VIEWS).map((v,i)=>`<button class="tool" data-view="${v}" aria-pressed="${i===0}">${v}</button>`).join('');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const T={body:true,leads:true,spin:!reduce};
+$('toggles').innerHTML=[['body','Body'],['leads','Leads'],['spin','Spin']].map(([k,l])=>`<button class="tool" data-t="${k}" aria-pressed="${T[k]}">${l}</button>`).join('');
+
+function card(c){
+  const d=info[c.file];
+  const env=d?d.envelope_mm.join(' × ')+' mm':'…';
+  $('card').innerHTML=`<div class="sty"><i></i>${esc(c.style)}</div><h2>${esc(c.name)}</h2><p class="pitch">${esc(c.pitch)}</p>
+  <h3>What it is</h3><ul>${c.feat.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+  <div class="specs"><div class="spec"><small>Envelope W × D × H</small><b>${esc(env)}</b></div><div class="spec"><small>Solid volume, sum of parts</small><b>${d?esc(d.volume_cm3)+' cm³':'…'}</b></div>
+  <div class="spec"><small>Modelled parts</small><b>${d?Object.keys(d.parts).length:'…'}</b></div><div class="spec"><small>Neural leads: 8 spinal, 1 brain stem</small><b>9</b></div></div>
+  <h3>Materials</h3><ul class="mats">${c.mats.map(m=>`<li><i style="background:${m[0]}"></i><div>${esc(m[1])}<br><span>${esc(m[2])}</span></div></li>`).join('')}</ul>
+  <h3>Files</h3><p class="files" style="margin:0"><code>cad/out/${c.file}.step</code> · <code>.stl</code> · <code>.glb</code></p>`;
+}
+
+// three.js stage
+const r=new THREE.WebGLRenderer({antialias:true});
+r.setPixelRatio(Math.min(devicePixelRatio,2));r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=0.9;
+stage.prepend(r.domElement);
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),0.04).texture;
+const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(0.6,0.8,-0.6);scene.add(key);
+const rim=new THREE.DirectionalLight(0xbcd4ff,0.9);rim.position.set(-0.8,0.3,0.4);scene.add(rim);
+const cam=new THREE.PerspectiveCamera(24,1,0.01,10);
+const ctl=new OrbitControls(cam,r.domElement);ctl.enableDamping=true;ctl.minDistance=0.15;ctl.maxDistance=1.6;ctl.autoRotateSpeed=1.2;
+const comp=new EffectComposer(r);comp.addPass(new RenderPass(scene,cam));
+const bloom=new UnrealBloomPass(new THREE.Vector2(256,256),0.6,0.35,1.8);comp.addPass(bloom);comp.addPass(new OutputPass());
+function size(){const w=stage.clientWidth,h=stage.clientHeight;r.setSize(w,h,false);comp.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();}
+const ro=new ResizeObserver(size);ro.observe(stage);
+function view(v){const [p,t]=VIEWS[v];cam.position.set(...p);ctl.target.set(...t);ctl.update();
+  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));}
+view('3/4 rear');
+
+const loader=new GLTFLoader(),cache={};let anat=null;
+const mb=b=>(b/1048576).toFixed(1);
+async function get(url,label){
+  const resp=await fetch(url);if(!resp.ok)throw new Error(resp.status);
+  const total=+resp.headers.get('Content-Length')||0,rd=resp.body.getReader(),parts=[];let got=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;load.textContent=`Loading ${label} ${mb(got)}${total?' / '+mb(total):''} MB`;}
+  const text=await new Blob(parts).text();
+  return new Promise((res,rej)=>loader.parse(text,'',g=>res(g.scene),rej));}
+function prepDevice(s){s.traverse(o=>{if(!o.isMesh)return;const n=o.material.name||'';o.userData.lead=n.startsWith('lead@');
+  if(o.material.emissive&&o.material.emissive.getHex()!==0)o.material.emissiveIntensity=5*parseFloat(n.split('@')[1]||'1');});return s;}
+function prepAnat(s){s.traverse(o=>{if(!o.isMesh)return;const m=o.material;m.transparent=true;m.depthWrite=false;m.envMapIntensity=0.25;o.renderOrder=2;
+  if(o.name.startsWith('skin')){m.opacity=0.10;m.color.set('#7f93aa');}else{m.opacity*=0.55;m.color.multiplyScalar(0.75);}});return s;}
+function apply(){if(anat)anat.visible=T.body;if(cur&&cache[cur.file])cache[cur.file].traverse(o=>{if(o.isMesh&&o.userData.lead)o.visible=T.leads;});ctl.autoRotate=T.spin;}
+
+async function select(id,push){
+  const c=C.find(x=>x.id===id)||C[0];cur=c;
+  document.documentElement.style.setProperty('--acc',c.acc);stage.style.setProperty('--stage',c.stage);scene.background=new THREE.Color(c.stage);
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===c.id));
+  document.querySelectorAll('.cmp button').forEach(b=>b.setAttribute('aria-current',b.dataset.id===c.id));
+  card(c);if(push&&location.hash!=='#'+c.id)history.replaceState(null,'','#'+c.id);
+  for(const k in cache)cache[k].visible=false;
+  try{
+    if(!info[c.file])info[c.file]=await fetch(c.file+'.json').then(x=>x.json()).catch(()=>null);
+    if(cur===c)card(c);
+    if(!anat){anat=prepAnat(await get('anatomy.gltf.json','reference body'));scene.add(anat);}
+    if(!cache[c.file]){const s=prepDevice(await get(c.file+'.gltf.json',c.name));s.visible=false;cache[c.file]=s;scene.add(s);}
+    if(cur===c){cache[c.file].visible=true;load.textContent='';apply();}
+  }catch(e){load.textContent='The model could not be loaded. Reload the page to retry.';}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.id)select(b.dataset.id,true);
+  if(b.dataset.view)view(b.dataset.view);
+  if(b.dataset.t){T[b.dataset.t]=!T[b.dataset.t];b.setAttribute('aria-pressed',T[b.dataset.t]);apply();}});
+$('tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const i=C.indexOf(cur),n=C[(i+(e.key==='ArrowRight'?1:C.length-1))%C.length];select(n.id,true);$('tab-'+n.id).focus();});
+addEventListener('hashchange',()=>select(location.hash.slice(1)));
+select(location.hash.slice(1)||C[0].id);
+r.setAnimationLoop(()=>{ctl.update();comp.render();});
+}
+</script>
+</body>
+</html>
