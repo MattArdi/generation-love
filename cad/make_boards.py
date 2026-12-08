@@ -15,8 +15,8 @@ CONCEPTS = [
      "One pebble on the occiput with a single status light and a hairline parting line. A slim band with eight flush lozenge pods, one hairline collar with contact pads, a capsule terminal."),
     ("4_artdeco", "04  AURELIAN", "ART DECO / RETRO-FUTURIST", "#d8ad4f", "#110e0a",
      "Stepped sunburst fan with fluted rays, a caged amber valve and an enamel keystone. Ziggurat plates in enamel, brass and jade; triple brass speed lines; an inverted sunburst at the base."),
-    ("5_brutalist", "05  BASTION-05", "BRUTALIST, DETAILED", "#ff6a1a", "#151517",
-     "Cast-grey sensor head on a brake-folded, hole-punched steel shield. Six thick vertebra modules with coil springs, orange reservoirs and rubber pads; jointed titanium legs on rubber feet; a steel saddle carries the battery."),
+    ("5_brutalist", "05  BASTION-05", "BRUTALIST, DETAILED", "#e0281c", "#151517",
+     "Graphite sensor head on a brake-folded, hole-punched blackened-steel shield. Six deep vertebra modules pinned together by roller-chain plates, with coil springs, oxblood reservoirs and red markers; jointed black legs; a steel saddle carries the battery."),
 ]
 
 

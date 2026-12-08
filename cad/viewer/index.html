@@ -133,10 +133,10 @@ const C=[
   pitch:'Jazz-age machine jewellery: stepped, fluted and symmetrical.',
   feat:['Three-tier sunburst fan (brass, enamel, brass) with fluted rays; a caged amber valve stands over a black enamel keystone.','Ziggurat plates in three steps: enamel base, brass middle, jade inlay, four rivets each.','Triple brass speed lines down each side; an inverted sunburst with a jade jewel closes the chain at T2.'],
   mats:[['#c9a33a','Polished brass','fan tiers, plates, rivets, speed lines, cage'],['#0e0e11','Black enamel','fan middle tier, keystone, plate bases'],['#1f7a62','Jade','plate inlays, base jewel'],['#ffb02e','Amber glass, lit','valve']]},
- {id:'bastion-05',file:'5_brutalist',name:'BASTION-05',style:'Brutalist, detailed',acc:'#ff6a1a',stage:'#151517',leads:[6,'6 spinal, 1 brain stem'],
-  pitch:'Heavy, raw and fully exposed: quadruped robot, steel chair and spinal implant in one body.',
-  feat:['Cast-grey sensor head with a vertical camera and lamp stack, chin grille, "05" decals, side motor drums and a guarded sensor dome, all on a brake-folded steel shield punched with holes and finished with rolled edges.','Six vertebra modules that grow wider down the spine: twin cast lobes with black rubber pads, a coil spring in a central window around a continuous rail, orange reservoirs, socket-head bolts and a cyan marker.','Jointed titanium legs from each module, with motor-drum knees, that stand on the neck and shoulders on black rubber feet; a folded steel saddle with slots carries the battery at T2.'],
-  mats:[['#555a61','Cast aluminium, grey','sensor head, motor drums, vertebra lobes, knees, battery'],['#4f545b','Raw pressed steel','folded shield and saddle, rolled edges'],['#3f4046','Dark titanium','leg links'],['#08090a','Black rubber','pads, feet, hoses, bellows, dome guard'],['#ff6a1a','Orange anodising','reservoirs, spring seats, hose ferrules, battery latch'],['#1f2124','Black spring steel','coil springs, spinal rail'],['#35e0ff','Cyan marker light','one per module']]},
+ {id:'bastion-05',file:'5_brutalist',name:'BASTION-05',style:'Brutalist, detailed',acc:'#e0281c',stage:'#151517',env:0.35,leads:[6,'6 spinal, 1 brain stem'],
+  pitch:'Heavy, dark and fully exposed: quadruped robot, steel chair and spinal implant in one linked body.',
+  feat:['Graphite sensor head with a vertical camera and lamp stack, chin grille, "05" decals, side motor drums and a guarded sensor dome, on a brake-folded blackened-steel shield punched with holes and finished with rolled edges.','Six deep vertebra modules, up to 39 mm deep and 101 mm wide, stacked almost edge to edge: twin lobes with black rubber pads, a coil spring around a continuous rail, oxblood reservoirs and a red marker light.','Every module is pinned to the next by alternating roller-chain plates down both sides. Jointed black legs with motor-drum knees run from each knuckle and end in rounded tips; a folded steel saddle carries the battery at T2.'],
+  mats:[['#1a1b1e','Graphite cast aluminium','sensor head, motor drums, vertebra lobes, knees, battery'],['#1f2124','Blackened pressed steel','folded shield and saddle, rolled edges'],['#0f1012','Black titanium','chain plates, leg links and tips'],['#08090a','Black rubber','pads, hoses, joint caps, dome guard'],['#8e1d16','Oxblood anodising','reservoirs, spring seats, hose ferrules, battery latch'],['#151618','Black spring steel','coil springs, spinal rail'],['#ff2a1a','Red marker light','one per module']]},
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
@@ -188,7 +188,7 @@ async function get(url,label){
   for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;load.textContent=`Loading ${label} ${mb(got)}${total?' / '+mb(total):''} MB`;}
   const text=await new Blob(parts).text();
   return new Promise((res,rej)=>loader.parse(text,'',g=>res(g.scene),rej));}
-function prepDevice(s){s.traverse(o=>{if(!o.isMesh)return;const n=o.material.name||'';o.userData.lead=n.startsWith('lead@');
+function prepDevice(s,env){s.traverse(o=>{if(!o.isMesh)return;const n=o.material.name||'';o.material.envMapIntensity=env;o.userData.lead=n.startsWith('lead@');
   if(o.material.emissive&&o.material.emissive.getHex()!==0)o.material.emissiveIntensity=5*parseFloat(n.split('@')[1]||'1');});return s;}
 function prepAnat(s){s.traverse(o=>{if(!o.isMesh)return;const m=o.material;m.transparent=true;m.depthWrite=false;m.envMapIntensity=0.25;o.renderOrder=2;
   if(o.name.startsWith('skin')){m.opacity=0.10;m.color.set('#7f93aa');}else{m.opacity*=0.55;m.color.multiplyScalar(0.75);}});return s;}
@@ -205,7 +205,7 @@ async function select(id,push){
     if(!info[c.file])info[c.file]=await fetch(c.file+'.json').then(x=>x.json()).catch(()=>null);
     if(cur===c)card(c);
     if(!anat){anat=prepAnat(await get('anatomy.gltf.json','reference body'));scene.add(anat);}
-    if(!cache[c.file]){const s=prepDevice(await get(c.file+'.gltf.json',c.name));s.visible=false;cache[c.file]=s;scene.add(s);}
+    if(!cache[c.file]){const s=prepDevice(await get(c.file+'.gltf.json',c.name),c.env||1);s.visible=false;cache[c.file]=s;scene.add(s);}
     if(cur===c){cache[c.file].visible=true;load.textContent='';apply();}
   }catch(e){load.textContent='The model could not be loaded. Reload the page to retry.';}
 }

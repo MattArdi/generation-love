@@ -21,17 +21,18 @@ NAME = "BASTION-05"
 AESTHETIC = "Brutalist, detailed"
 
 MATERIALS = {
-    "cast_alu": dict(color="#555a61", metalness=0.6, roughness=0.55),
-    "sheet_steel": dict(color="#4f545b", metalness=0.92, roughness=0.34),
-    "titanium": dict(color="#3f4046", metalness=0.9, roughness=0.36),
+    "cast_alu": dict(color="#1a1b1e", metalness=0.3, roughness=0.55),
+    "sheet_steel": dict(color="#1f2124", metalness=0.65, roughness=0.42),
+    "titanium": dict(color="#0f1012", metalness=0.55, roughness=0.42),
     "rubber": dict(color="#08090a", metalness=0.0, roughness=0.95),
     "glass": dict(color="#0b0d10", metalness=0.4, roughness=0.08),
-    "spring": dict(color="#1f2124", metalness=0.75, roughness=0.32),
-    "orange": dict(color="#ff6a1a", metalness=0.6, roughness=0.3),
-    "fastener": dict(color="#a9adb3", metalness=1.0, roughness=0.3),
-    "cyan": dict(color="#35e0ff", emissive="#35e0ff", emissive_intensity=1.0, metalness=0.0, roughness=0.3),
+    "spring": dict(color="#151618", metalness=0.6, roughness=0.38),
+    "orange": dict(color="#8e1d16", metalness=0.6, roughness=0.32),
+    "fastener": dict(color="#4a4e54", metalness=0.9, roughness=0.35),
+    "cyan": dict(color="#ff2a1a", emissive="#ff2a1a", emissive_intensity=1.0, metalness=0.0, roughness=0.3),
+    "decal": dict(color="#9a9ea5", metalness=0.0, roughness=0.5),
     "lamp": dict(color="#f4f1e8", emissive="#f4f1e8", emissive_intensity=0.8, metalness=0.0, roughness=0.3),
-    "lead": dict(color="#ff6a1a", emissive="#ff6a1a", emissive_intensity=0.45, metalness=0.2, roughness=0.5),
+    "lead": dict(color="#ff2a1a", emissive="#ff2a1a", emissive_intensity=0.45, metalness=0.2, roughness=0.5),
 }
 
 LEVELS = [-26, -53, -80, -107, -134, -160]   # six vertebra modules, C1/C2 to T1/T2
@@ -210,7 +211,7 @@ def crown():
     for sx in (-1, 1):
         pl = cq.Plane(origin=(sx * 37.2, 18, -2), xDir=(0, sx, 0), normal=(sx, 0, 0))
         txt = cq.Workplane(pl).text("05", 17, 1.2, kind="bold")
-        P[f"decal_{'l' if sx > 0 else 'r'}"] = (solid(txt), "glass")
+        P[f"decal_{'l' if sx > 0 else 'r'}"] = (solid(txt), "decal")
 
     drums, caps, screws = [], [], []
     for sx in (-1, 1):
@@ -257,7 +258,7 @@ def base():
         bat = bat.cut(box(-18, 18, 23, 27, z, z + 1.8))
     P["battery"] = (solid(bat), "cast_alu")
     pl = cq.Plane(origin=(-10, 24.4, 9), xDir=(-1, 0, 0), normal=(0, 1, 0))
-    P["battery_decal"] = (solid(cq.Workplane(pl).text("05", 15, 1.0, kind="bold")), "glass")
+    P["battery_decal"] = (solid(cq.Workplane(pl).text("05", 15, 1.0, kind="bold")), "decal")
     P["battery_latch"] = (solid(box(6, 20, 22, 27.5, 4, 14).edges("|Y").fillet(2)), "orange")
     handle = [(-16, 12, 22), (-16, 12, 29), (-10, 12, 33), (10, 12, 33), (16, 12, 29), (16, 12, 22)]
     P["battery_handle"] = (sweep_circle(handle, 2.2), "rubber")
@@ -279,47 +280,61 @@ def build():
 
     unit = vertebra()
     groups = {k: [] for k in unit}
-    links, barrels, caps, cuffs, feet, arm_bolts = [], [], [], [], [], []
+    links, barrels, caps, tips, arm_bolts = [], [], [], [], []
+    chain, pins = [], []
+    knuckles = {-1: [], 1: []}
+    rail_pts = []
+    KZ = 1.18  # module height: close to the level spacing, so neighbours nearly touch
     for i, (z, k) in enumerate(zip(LEVELS, SCALES)):
         s = s_at_z(z)
-        kw = 1.3 * k  # width and depth
+        kw, ky = 1.55 * k, 1.9 * k  # much wider and deeper than tall
         for name, (shp, _) in unit.items():
-            groups[name].append(place(scale3(shp, kw, kw, k), s))
+            groups[name].append(place(scale3(shp, kw, ky, KZ), s))
+        rail_pts.append(to_global(s, (0, 7.5 * ky, 0)))
         for sx in (-1, 1):
-            A = to_global(s, (sx * 23 * kw, 7.5 * kw, 0))
+            K = to_global(s, (sx * 23 * kw, 7.5 * ky, 0))
+            knuckles[sx].append(K)
             zj, zf = z - 3 - 2 * i, z - 9 - 6 * i
-            th1 = theta_for_x(zj, 46 + 5 * i)
-            th2 = theta_for_x(zf, 62 + 10 * i)
-            J = body_point(zj, sx * th1, 8.5 * k)
-            F = body_point(zf, sx * th2, 5.2 * k)
-            dF = (F - J).normalized()
-            Fend = F - dF * 5.0 * k
-            links.append(link(A, J, (8 * k, 11 * k, 2.6 * k), (7 * k, 9 * k, 2.2 * k), outward((A + J) * 0.5)))
-            links.append(link(J, Fend, (6.5 * k, 8 * k, 2.0 * k), (5 * k, 5.6 * k, 1.6 * k), outward((J + F) * 0.5)))
-            barrels.append(cq.Solid.makeCylinder(5.6 * k, 13 * k, pnt=J - V(0, 0, 6.5 * k), dir=V(0, 0, 1)))
+            th1 = theta_for_x(zj, 52 + 6 * i)
+            th2 = theta_for_x(zf, 66 + 10 * i)
+            J = body_point(zj, sx * th1, 9.5 * k)
+            F = body_point(zf, sx * th2, 6.0 * k)
+            links.append(link(K, J, (9 * k, 12 * k, 2.8 * k), (8 * k, 10 * k, 2.4 * k), outward((K + J) * 0.5)))
+            links.append(link(J, F, (7 * k, 8.5 * k, 2.2 * k), (5.6 * k, 6 * k, 1.8 * k), outward((J + F) * 0.5)))
+            tips.append(ellipsoid(3.2 * k, 3.2 * k, 3.4 * k, center=F.toTuple()))
+            barrels.append(cq.Solid.makeCylinder(6.2 * k, 14 * k, pnt=J - V(0, 0, 7 * k), dir=V(0, 0, 1)))
             for zz in (-1, 1):
-                caps.append(cq.Solid.makeCylinder(3.4 * k, 1.2, pnt=J + V(0, 0, zz * 6.5 * k), dir=V(0, 0, zz)))
-            arm_bolts.append(socket_bolt(J + V(0, 0, 6.5 * k + 1.2), (0, 0, 1), 1.6 * k, 1.0))
-            cuffs.append(cone_between(Fend - dF * 1.5 * k, F - dF * 1.6 * k, 4.4 * k, 4.8 * k))
-            feet.append(ellipsoid(5.4 * k, 5.4 * k, 5.8 * k, center=F.toTuple()))
+                caps.append(cq.Solid.makeCylinder(3.8 * k, 1.2, pnt=J + V(0, 0, zz * 7 * k), dir=V(0, 0, zz)))
+            arm_bolts.append(socket_bolt(J + V(0, 0, 7 * k + 1.2), (0, 0, 1), 1.8 * k, 1.0))
     for name, (_, m) in unit.items():
         parts["vertebra_" + name] = (C(groups[name]), m)
+
+    # chain-link side plates pin every knuckle to the next one down (alternating inner/outer, like a roller chain)
+    for sx in (-1, 1):
+        Ks = knuckles[sx]
+        kws = [1.55 * k for k in SCALES]
+        for i in range(len(Ks) - 1):
+            lane = 2.3 + 4.4 * (i % 2)
+            q0 = Ks[i] + V(sx * (5.2 * kws[i] + lane), 0, 0)
+            q1 = Ks[i + 1] + V(sx * (5.2 * kws[i + 1] + lane), 0, 0)
+            plate = link(q0, q1, (4.2, 15, 2.0), (4.2, 15, 2.0), V(sx, 0, 0))
+            ends = [cq.Solid.makeCylinder(8.0, 4.2, pnt=q - V(sx * 2.1, 0, 0), dir=V(sx, 0, 0)) for q in (q0, q1)]
+            chain.append(plate.fuse(*ends))
+            for q in (q0, q1):
+                pins.append(socket_bolt(q + V(sx * 2.1, 0, 0), (sx, 0, 0), 3.0, 1.8))
+    parts["chain_plates"] = (C(chain), "titanium")
+    parts["chain_pins"] = (C(pins), "fastener")
+
     parts["arm_links"] = (C(links), "titanium")
+    parts["arm_tips"] = (C(tips), "titanium")
     parts["arm_joints"] = (C(barrels), "cast_alu")
     parts["arm_joint_caps"] = (C(caps), "rubber")
     parts["arm_joint_bolts"] = (C(arm_bolts), "fastener")
-    parts["arm_cuffs"] = (C(cuffs), "cast_alu")
-    parts["arm_feet"] = (C(feet), "rubber")
 
-    # continuous spinal rail through the springs, with rubber bellows in each gap
-    parts["spinal_rail"] = (sweep_circle(skin_offset_points(s_crown + 30, s_base - 20, 9.8, n=40), 2.6), "spring")
-    bellows = []
-    for z0, z1 in zip(LEVELS, LEVELS[1:]):
-        sm = (s_at_z(z0) + s_at_z(z1)) / 2
-        for ds in (-3, 0, 3):
-            f = frame(sm + ds, 9.8)
-            bellows.append(cq.Solid.makeTorus(3.9, 1.3, pnt=f.origin, dir=f.zDir))
-    parts["rail_bellows"] = (C(bellows), "rubber")
+    # continuous spinal rail through every spring centre
+    top = to_global(s_crown + 30, (0, 0, 0), 9.0)
+    bot = to_global(s_base - 20, (0, 0, 0), 9.0)
+    parts["spinal_rail"] = (sweep_circle([top] + rail_pts + [bot], 3.2), "spring")
 
     # hoses from the crown motor drums down to the first module's knuckles, with ferrules
     hoses, ferrules = [], []
@@ -329,9 +344,9 @@ def build():
         p0 = to_global(s_crown, (sx * 46, 21, -22))
         p1 = to_global(s_crown, (sx * 50, 18, -34))
         mid = body_point(-12, sx * 40, 14)
-        kw0 = 1.3 * k0
-        p2 = to_global(s1, (sx * 23 * kw0, 7.5 * kw0, 13))
-        p3 = to_global(s1, (sx * 23 * kw0, 7.5 * kw0, 7.5 * k0 + 1.8))
+        kw0, ky0 = 1.55 * k0, 1.9 * k0
+        p2 = to_global(s1, (sx * 23 * kw0, 7.5 * ky0, 18))
+        p3 = to_global(s1, (sx * 23 * kw0, 7.5 * ky0, 7.5 * 1.18 + 1.8))
         pts = [p0, p1, mid, p2, p3]
         hoses.append(sweep_circle(pts, 2.8))
         e = spline_wire(pts).Edges()[0]

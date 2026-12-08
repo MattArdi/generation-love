@@ -1,10 +1,10 @@
 {
   "envelope_mm": [
-    242,
-    135,
+    245,
+    134,
     288
   ],
-  "volume_cm3": 554.9,
+  "volume_cm3": 753.2,
   "module": "concept_5_brutalist",
   "name": "BASTION-05",
   "aesthetic": "Brutalist, detailed",
@@ -37,10 +37,10 @@
       "material": "glass"
     },
     "crown_decal_r": {
-      "material": "glass"
+      "material": "decal"
     },
     "crown_decal_l": {
-      "material": "glass"
+      "material": "decal"
     },
     "crown_drums": {
       "material": "cast_alu"
@@ -67,7 +67,7 @@
       "material": "cast_alu"
     },
     "base_battery_decal": {
-      "material": "glass"
+      "material": "decal"
     },
     "base_battery_latch": {
       "material": "orange"
@@ -96,7 +96,16 @@
     "vertebra_marker": {
       "material": "cyan"
     },
+    "chain_plates": {
+      "material": "titanium"
+    },
+    "chain_pins": {
+      "material": "fastener"
+    },
     "arm_links": {
+      "material": "titanium"
+    },
+    "arm_tips": {
       "material": "titanium"
     },
     "arm_joints": {
@@ -108,17 +117,8 @@
     "arm_joint_bolts": {
       "material": "fastener"
     },
-    "arm_cuffs": {
-      "material": "cast_alu"
-    },
-    "arm_feet": {
-      "material": "rubber"
-    },
     "spinal_rail": {
       "material": "spring"
-    },
-    "rail_bellows": {
-      "material": "rubber"
     },
     "hoses": {
       "material": "rubber"
@@ -132,19 +132,19 @@
   },
   "materials": {
     "cast_alu": {
-      "color": "#555a61",
-      "metalness": 0.6,
+      "color": "#1a1b1e",
+      "metalness": 0.3,
       "roughness": 0.55
     },
     "sheet_steel": {
-      "color": "#4f545b",
-      "metalness": 0.92,
-      "roughness": 0.34
+      "color": "#1f2124",
+      "metalness": 0.65,
+      "roughness": 0.42
     },
     "titanium": {
-      "color": "#3f4046",
-      "metalness": 0.9,
-      "roughness": 0.36
+      "color": "#0f1012",
+      "metalness": 0.55,
+      "roughness": 0.42
     },
     "rubber": {
       "color": "#08090a",
@@ -157,26 +157,31 @@
       "roughness": 0.08
     },
     "spring": {
-      "color": "#1f2124",
-      "metalness": 0.75,
-      "roughness": 0.32
+      "color": "#151618",
+      "metalness": 0.6,
+      "roughness": 0.38
     },
     "orange": {
-      "color": "#ff6a1a",
+      "color": "#8e1d16",
       "metalness": 0.6,
-      "roughness": 0.3
+      "roughness": 0.32
     },
     "fastener": {
-      "color": "#a9adb3",
-      "metalness": 1.0,
-      "roughness": 0.3
+      "color": "#4a4e54",
+      "metalness": 0.9,
+      "roughness": 0.35
     },
     "cyan": {
-      "color": "#35e0ff",
-      "emissive": "#35e0ff",
+      "color": "#ff2a1a",
+      "emissive": "#ff2a1a",
       "emissive_intensity": 1.0,
       "metalness": 0.0,
       "roughness": 0.3
+    },
+    "decal": {
+      "color": "#9a9ea5",
+      "metalness": 0.0,
+      "roughness": 0.5
     },
     "lamp": {
       "color": "#f4f1e8",
@@ -186,12 +191,12 @@
       "roughness": 0.3
     },
     "lead": {
-      "color": "#ff6a1a",
-      "emissive": "#ff6a1a",
+      "color": "#ff2a1a",
+      "emissive": "#ff2a1a",
       "emissive_intensity": 0.45,
       "metalness": 0.2,
       "roughness": 0.5
     }
   },
-  "triangles": 329093
+  "triangles": 300843
 }
