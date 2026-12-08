@@ -15,6 +15,8 @@ CONCEPTS = [
      "One pebble on the occiput with a single status light and a hairline parting line. A slim band with eight flush lozenge pods, one hairline collar with contact pads, a capsule terminal."),
     ("4_artdeco", "04  AURELIAN", "ART DECO / RETRO-FUTURIST", "#d8ad4f", "#110e0a",
      "Stepped sunburst fan with fluted rays, a caged amber valve and an enamel keystone. Ziggurat plates in enamel, brass and jade; triple brass speed lines; an inverted sunburst at the base."),
+    ("5_brutalist", "05  BASTION-05", "BRUTALIST, DETAILED", "#ff6a1a", "#151517",
+     "Cast-grey sensor head on a brake-folded, hole-punched steel shield. Six thick vertebra modules with coil springs, orange reservoirs and rubber pads; jointed titanium legs on rubber feet; a steel saddle carries the battery."),
 ]
 
 
@@ -61,7 +63,7 @@ for key, title, style, accent, bg, blurb in CONCEPTS:
 # overview: the four hero shots side by side
 heroes = [Image.open(SRC / f"{k[0]}_hero.png").convert("RGB") for k in CONCEPTS]
 hw, hh = heroes[0].size
-ov = Image.new("RGB", (hw * 4, hh + 140), "#0b0b0d")
+ov = Image.new("RGB", (hw * len(heroes), hh + 140), "#0b0b0d")
 d = ImageDraw.Draw(ov)
 for i, (h, c) in enumerate(zip(heroes, CONCEPTS)):
     ov.paste(h, (i * hw, 140))

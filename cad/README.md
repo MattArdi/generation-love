@@ -1,6 +1,6 @@
 # Spine and brain-stem attachment: CAD concepts
 
-Four parametric concepts for a wearable spine and brain-stem attachment, modelled in CadQuery. They share one mounting architecture and differ in aesthetic.
+Five parametric concepts for a wearable spine and brain-stem attachment, modelled in CadQuery. They share one mounting architecture and differ in aesthetic.
 
 | # | Name | Aesthetic | Source |
 |---|------|-----------|--------|
@@ -8,12 +8,13 @@ Four parametric concepts for a wearable spine and brain-stem attachment, modelle
 | 2 | ROOTLINE | Solarpunk | `concept_2_solarpunk.py` |
 | 3 | AXIS | Clean / minimal | `concept_3_minimal.py` |
 | 4 | AURELIAN | Art Deco / retro-futurist | `concept_4_artdeco.py` |
+| 5 | BASTION-05 | Brutalist, detailed (Unitree quadruped + pressed-steel chair + 'Sentience' implant references) | `concept_5_brutalist.py` |
 
 ## Shared architecture (`common.py`)
 
 - Units mm. +X wearer's left, +Y posterior, +Z up. Origin near the foramen magnum.
 - **Cranial module** on the occiput, with one lead to the medulla (brain stem).
-- **Dorsal chain**: eight segments between the spinous processes, C1/C2 to T1/T2, one lead each to the cord.
+- **Dorsal chain**: eight segments between the spinous processes, C1/C2 to T1/T2, one lead each to the cord (BASTION-05 uses six thicker modules over the same span).
 - Parts are placed with `place(shape, s)`, which follows a spline fitted to the dorsal skin line (cervical lordosis), in a local frame: x lateral, y outward, z up the spine.
 - `body_point(z, theta, offset)` gives points on the neck and upper-torso surface for anything that wraps around the neck.
 - `anatomy.py` builds the ghost reference: head, neck and shoulders, vertebrae C1 to T3, brain stem and cord. It is simplified and not anatomically validated.

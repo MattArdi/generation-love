@@ -24,6 +24,7 @@ CONCEPTS = [
     "concept_2_solarpunk",
     "concept_3_minimal",
     "concept_4_artdeco",
+    "concept_5_brutalist",
 ]
 
 TOL, ANG = 0.06, 0.15      # STL (fabrication)

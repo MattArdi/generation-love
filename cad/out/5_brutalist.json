@@ -1,0 +1,197 @@
+{
+  "envelope_mm": [
+    242,
+    135,
+    288
+  ],
+  "volume_cm3": 554.9,
+  "module": "concept_5_brutalist",
+  "name": "BASTION-05",
+  "aesthetic": "Brutalist, detailed",
+  "parts": {
+    "crown_shield": {
+      "material": "sheet_steel"
+    },
+    "crown_shield_rolls": {
+      "material": "sheet_steel"
+    },
+    "crown_head": {
+      "material": "cast_alu"
+    },
+    "crown_faceplate": {
+      "material": "glass"
+    },
+    "crown_lens": {
+      "material": "glass"
+    },
+    "crown_lens_ring": {
+      "material": "fastener"
+    },
+    "crown_lamp": {
+      "material": "lamp"
+    },
+    "crown_head_screws": {
+      "material": "fastener"
+    },
+    "crown_grille": {
+      "material": "glass"
+    },
+    "crown_decal_r": {
+      "material": "glass"
+    },
+    "crown_decal_l": {
+      "material": "glass"
+    },
+    "crown_drums": {
+      "material": "cast_alu"
+    },
+    "crown_drum_caps": {
+      "material": "rubber"
+    },
+    "crown_drum_screws": {
+      "material": "fastener"
+    },
+    "crown_dome": {
+      "material": "glass"
+    },
+    "crown_dome_bows": {
+      "material": "rubber"
+    },
+    "base_saddle": {
+      "material": "sheet_steel"
+    },
+    "base_saddle_rolls": {
+      "material": "sheet_steel"
+    },
+    "base_battery": {
+      "material": "cast_alu"
+    },
+    "base_battery_decal": {
+      "material": "glass"
+    },
+    "base_battery_latch": {
+      "material": "orange"
+    },
+    "base_battery_handle": {
+      "material": "rubber"
+    },
+    "vertebra_body": {
+      "material": "cast_alu"
+    },
+    "vertebra_pads": {
+      "material": "rubber"
+    },
+    "vertebra_bolts": {
+      "material": "fastener"
+    },
+    "vertebra_spring": {
+      "material": "spring"
+    },
+    "vertebra_orange": {
+      "material": "orange"
+    },
+    "vertebra_res_rings": {
+      "material": "rubber"
+    },
+    "vertebra_marker": {
+      "material": "cyan"
+    },
+    "arm_links": {
+      "material": "titanium"
+    },
+    "arm_joints": {
+      "material": "cast_alu"
+    },
+    "arm_joint_caps": {
+      "material": "rubber"
+    },
+    "arm_joint_bolts": {
+      "material": "fastener"
+    },
+    "arm_cuffs": {
+      "material": "cast_alu"
+    },
+    "arm_feet": {
+      "material": "rubber"
+    },
+    "spinal_rail": {
+      "material": "spring"
+    },
+    "rail_bellows": {
+      "material": "rubber"
+    },
+    "hoses": {
+      "material": "rubber"
+    },
+    "hose_ferrules": {
+      "material": "orange"
+    },
+    "neural_leads": {
+      "material": "lead"
+    }
+  },
+  "materials": {
+    "cast_alu": {
+      "color": "#555a61",
+      "metalness": 0.6,
+      "roughness": 0.55
+    },
+    "sheet_steel": {
+      "color": "#4f545b",
+      "metalness": 0.92,
+      "roughness": 0.34
+    },
+    "titanium": {
+      "color": "#3f4046",
+      "metalness": 0.9,
+      "roughness": 0.36
+    },
+    "rubber": {
+      "color": "#08090a",
+      "metalness": 0.0,
+      "roughness": 0.95
+    },
+    "glass": {
+      "color": "#0b0d10",
+      "metalness": 0.4,
+      "roughness": 0.08
+    },
+    "spring": {
+      "color": "#1f2124",
+      "metalness": 0.75,
+      "roughness": 0.32
+    },
+    "orange": {
+      "color": "#ff6a1a",
+      "metalness": 0.6,
+      "roughness": 0.3
+    },
+    "fastener": {
+      "color": "#a9adb3",
+      "metalness": 1.0,
+      "roughness": 0.3
+    },
+    "cyan": {
+      "color": "#35e0ff",
+      "emissive": "#35e0ff",
+      "emissive_intensity": 1.0,
+      "metalness": 0.0,
+      "roughness": 0.3
+    },
+    "lamp": {
+      "color": "#f4f1e8",
+      "emissive": "#f4f1e8",
+      "emissive_intensity": 0.8,
+      "metalness": 0.0,
+      "roughness": 0.3
+    },
+    "lead": {
+      "color": "#ff6a1a",
+      "emissive": "#ff6a1a",
+      "emissive_intensity": 0.45,
+      "metalness": 0.2,
+      "roughness": 0.5
+    }
+  },
+  "triangles": 329093
+}
