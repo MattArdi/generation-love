@@ -27,8 +27,8 @@ Twelve scenes on the main path, four endings. Scenes 1 and 2 are built; scene 3 
 - **Key objective:** Make the effort felt. Each click dims the image further, until he faints.
 - **Key options:** [Keep climbing.] repeated three times (in-text action, the image darkens each time) · then the scene goes black.
 
-## 6. The Plains People (`mountain_climbed.png`, not yet in the repo)
-- **Key exposition:** He wakes on a high plateau (which is why they are called the Plains People). They found him in the snow. They save seed from every harvest, swap it between kitchens, replant it: everything the valley's contracts forbid. Mother lived here. She died two winters ago; her seed is in every kitchen.
+## 6. The Mountain People (`mountain_climbed.png`, not yet in the repo)
+- **Key exposition:** He wakes in a high village. The Mountain People found him in the snow. They save seed from every harvest, swap it between kitchens, replant it: everything the valley's contracts forbid. Mother lived here. She died two winters ago; her seed is in every kitchen.
 - **Key objective:** Pay off the mother thread and show seed saving as a practice, not a paradise.
 - **Key options:** [Ask about your mother.] (moment) · [Stay through the seasons.]
 
@@ -38,7 +38,7 @@ Twelve scenes on the main path, four endings. Scenes 1 and 2 are built; scene 3 
 - **Key options:** [Stay behind the Wall.] goes to **Ending C** · [Take seed back down.]
 
 ## 8. The return (`commercial_snow_mountain.png`, then `commercial_interior.png`)
-- **Key exposition:** He comes down in late autumn. Covenant has marked him mountain-mad: his incubator light is red and will stay red. Heritage Recovery makes the offer again, bigger: sell the Plains seed and eat this winter.
+- **Key exposition:** He comes down in late autumn. Covenant has marked him mountain-mad: his incubator light is red and will stay red. Heritage Recovery makes the offer again, bigger: sell the Mountain seed and eat this winter.
 - **Key objective:** The second temptation, now with what he knows. Then spread the seed the way his mother did.
 - **Key options:** [Sell the seed.] goes to **Ending A** · [Fold the seed into letters, one for every house.] (moment: he writes "Borrow, grow, return.")
 

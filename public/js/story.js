@@ -74,7 +74,7 @@ export const story = {
       letter: [
         "Son,",
         "I remember the days when we had our own seed. Before we sold them all to COVENANT. Before the incubator.",
-        "These are the last of our free seed. It grows true. Won't be the best crop, but hardy. Lived through many a storm, in the old times. Fourteen generations of the family bred this seed. Use it well.",
+        "These are the last of our free seed. It grows true. Won't be the best crop, but hardy. Lived through many a storm, in the old times. Fourteen generations of the family bred this seed. Use it well. The floorboards hide the seeds from the incubator.",
         "I'm going to go climb the mountain now. They say the Mountain People are free, that they breed seed like in our old days. I was born free. I'll die free or die trying.",
       ],
     },
@@ -85,6 +85,7 @@ export const story = {
     "incubator": { tip: "PLACEHOLDER: incubator tooltip.", illustration: "incubator" },
     "seeds": { tip: "PLACEHOLDER: seeds tooltip." },
     "purify": { tip: "PLACEHOLDER: purify tooltip." },
+    "green": { tip: "A Green keeps Valley's incubators running for COVENANT." },
     "terrible": { tip: "PLACEHOLDER: terrible tooltip." },
     "let go": { tip: "PLACEHOLDER: let go tooltip." },
     "heritage recovery": { tip: "PLACEHOLDER: Heritage Recovery tooltip." },
@@ -131,15 +132,15 @@ export const story = {
       ambient: "wind",
       text: [
         "Sigh.",
-        "The crop's been absolutely {terrible} for the whole year. I'm running out of cash to purify my own seed, even with my duties as a Green. The rest of the village must be doing equally badly. We might have to {let go} of Auntie Mollie to survive the season.",
-        "If only we had some of the seed vault stash left -- we could have sold it to {Heritage Recovery}. They're paying so much for {old seed} now. It's insane.",
+        "The crop's been absolutely {terrible} for the whole year. I'm running out of cash to purify my own seed, even with my duties as a {Green}. The rest of the village must be doing equally badly. We might have to {let go} of Auntie Mollie to survive the season.",
+        "If only we'd kept any of the family's old seed. We could have sold it to {Heritage Recovery}. They're paying so much for {old seed} now. It's insane.",
       ],
       choices: [
         {
           label: "Sit and daydream on the porch.",
           moment: true,
           reveal: [
-            "I miss mother... ever since she went {mountain-mad}, the whole village's been doing worse.",
+            "I miss mother... ever since she went {mountain-mad}, this house has been doing worse.",
           ],
         },
         { label: "Head in.", next: "interior" },
@@ -164,7 +165,7 @@ export const story = {
         readLetter: {
           once: true,
           reveal: [
-            "The incubator next to me whirs to life. The screen on it reads \"UNREGISTERED GENETIC MATERIAL DETECTED. TURN IN TO HERITAGE RECOVERY? RICHES AWAIT.\"",
+            "The incubator next to me whirs to life. The screen on it reads \"UNREGISTERED GENETIC MATERIAL DETECTED. TURN IN TO HERITAGE RECOVERY WITHIN 24 HOURS. RICHES AWAIT.\"",
             "My breath catches. This could save Auntie Mollie. Or it could make me rich. I could trade for a new motorbike from COVENANT, at least. But what would Mother say?",
           ],
           showChoices: true,
@@ -193,9 +194,9 @@ export const story = {
       image: "commercialSnowMountain",
       ambient: "wind",
       text: [
-        "There's a fence at the edge of the mountains. COVENANT built it, when they came to take over Valley. Plastered all over are signs: \"SERVICE AREA ENDS. DEATH AWAITS.\"",
+        "Morning. There's a fence at the edge of the mountains. COVENANT built it, when they came to take over Valley. Plastered all over are signs: \"SERVICE AREA ENDS. DEATH AWAITS.\"",
         "Mother used to say COVENANT never bothered to claim these gods-damned mountains because no one could farm them. But they still bothered to brand the people who tried to climb the mountains '{mountain-mad}.'",
-        "I could put the seeds back. Or I could submit. But I want to be free. But with the storms getting worse, if the Mountain People really exist, they could use this seed.",
+        "I could put the seeds back. Or I could submit. But I want to be free, and see Mother again. Plus, the seed will only help COVENANT oppress us more.",
       ],
       choices: [
         { label: "Submit mother's seed.", ending: "heritage-recovered" },
