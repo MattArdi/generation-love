@@ -248,13 +248,18 @@ function goToScene(id) {
     flashTimers.forEach(clearTimeout);
     $("scene-flash-image").style.opacity = "0";
     setImages($("scene-image"), $("scene-overlay"), scene);
+    clearTimeout(fadeTimer);
+    $("scene-dim").style.transition = "";
     $("scene-dim").style.opacity = "0";
     screens.game.classList.toggle("moment", Boolean(scene.moment));
     $("scene-options").innerHTML = "";
     const text = $("scene-text");
     const ps = renderText(text, scene.text);
     text.scrollTop = 0;
-    typeOut(text, ps, { delay: START_DELAY_MS }, showChoicesAfterTyping);
+    typeOut(text, ps, { delay: START_DELAY_MS }, () => {
+      if (scene.fadeToBlack) fadeSceneToBlack(showChoicesAfterTyping);
+      else showChoicesAfterTyping();
+    });
     audio.playAmbient(scene.ambient ?? null);
   });
 }
@@ -328,6 +333,21 @@ function runStep(choice, i) {
   revealText(lines);
 }
 
+// After the last line of a scene with fadeToBlack, the picture slowly fades to
+// black, then the options appear.
+const FADE_TO_BLACK_MS = 4000;
+let fadeTimer = null;
+
+function fadeSceneToBlack(done) {
+  const dim = $("scene-dim");
+  const ms = reducedMotionQuery.matches ? 0 : FADE_TO_BLACK_MS;
+  dim.style.transition = `opacity ${ms}ms ease-in`;
+  void dim.offsetWidth;
+  dim.style.opacity = "1";
+  clearTimeout(fadeTimer);
+  fadeTimer = setTimeout(done, ms + 300);
+}
+
 // Fades the scene picture to another image (through the overlay layer).
 function fadeToImage(key) {
   const overlay = $("scene-overlay");
@@ -337,6 +357,7 @@ function fadeToImage(key) {
 
 function showChoicesAfterTyping() {
   renderChoices();
+  followText($("scene-text")); // the options take space; keep the last line in view
   focusFirstOption(screens.game);
 }
 

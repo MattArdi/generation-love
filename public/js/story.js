@@ -31,6 +31,8 @@
 //                   [{ label, requires: id, ... }]  only shown once option `id` has finished
 //                   [{ label, hideAfter: id, ... }] hidden once option `id` has finished
 //   moment:         true = the whole scene is text alone on a black screen
+//   fadeToBlack:    true = after the last line, the picture slowly fades to black,
+//                   then the options appear
 //
 // GLOSSARY entries: { tip, illustration, action }. `action` names an action of the
 // current scene that runs when the keyword is clicked (after its illustration closes).
@@ -53,6 +55,7 @@ export const story = {
     commercialMountainThunder: "img/commercial_mountain_thunder.png",
     commercialHouse: "img/commercial_house.webp",
     commercialInterior: "img/commercial_interior.png",
+    commercialHouseWinter: "img/commercial_house_winter.webp",
     mountainPeople: "img/mountain_people.webp",
     mountainPeopleDusk: "img/mountain_people_dusk.png",
     freeMountain: "img/free_mountain.png",
@@ -308,7 +311,8 @@ export const story = {
 
     // ---------- Scene 9 ----------
     "winter": {
-      image: "commercialInterior",
+      image: "commercialHouseWinter",
+      fadeToBlack: true,
       ambient: "wind",
       text: [
         "COVENANT makes good on their threat. No purification next season, for every house in the village.",

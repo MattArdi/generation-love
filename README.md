@@ -64,7 +64,7 @@ The full reference is at the top of `public/js/story.js`. In short:
 
 Glossary entries (`glossary` in `story.js`) give each keyword its tooltip and, optionally, an illustration that opens on click. An entry with `action` runs that scene action when the keyword is clicked (after its illustration closes); the keyword pulses until then. Scene 3 uses this: closing the letter brings up the incubator text and the choices.
 
-A scene with `moment: true` is text alone on a black screen. An option with `hideAfter: "id"` disappears once option `id` has been used (scene 3 hides [Submit mother's seed.] after [Think about it.]).
+A scene with `moment: true` is text alone on a black screen. A scene with `fadeToBlack: true` slowly fades its picture to black after the last line, then shows its options (scene 9). An option with `hideAfter: "id"` disappears once option `id` has been used (scene 3 hides [Submit mother's seed.] after [Think about it.]).
 
 The picture stays fixed at the top; when the text is longer than the space below it, only the text box scrolls, following the newest line while typing.
 
@@ -82,6 +82,7 @@ All artwork is in `public/img/` and listed in the `images` map in `story.js`:
 | `commercialMountainThunder` | `commercial_mountain_thunder.png` |
 | `commercialHouse` | `commercial_house.webp` |
 | `commercialInterior` | `commercial_interior.png` |
+| `commercialHouseWinter` | `commercial_house_winter.webp` |
 | `mountainPeople` | `mountain_people.webp` |
 | `mountainPeopleDusk` | `mountain_people_dusk.png` |
 | `freeMountain` | `free_mountain.png` |

@@ -98,7 +98,7 @@ The tent art uses patterned textiles, and the Three Sisters is a specific Indige
 - **Key objective:** The second temptation, with the cost stated: enough seed to feed him through winter, or to start a garden for every family.
 - **Key options:** [Give to Heritage Recovery.] goes to **Ending A** · [Save for Spring.] (he tells Mollie: "If we eat it now, there'll be nothing to plant come spring.") then [Continue.]
 
-## 9. Winter (`commercial_interior.png`), built
+## 9. Winter (`commercial_house_winter.webp`, fading to black), built
 - **Key exposition:** COVENANT revokes purification for every house in Valley. He folds his seed into packets made from old COVENANT contracts, as Mother did with her letter, and gives them all out. Auntie Mollie realises he has kept nothing to eat. He tells her this is the end of his story and the start of Valley's.
 - **Key objective:** A death the player saw coming: the cost was stated in scene 8, COVENANT's threat is carried out, and he chooses it in his own words.
 - **Key options:** [Continue.]
