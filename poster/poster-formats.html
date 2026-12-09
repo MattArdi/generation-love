@@ -5,37 +5,24 @@
 <title>SEEDS OF LOVE: A4 poster formats</title>
 <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
 <style>
-  /* Six A4 poster formats. Dashed boxes are image placeholders. */
+  /* Six A4 poster formats. Every format carries both key images: the incubator and the letter. */
   @page { size: A4; margin: 0; }
 
   :root {
     --ink: #000;
     --paper: #f2efe8;
     --key: #e8b33a;
-    --gray: #bdb8ab;
-    --gray-sky: #dcdcd6;
-    --green: #5f9e4a;
-    --sky: #6cc3d9;
     --red: #e0413b;
   }
 
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: #2a2a2a;
-    font-family: "VT323", monospace;
-    color: var(--paper);
-  }
+  body { margin: 0; background: #2a2a2a; font-family: "VT323", monospace; color: var(--paper); }
 
   .sheet { padding: 12mm; display: flex; flex-direction: column; align-items: center; gap: 4mm; }
   .caption { font-size: 7mm; color: #ccc; width: 210mm; }
   .caption b { color: var(--key); font-weight: normal; }
 
-  .page {
-    width: 210mm; height: 297mm;
-    position: relative; overflow: hidden;
-    background: var(--ink);
-  }
+  .page { width: 210mm; height: 297mm; position: relative; overflow: hidden; background: var(--ink); }
 
   @media print {
     body { background: none; }
@@ -44,107 +31,117 @@
     .page { break-after: page; }
   }
 
-  /* Placeholders */
-  .ph {
-    border: 0.6mm dashed rgba(0,0,0,0.45);
-    display: flex; align-items: center; justify-content: center;
-    text-align: center; font-size: 6mm; color: rgba(0,0,0,0.6);
-    letter-spacing: 0.3mm;
-  }
-  .ph.on-dark { border-color: rgba(255,255,255,0.5); color: rgba(255,255,255,0.75); }
-  .ph-gray  { background: linear-gradient(var(--gray-sky) 55%, var(--gray) 55%); }
-  .ph-green { background: linear-gradient(var(--sky) 55%, var(--green) 55%); }
-  .ph-obj   { background: #3a3a3a; }
-  .ph-qr    { background: #fff; border-color: #000; color: #000; font-size: 7mm; }
-
+  img { display: block; image-rendering: pixelated; }
+  .abs { position: absolute; }
+  .fill { width: 100%; height: 100%; object-fit: cover; }
+  .fit { object-fit: contain; }
+  .qr { background: #fff; }
   .chip { display: inline-block; background: var(--paper); color: var(--ink); padding: 1.5mm 4mm; }
   .key { color: var(--key); }
-  .abs { position: absolute; }
-  .url { font-size: 5.5mm; letter-spacing: 0.2mm; }
 
   /* ---------- 1. Game screen ---------- */
-  .p1 .frame { left: 14mm; right: 14mm; top: 16mm; height: 102mm; }
-  .p1 .title { left: 14mm; top: 130mm; font-size: 26mm; line-height: 0.9; margin: 0; letter-spacing: 1mm; }
-  .p1 .body { left: 14mm; right: 14mm; top: 186mm; font-size: 9mm; line-height: 1.15; }
-  .p1 .options { left: 14mm; right: 14mm; top: 228mm; display: flex; justify-content: space-between; align-items: center; font-size: 9mm; }
-  .p1 .qr { width: 46mm; height: 46mm; }
-  .p1 .foot { left: 14mm; bottom: 10mm; font-size: 6mm; color: #8d8a84; }
+  .p1 .frame { left: 14mm; right: 14mm; top: 14mm; height: 80mm; }
+  .p1 .title { left: 14mm; top: 98mm; font-size: 21mm; line-height: 1; margin: 0; letter-spacing: 1mm; font-weight: normal; }
+  .p1 .body { left: 14mm; right: 14mm; top: 121mm; font-size: 8.5mm; line-height: 1.15; }
+  .p1 .pair { left: 14mm; right: 14mm; top: 150mm; height: 80mm; display: flex; justify-content: space-between; align-items: flex-end; }
+  .p1 .item { width: 78mm; text-align: center; font-size: 7mm; }
+  .p1 .item img { width: 70mm; height: 66mm; margin: 0 auto 2mm; }
+  .p1 .vs { font-size: 9mm; color: #8d8a84; align-self: center; }
+  .p1 .options { left: 14mm; right: 14mm; top: 236mm; display: flex; justify-content: space-between; align-items: center; font-size: 8.5mm; }
+  .p1 .options img { width: 40mm; height: 40mm; }
+  .p1 .foot { left: 14mm; right: 14mm; bottom: 7mm; font-size: 5.5mm; color: #8d8a84; text-align: center; }
 
   /* ---------- 2. Before / after ---------- */
-  .p2 .top { left: 0; right: 0; top: 0; height: 128mm; border: 0; }
-  .p2 .bottom { left: 0; right: 0; bottom: 0; height: 128mm; border: 0; }
+  .p2 .top { left: 0; right: 0; top: 0; height: 128mm; }
+  .p2 .bottom { left: 0; right: 0; bottom: 0; height: 128mm; }
   .p2 .band { left: 0; right: 0; top: 128mm; height: 41mm; background: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; }
   .p2 .band h1 { margin: 0; font-weight: normal; font-size: 22mm; line-height: 0.9; letter-spacing: 1mm; }
   .p2 .band p { margin: 1mm 0 0; font-size: 6.5mm; color: #b9b5ad; }
   .p2 .gray-line { left: 12mm; top: 12mm; font-size: 11mm; color: #3a3a3a; }
-  .p2 .green-line { left: 12mm; bottom: 14mm; font-size: 11mm; }
+  .p2 .incubator { right: 8mm; top: 22mm; width: 96mm; height: 106mm; }
+  .p2 .green-line { right: 12mm; top: 176mm; font-size: 10mm; background: var(--paper); color: var(--ink); padding: 1mm 4mm; }
+  .p2 .letter { left: 6mm; bottom: 8mm; width: 92mm; height: 92mm; }
   .p2 .qr-tile { right: 12mm; bottom: 12mm; background: #fff; padding: 3mm; color: #000; text-align: center; font-size: 5.5mm; }
-  .p2 .qr { width: 40mm; height: 40mm; border: 0; }
+  .p2 .qr-tile img { width: 40mm; height: 40mm; }
 
-  /* ---------- 3. The letter ---------- */
+  /* ---------- 3. The letter on the table ---------- */
   .p3 { background: #e9e4d8; color: #222; }
   .p3 .head { left: 16mm; top: 16mm; font-size: 8mm; letter-spacing: 1mm; }
-  .p3 .note { left: 16mm; right: 16mm; top: 34mm; font-size: 12mm; line-height: 1.1; }
-  .p3 .note .sig { display: block; text-align: right; margin-top: 4mm; }
-  .p3 .envelope { left: 30mm; right: 30mm; top: 112mm; height: 118mm; background: #f7f4ec; border-color: rgba(0,0,0,0.4); }
-  .p3 .stamp { right: 18mm; top: 196mm; width: 58mm; padding: 4mm; background: #fff;
-    outline: 1.2mm dotted #999; outline-offset: -1.6mm; text-align: center; color: #000; font-size: 5mm; transform: rotate(4deg); }
-  .p3 .stamp .qr { width: 46mm; height: 46mm; border-style: solid; }
-  .p3 .foot { left: 16mm; bottom: 14mm; font-size: 7mm; }
+  .p3 .note { left: 16mm; right: 16mm; top: 32mm; font-size: 12mm; line-height: 1.1; }
+  .p3 .note .sig { display: block; text-align: right; margin-top: 3mm; }
+  .p3 .incubator { left: -14mm; top: 104mm; width: 112mm; height: 150mm; }
+  .p3 .incubator-note { left: 16mm; top: 252mm; font-size: 7mm; color: #6d6253; }
+  .p3 .letter { left: 84mm; top: 112mm; width: 112mm; height: 112mm; }
+  .p3 .stamp { right: 16mm; top: 214mm; width: 50mm; padding: 3.5mm; background: #fff;
+    outline: 1.2mm dotted #999; outline-offset: -1.6mm; text-align: center; color: #000; font-size: 4.6mm; transform: rotate(4deg); }
+  .p3 .stamp img { width: 43mm; height: 43mm; }
+  .p3 .foot { left: 16mm; bottom: 12mm; font-size: 6.5mm; }
 
   /* ---------- 4. Covenant ad, defaced ---------- */
   .p4 { background: #f4f6f7; color: #1e2a33; }
   .p4 .brand { left: 16mm; top: 14mm; font-size: 9mm; letter-spacing: 2mm; }
   .p4 .headline { left: 16mm; right: 16mm; top: 30mm; font-size: 24mm; line-height: 0.9; color: #1e4f8a; }
-  .p4 .incubator { left: 40mm; right: 40mm; top: 86mm; height: 128mm; background: #dfe5ea; border-color: rgba(0,0,0,0.35); }
-  .p4 .fine { left: 16mm; right: 16mm; bottom: 12mm; font-size: 4.6mm; line-height: 1.15; color: #6b7680; }
-  .p4 .sticker { right: 10mm; top: 170mm; width: 92mm; background: var(--key); color: #000; padding: 5mm;
+  .p4 .incubator { left: 18mm; top: 80mm; width: 130mm; height: 150mm; }
+  .p4 .fine { left: 16mm; right: 16mm; bottom: 10mm; font-size: 4.6mm; line-height: 1.15; color: #6b7680; }
+  .p4 .sticker { right: 8mm; top: 150mm; width: 104mm; background: var(--key); color: #000; padding: 5mm;
     transform: rotate(-7deg); box-shadow: 1.5mm 1.5mm 0 rgba(0,0,0,0.25); }
-  .p4 .sticker h2 { margin: 0 0 2mm; font-weight: normal; font-size: 12mm; line-height: 0.95; }
-  .p4 .sticker p { margin: 0 0 3mm; font-size: 6mm; line-height: 1.1; }
-  .p4 .sticker .row { display: flex; gap: 4mm; align-items: flex-end; }
-  .p4 .sticker .qr { width: 38mm; height: 38mm; flex: none; }
-  .p4 .sticker .title { font-size: 9mm; line-height: 0.95; }
+  .p4 .sticker h2 { margin: 0 0 1mm; font-weight: normal; font-size: 11.5mm; line-height: 0.95; }
+  .p4 .sticker p { margin: 0 0 2mm; font-size: 6mm; line-height: 1.1; }
+  .p4 .sticker .row { display: flex; gap: 3mm; align-items: center; }
+  .p4 .sticker .letter { width: 46mm; height: 46mm; flex: none; }
+  .p4 .sticker .qr { width: 40mm; height: 40mm; flex: none; }
+  .p4 .sticker .title { font-size: 8mm; text-align: center; margin-top: 1mm; letter-spacing: 0.5mm; }
 
   /* ---------- 5. Seed packet ---------- */
   .p5 { background: #e8dcc0; color: #2b2116; }
   .p5 .packet { left: 14mm; right: 14mm; top: 14mm; bottom: 14mm; border: 1mm solid #2b2116; }
-  .p5 .strip { left: 14mm; right: 14mm; top: 14mm; height: 16mm; background: #2b2116; color: #e8dcc0; display: flex; align-items: center; justify-content: space-between; padding: 0 6mm; font-size: 7mm; letter-spacing: 1mm; }
-  .p5 .title { left: 22mm; right: 22mm; top: 36mm; font-size: 24mm; line-height: 0.9; text-align: center; }
-  .p5 .variety { left: 22mm; right: 22mm; top: 61mm; font-size: 7mm; text-align: center; letter-spacing: 0.5mm; }
-  .p5 .window { left: 22mm; right: 22mm; top: 75mm; height: 98mm; border-color: rgba(0,0,0,0.5); }
-  .p5 .info { left: 22mm; top: 182mm; width: 100mm; font-size: 6.6mm; line-height: 1.25; }
-  .p5 .info div { display: flex; justify-content: space-between; border-bottom: 0.4mm solid rgba(0,0,0,0.3); padding: 0.6mm 0; }
-  .p5 .barcode { right: 22mm; top: 182mm; width: 52mm; text-align: center; font-size: 5mm; }
-  .p5 .barcode .qr { width: 52mm; height: 52mm; }
-  .p5 .foot { left: 22mm; right: 22mm; bottom: 20mm; font-size: 6mm; text-align: center; }
+  .p5 .strip { left: 14mm; right: 14mm; top: 14mm; height: 15mm; background: #2b2116; color: #e8dcc0; display: flex; align-items: center; justify-content: space-between; padding: 0 6mm; font-size: 7mm; letter-spacing: 1mm; }
+  .p5 .title { left: 22mm; right: 22mm; top: 33mm; font-size: 22mm; line-height: 0.9; text-align: center; }
+  .p5 .variety { left: 22mm; right: 22mm; top: 56mm; font-size: 6.5mm; text-align: center; letter-spacing: 0.5mm; }
+  .p5 .window { left: 22mm; right: 22mm; top: 67mm; height: 76mm; border: 0.6mm solid #2b2116; }
+  .p5 .pair { left: 22mm; right: 22mm; top: 148mm; height: 62mm; display: flex; justify-content: space-between; }
+  .p5 .cell { width: 78mm; text-align: center; font-size: 6.5mm; position: relative; }
+  .p5 .cell img { width: 52mm; height: 52mm; margin: 0 auto 1mm; }
+  .p5 .cross { position: absolute; left: 50%; top: 26mm; transform: translate(-50%, -50%) rotate(-12deg);
+    border: 0.8mm solid var(--red); color: var(--red); background: rgba(232,220,192,0.85); padding: 0.5mm 3mm; font-size: 7.5mm; white-space: nowrap; }
+  .p5 .info { left: 22mm; top: 216mm; width: 100mm; font-size: 6.4mm; line-height: 1.2; }
+  .p5 .info div { display: flex; justify-content: space-between; border-bottom: 0.4mm solid rgba(0,0,0,0.3); padding: 0.5mm 0; }
+  .p5 .barcode { right: 22mm; top: 212mm; width: 48mm; text-align: center; font-size: 5mm; }
+  .p5 .barcode img { width: 48mm; height: 48mm; }
+  .p5 .foot { left: 22mm; right: 22mm; bottom: 18mm; font-size: 6mm; text-align: center; }
 
   /* ---------- 6. Your layout, tightened ---------- */
-  .p6 .hero { left: 0; right: 0; top: 0; height: 120mm; border: 0; }
+  .p6 .hero { left: 0; right: 0; top: 0; height: 120mm; }
   .p6 .title-chip { left: 12mm; top: 104mm; font-size: 17mm; padding: 2mm 6mm; color: var(--red); line-height: 1; }
   .p6 .feature { left: 12mm; right: 12mm; display: flex; gap: 8mm; align-items: center; }
-  .p6 .f1 { top: 136mm; }
-  .p6 .f2 { top: 196mm; flex-direction: row-reverse; text-align: right; }
-  .p6 .feature .ph { width: 56mm; height: 52mm; flex: none; }
+  .p6 .f1 { top: 134mm; }
+  .p6 .f2 { top: 192mm; flex-direction: row-reverse; text-align: right; }
+  .p6 .feature img { width: 58mm; height: 56mm; flex: none; }
   .p6 .feature h3 { margin: 0 0 2mm; font-weight: normal; font-size: 9mm; }
   .p6 .feature p { margin: 0; font-size: 7mm; line-height: 1.15; color: #cfcbc3; }
-  .p6 .play { left: 0; right: 0; bottom: 0; height: 40mm; background: var(--paper); color: #000; display: flex; align-items: center; justify-content: space-between; padding: 0 12mm; }
+  .p6 .play { left: 0; right: 0; bottom: 0; height: 42mm; background: var(--paper); color: #000; display: flex; align-items: center; justify-content: space-between; padding: 0 12mm; }
   .p6 .play .big { font-size: 15mm; line-height: 0.9; }
-  .p6 .play .qr { width: 32mm; height: 32mm; }
+  .p6 .play .url { font-size: 5.5mm; }
+  .p6 .play img { width: 34mm; height: 34mm; }
 </style>
 </head>
 <body>
 
 <!-- 1 -->
 <div class="sheet">
-  <div class="caption"><b>1. THE GAME SCREEN.</b> The poster is a frame from the game: image, text with yellow keywords, options. Instantly says "this is a text game". Lowest risk.</div>
+  <div class="caption"><b>1. THE GAME SCREEN.</b> A frame from the game. The incubator and the letter sit side by side as the two sides of the choice, captioned like in-game keywords.</div>
   <div class="page p1">
-    <div class="abs ph ph-gray frame">GRAY LANDSCAPE</div>
-    <h1 class="abs title">SEEDS<br>OF LOVE</h1>
+    <div class="abs frame"><img class="fill" src="../public/img/landscape-gray.png" alt=""></div>
+    <h1 class="abs title">SEEDS OF LOVE</h1>
     <div class="abs body">A letter from your <span class="key">mother</span> holds the only <span class="key">seeds</span> in the valley that don't need <span class="key">permission</span> to grow.</div>
+    <div class="abs pair">
+      <div class="item"><img class="fit" src="../public/img/incubator.png" alt=""><span class="key">[THE INCUBATOR]</span><br>decides what grows</div>
+      <div class="vs">OR</div>
+      <div class="item"><img class="fit" src="../public/img/letter.png" alt=""><span class="key">[THE LETTER]</span><br>needs no permission</div>
+    </div>
     <div class="abs options">
       <span>[SCAN TO PLAY]</span>
-      <div class="ph ph-qr qr">QR</div>
+      <img class="qr" src="qr.png" alt="">
       <span>[10 MINUTES]</span>
     </div>
     <div class="abs foot">A short text game with pixel art. Best played with sound.<br>seeds-of-love.elirproject.workers.dev</div>
@@ -153,23 +150,25 @@
 
 <!-- 2 -->
 <div class="sheet">
-  <div class="caption"><b>2. BEFORE / AFTER.</b> Gray landscape on top, green below, title in the seam. Uses your two landscapes as the whole message. Strongest at a distance.</div>
+  <div class="caption"><b>2. BEFORE / AFTER.</b> The incubator stands in the gray half, the letter lies in the green half. Each key image belongs to its world.</div>
   <div class="page p2">
-    <div class="abs ph ph-gray top">GRAY LANDSCAPE (FULL BLEED)</div>
+    <div class="abs top"><img class="fill" src="../public/img/landscape-gray.png" alt=""></div>
     <div class="abs gray-line">EVERY SEED A PROMISE.</div>
+    <img class="abs incubator fit" src="../public/img/incubator.png" alt="">
     <div class="abs band">
       <h1>SEEDS OF LOVE</h1>
       <p>The only seeds in the valley that don't need permission to grow.</p>
     </div>
-    <div class="abs ph ph-green bottom">GREEN LANDSCAPE (FULL BLEED)</div>
+    <div class="abs bottom"><img class="fill" src="../public/img/landscape-green.png" alt=""></div>
     <div class="abs green-line">BORROW, GROW, RETURN.</div>
-    <div class="abs qr-tile"><div class="ph ph-qr qr">QR</div>SCAN TO PLAY</div>
+    <img class="abs letter fit" src="../public/img/letter.png" alt="">
+    <div class="abs qr-tile"><img class="qr" src="qr.png" alt="">SCAN TO PLAY</div>
   </div>
 </div>
 
 <!-- 3 -->
 <div class="sheet">
-  <div class="caption"><b>3. THE LETTER.</b> The poster is the mother's letter. Envelope as the centrepiece, the QR code as the postage stamp. Most intimate; an artefact from the world.</div>
+  <div class="caption"><b>3. THE LETTER ON THE TABLE.</b> The dilemma scene as a still life: the letter in the light, the incubator looming at the edge. The QR code is the postage stamp.</div>
   <div class="page p3">
     <div class="abs head">SEEDS OF LOVE</div>
     <div class="abs note">
@@ -178,26 +177,29 @@
       Borrow, grow, return.
       <span class="sig">Mum</span>
     </div>
-    <div class="abs ph envelope">ENVELOPE WITH SEEDS</div>
-    <div class="abs stamp"><div class="ph ph-qr qr">QR</div>POSTAGE: SCAN TO OPEN</div>
+    <img class="abs incubator fit" src="../public/img/incubator.png" alt="">
+    <div class="abs incubator-note">It does not insist. It waits.</div>
+    <img class="abs letter fit" src="../public/img/letter.png" alt="">
+    <div class="abs stamp"><img class="qr" src="qr.png" alt="">POSTAGE: SCAN TO OPEN</div>
     <div class="abs foot">A short text game. seeds-of-love.elirproject.workers.dev</div>
   </div>
 </div>
 
 <!-- 4 -->
 <div class="sheet">
-  <div class="caption"><b>4. THE COVENANT AD, DEFACED.</b> A clean corporate ad for the incubator, with a yellow sticker slapped over it. Satire first; the critique is visible before anyone plays.</div>
+  <div class="caption"><b>4. THE COVENANT AD, DEFACED.</b> The incubator is the product in a clean corporate ad. The letter arrives on the sticker slapped over it.</div>
   <div class="page p4">
     <div class="abs brand">COVENANT</div>
     <div class="abs headline">EVERY SEED<br>A PROMISE.</div>
-    <div class="abs ph incubator">INCUBATOR</div>
+    <img class="abs incubator fit" src="../public/img/incubator.png" alt="">
     <div class="abs sticker">
       <h2>THEIR SEEDS NEED PERMISSION.</h2>
-      <p>Ours don't.</p>
+      <p>Ours came in a letter.</p>
       <div class="row">
-        <div class="ph ph-qr qr">QR</div>
-        <div class="title">SEEDS<br>OF<br>LOVE</div>
+        <img class="letter fit" src="../public/img/letter.png" alt="">
+        <img class="qr" src="qr.png" alt="">
       </div>
+      <div class="title">SEEDS OF LOVE<br>SCAN TO PLAY</div>
     </div>
     <div class="abs fine">Activation subject to account standing. Incubator remains Covenant property. Unregistered genetic material must be surrendered. Heritage Recovery rewards available. Every seed a promise.</div>
   </div>
@@ -205,42 +207,45 @@
 
 <!-- 5 -->
 <div class="sheet">
-  <div class="caption"><b>5. THE SEED PACKET.</b> The poster is an oversized packet of open seed. Game facts as growing instructions; the QR code sits where the barcode would.</div>
+  <div class="caption"><b>5. THE SEED PACKET.</b> An oversized packet of open seed. The letter is listed as the contents; the incubator is stamped NOT REQUIRED.</div>
   <div class="page p5">
     <div class="abs packet"></div>
     <div class="abs strip"><span>OPEN-POLLINATED</span><span>NO ACTIVATION REQUIRED</span></div>
     <div class="abs title">SEEDS OF LOVE</div>
     <div class="abs variety">HEIRLOOM VARIETY: "GENERATION LOVE"</div>
-    <div class="abs ph ph-green window">GREEN LANDSCAPE</div>
+    <div class="abs window"><img class="fill" src="../public/img/landscape-green.png" alt=""></div>
+    <div class="abs pair">
+      <div class="cell"><img class="fit" src="../public/img/letter.png" alt="">CONTAINS: 1 LETTER</div>
+      <div class="cell"><img class="fit" src="../public/img/incubator.png" alt=""><span class="cross">NOT REQUIRED</span>INCUBATOR</div>
+    </div>
     <div class="abs info">
       <div><span>SOW</span><span>Anytime</span></div>
       <div><span>GROWING TIME</span><span>10 minutes</span></div>
-      <div><span>CONTAINS</span><span>1 letter</span></div>
       <div><span>ENDINGS</span><span>3</span></div>
       <div><span>BEST WITH</span><span>Sound</span></div>
     </div>
-    <div class="abs barcode"><div class="ph ph-qr qr">QR</div>SCAN TO SOW</div>
+    <div class="abs barcode"><img class="qr" src="qr.png" alt="">SCAN TO SOW</div>
     <div class="abs foot">Save some. Pass it on.</div>
   </div>
 </div>
 
 <!-- 6 -->
 <div class="sheet">
-  <div class="caption"><b>6. YOUR LAYOUT, TIGHTENED.</b> Same structure as your draft: bigger title, real copy instead of lorem ipsum, matching feature rows, a full-width play bar with a larger QR code.</div>
+  <div class="caption"><b>6. YOUR LAYOUT, TIGHTENED.</b> Your draft's structure: bigger title, real copy, matching feature rows for the incubator and the letter, a full-width play bar.</div>
   <div class="page p6">
-    <div class="abs ph ph-green hero">GREEN LANDSCAPE (FULL BLEED)</div>
+    <div class="abs hero"><img class="fill" src="../public/img/landscape-green.png" alt=""></div>
     <div class="abs chip title-chip">SEEDS OF LOVE</div>
     <div class="abs feature f1">
-      <div class="ph ph-obj on-dark">INCUBATOR</div>
+      <img class="fit" src="../public/img/incubator.png" alt="">
       <div><h3><span class="chip">SEED INCUBATOR</span></h3><p>Leased, never sold. It decides what grows, and who eats.</p></div>
     </div>
     <div class="abs feature f2">
-      <div class="ph ph-obj on-dark">LETTER</div>
+      <img class="fit" src="../public/img/letter.png" alt="">
       <div><h3><span class="chip">FORGOTTEN LETTERS</span></h3><p>Your mother's seeds need no permission. The incubator has noticed.</p></div>
     </div>
     <div class="abs play">
       <div><div class="big">PLAY NOW!</div><div class="url">seeds-of-love.elirproject.workers.dev</div></div>
-      <div class="ph ph-qr qr">QR</div>
+      <img class="qr" src="qr.png" alt="">
     </div>
   </div>
 </div>
