@@ -44,7 +44,7 @@ function keywordData(word, tip, illo) {
     const key = (tip ? tip.slice(1) : word).trim().toLowerCase();
     const entry = story.glossary?.[key];
     if (!entry) console.warn(`No glossary entry for "${key}"`);
-    return { tip: entry?.tip ?? "", illo: entry?.illustration };
+    return { tip: entry?.tip ?? "", illo: entry?.illustration, then: entry?.action };
   }
   return { tip, illo };
 }
@@ -59,7 +59,12 @@ function renderParagraph(text, extraClass = "") {
       html += `<button type="button" class="act" data-action="${escapeHtml(actId.trim())}">[${escapeHtml(actLabel)}]</button>`;
     } else {
       const k = keywordData(word, tip?.trim(), illo?.trim());
-      const illoAttr = k.illo ? ` data-illustration="${escapeHtml(k.illo)}"` : "";
+      let illoAttr = k.illo ? ` data-illustration="${escapeHtml(k.illo)}"` : "";
+      // A keyword whose glossary entry names an action of the current scene unlocks
+      // that action when clicked; it pulses until then.
+      if (k.then && current?.scene.actions?.[k.then] && !current.done.has(k.then)) {
+        illoAttr += ` data-then="${escapeHtml(k.then)}"`;
+      }
       html += `<button type="button" class="kw" data-tip="${escapeHtml(k.tip)}"${illoAttr}>${escapeHtml(word)}</button>`;
     }
     last = m.index + m[0].length;
@@ -231,13 +236,20 @@ function goToScene(id) {
     console.error(`Unknown scene: ${id}`);
     return;
   }
-  current = { scene, done: new Set(), usedChoices: new Set(), choicesShown: !scene.choicesHidden };
+  current = {
+    scene,
+    done: new Set(),          // actions already used
+    usedChoices: new Set(),   // reveal / steps options that are finished
+    stepIndex: new Map(),     // how far each steps option has got
+    choicesShown: !scene.choicesHidden,
+  };
   preloadEffects(scene);
   showScreen("game", () => {
     flashTimers.forEach(clearTimeout);
     $("scene-flash-image").style.opacity = "0";
     setImages($("scene-image"), $("scene-overlay"), scene);
-    screens.game.classList.remove("moment");
+    $("scene-dim").style.opacity = "0";
+    screens.game.classList.toggle("moment", Boolean(scene.moment));
     $("scene-options").innerHTML = "";
     const text = $("scene-text");
     const ps = renderText(text, scene.text);
@@ -272,8 +284,13 @@ function renderChoices() {
   const box = $("scene-options");
   box.innerHTML = "";
   if (!current || !current.choicesShown) return;
-  (current.scene.choices ?? []).forEach((choice, i) => {
+  const choices = current.scene.choices ?? [];
+  choices.forEach((choice, i) => {
     if (current.usedChoices.has(i)) return;
+    if (choice.requires) {
+      const needed = choices.findIndex((c) => c.id === choice.requires);
+      if (needed >= 0 && !current.usedChoices.has(needed)) return;
+    }
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "option";
@@ -281,6 +298,7 @@ function renderChoices() {
     btn.addEventListener("click", () => {
       if (choice.ending) goToEnding(choice.ending);
       else if (choice.next) goToScene(choice.next);
+      else if (choice.steps) runStep(choice, i);
       else if (choice.reveal) {
         current.usedChoices.add(i);
         if (choice.moment) showMoment(choice.reveal);
@@ -289,6 +307,17 @@ function renderChoices() {
     });
     box.appendChild(btn);
   });
+}
+
+// A steps option (e.g. [Climb.]) adds its next line each time it is clicked, and can
+// darken the picture a little more each time. It disappears after its last line.
+function runStep(choice, i) {
+  const n = current.stepIndex.get(i) ?? 0;
+  const line = choice.steps[n];
+  current.stepIndex.set(i, n + 1);
+  if (n + 1 >= choice.steps.length) current.usedChoices.add(i);
+  if (choice.dim) $("scene-dim").style.opacity = String((n + 1) / choice.steps.length);
+  revealText([line]);
 }
 
 function showChoicesAfterTyping() {
@@ -322,8 +351,11 @@ function showMoment(paragraphs) {
 // ---------- In-text actions ----------
 
 function runAction(button) {
+  runActionById(button.dataset.action, button);
+}
+
+function runActionById(id, button) {
   if (!current) return;
-  const id = button.dataset.action;
   const action = current.scene.actions?.[id];
   if (!action) {
     console.error(`Unknown action: ${id}`);
@@ -333,7 +365,7 @@ function runAction(button) {
   current.done.add(id);
 
   if (action.effect) runEffect(action.effect);
-  if (action.once) {
+  if (action.once && button?.classList.contains("act")) {
     button.classList.add("done");
     button.setAttribute("aria-disabled", "true");
   }
@@ -426,21 +458,50 @@ document.querySelectorAll(".scene-text").forEach((el) => el.addEventListener("sc
 const illoBox = $("illustration");
 let illoReturnFocus = null;
 
+let illoThen = null;
+
+// An illustration has either a short `caption`, or longer `text` (narration) and
+// `letter` (a quoted document), which are typed out in a scrolling box.
 function openIllustration(id, from) {
   const illo = story.illustrations[id];
   if (!illo) return;
   hideTooltip();
+  typing?.complete();
+  const long = Boolean(illo.text || illo.letter);
+  illoBox.classList.toggle("has-text", long);
   $("illustration-image").src = illo.src;
-  $("illustration-image").alt = illo.caption ?? "";
-  $("illustration-caption").textContent = illo.caption ?? "";
+  $("illustration-image").alt = illo.alt ?? illo.caption ?? "";
+  const caption = $("illustration-caption");
+  const box = $("illustration-text");
+  caption.textContent = illo.caption ?? "";
+  caption.hidden = !illo.caption;
+  box.hidden = !long;
+  box.innerHTML = "";
   illoReturnFocus = from;
+  illoThen = from?.dataset.then ?? null;
   illoBox.hidden = false;
-  $("illustration-close").focus();
+  $("illustration-close").focus({ preventScroll: true });
+
+  if (long) {
+    const narration = (illo.text ?? []).map((t) => renderParagraph(t)).join("");
+    const letter = illo.letter ? `<div class="letter">${illo.letter.map((t) => renderParagraph(t)).join("")}</div>` : "";
+    box.innerHTML = narration + letter;
+    box.scrollTop = 0;
+    typeOut(box, Array.from(box.querySelectorAll("p")), { delay: 300 });
+  }
 }
 
 function closeIllustration() {
+  typing?.complete();
   illoBox.hidden = true;
   illoReturnFocus?.focus({ preventScroll: true });
+  // A keyword that unlocks an action (e.g. reading the letter) runs it once closed.
+  if (illoThen) {
+    const id = illoThen;
+    illoThen = null;
+    illoReturnFocus?.removeAttribute("data-then");
+    runActionById(id);
+  }
 }
 
 document.addEventListener("click", (e) => {
@@ -448,6 +509,10 @@ document.addEventListener("click", (e) => {
   if (!kw) return;
   if (kw.dataset.illustration) {
     openIllustration(kw.dataset.illustration, kw);
+  } else if (kw.dataset.then) {
+    const id = kw.dataset.then;
+    kw.removeAttribute("data-then");
+    runActionById(id);
   } else {
     // Touch screens have no hover: a tap toggles the tooltip.
     if (tooltip.hidden) showTooltip(kw);

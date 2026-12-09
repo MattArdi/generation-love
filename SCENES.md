@@ -17,7 +17,7 @@ Twelve scenes on the main path, four endings. Scenes 1 and 2 are built; scene 3 
 - **Key objective:** The central choice from the splash text, with a real cost on both sides: selling feeds Mollie this winter.
 - **Key options:** [Pry up a floorboard.] (action) · [Submit the letter.] goes to **Ending A** · [Hide the letter and go to the mountain.]
 
-## 4. The foot of the mountain (`snow_mountain.png`)
+## 4. The foot of the mountain (`commercial_snow_mountain.png`)
 - **Key exposition:** Covenant shown, not explained: a fence and a sign. "COVENANT SERVICE AREA ENDS. Unregistered genetic material beyond this point is a biohazard. Report sightings to Heritage Recovery." Covenant never claimed the mountain because no machine can farm it. "Mountain-mad" is what Covenant calls the people who leave.
 - **Key objective:** Commit to the climb, knowing the system calls it madness.
 - **Key options:** [Climb.] · [Turn back.] goes to **Ending B**
@@ -37,7 +37,7 @@ Twelve scenes on the main path, four endings. Scenes 1 and 2 are built; scene 3 
 - **Key objective:** Make the free land real and flawed, and present the escapist option openly.
 - **Key options:** [Stay behind the Wall.] goes to **Ending C** · [Take seed back down.]
 
-## 8. The return (`snow_mountain.png`, then `commercial_interior.png`)
+## 8. The return (`commercial_snow_mountain.png`, then `commercial_interior.png`)
 - **Key exposition:** He comes down in late autumn. Covenant has marked him mountain-mad: his incubator light is red and will stay red. Heritage Recovery makes the offer again, bigger: sell the Plains seed and eat this winter.
 - **Key objective:** The second temptation, now with what he knows. Then spread the seed the way his mother did.
 - **Key options:** [Sell the seed.] goes to **Ending A** · [Fold the seed into letters, one for every house.] (moment: he writes "Borrow, grow, return.")

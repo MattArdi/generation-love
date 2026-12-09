@@ -20,6 +20,8 @@
   --color-tooltip-bg: var(--color-text);
   --color-tooltip-text: var(--color-bg);
   --color-flash: #ffffff;                 /* thunder flash */
+  --color-letter-text: #e9dcc0;           /* Mother's handwriting in the letter */
+  --color-letter-rule: var(--color-green);
 
   /* Font */
   --font: "VT323", monospace;

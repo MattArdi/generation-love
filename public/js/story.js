@@ -24,6 +24,16 @@
 //                   [{ label, reveal: [...] }]  add text, then the option disappears
 //                   [{ label, reveal: [...], moment: true }]  the text appears alone, centred
 //                                             on an empty screen; other options centred below
+//                   [{ id, label, steps: [...], dim: true }]  each click adds the next line
+//                                             (and darkens the picture); gone after the last
+//                   [{ label, requires: id, ... }]  only shown once option `id` has finished
+//   moment:         true = the whole scene is text alone on a black screen
+//
+// GLOSSARY entries: { tip, illustration, action }. `action` names an action of the
+// current scene that runs when the keyword is clicked (after its illustration closes).
+//
+// ILLUSTRATIONS: { src, caption } for a short caption, or { src, text: [...], letter: [...] }
+// for narration plus a quoted document, typed out in a scrolling box.
 //
 // ENDINGS have image, overlay, ambient, title and text.
 
@@ -43,7 +53,7 @@ export const story = {
     freeMountain: "img/free_mountain.png",
     freeHouse: "img/free_house.webp",
     forestGrave: "img/forest_grave.png",
-    snowMountain: "img/snow_mountain.png",
+    commercialSnowMountain: "img/commercial_snow_mountain.png",
     snowMountainTrees: "img/snow_mountain_trees.webp",
     // Earlier versions, still used by the poster mockups.
     gray: "img/landscape-gray.png",
@@ -57,7 +67,16 @@ export const story = {
     },
     letter: {
       src: "img/letter.webp",
-      caption: "PLACEHOLDER: letter description.",
+      alt: "An open envelope full of golden seeds.",
+      text: [
+        "A bunch of seeds, golden seeds, spill out onto the ground. The letter's written on an old COVENANT contract. The copy we get every year, when we purify seeds. Reminding us that the grown seed can only be eaten, that replanting them won't work. A symbol of our servitude. I recognize Mother's scrawling writing -- her journals are on the wall.",
+      ],
+      letter: [
+        "Son,",
+        "I remember the days when we had our own seed. Before we sold them all to COVENANT. Before the incubator.",
+        "These are the last of our free seed. It grows true. Won't be the best crop, but hardy. Lived through many a storm, in the old times. Fourteen generations of the family bred this seed. Use it well.",
+        "I'm going to go climb the mountain now. They say the Mountain People are free, that they breed seed like in our old days. I was born free. I'll die free or die trying.",
+      ],
     },
   },
 
@@ -71,7 +90,7 @@ export const story = {
     "heritage recovery": { tip: "PLACEHOLDER: Heritage Recovery tooltip." },
     "old seed": { tip: "PLACEHOLDER: old seed tooltip." },
     "mountain-mad": { tip: "PLACEHOLDER: mountain-mad tooltip." },
-    "letter": { tip: "PLACEHOLDER: letter tooltip.", illustration: "letter" },
+    "letter": { tip: "PLACEHOLDER: letter tooltip.", illustration: "letter", action: "readLetter" },
   },
 
   // Looped ambient tracks and one-off sound effects. Drop the files into public/audio/.
@@ -140,23 +159,105 @@ export const story = {
         pry: {
           once: true,
           reveal: ["Oh, it's a {letter}."],
+        },
+        // Runs when the player closes the letter (see glossary "letter").
+        readLetter: {
+          once: true,
+          reveal: [
+            "The incubator next to me whirs to life. The screen on it reads \"UNREGISTERED GENETIC MATERIAL DETECTED. TURN IN TO HERITAGE RECOVERY? RICHES AWAIT.\"",
+            "My breath catches. This could save Auntie Mollie. Or it could make me rich. I could trade for a new motorbike from COVENANT, at least. But what would Mother say?",
+          ],
           showChoices: true,
         },
       },
       choicesHidden: true,
       choices: [
-        { label: "To be continued.", ending: "to-be-continued" },
+        { label: "Submit mother's seed.", ending: "heritage-recovered" },
+        { label: "Think about it.", next: "dinner" },
+      ],
+    },
+
+    "dinner": {
+      moment: true,
+      ambient: "rain",
+      text: [
+        "I'll think about it tomorrow. Let's make dinner.",
+      ],
+      choices: [
+        { label: "Continue.", next: "fence" },
+      ],
+    },
+
+    // ---------- Scene 4 ----------
+    "fence": {
+      image: "commercialSnowMountain",
+      ambient: "wind",
+      text: [
+        "There's a fence at the edge of the mountains. COVENANT built it, when they came to take over Valley. Plastered all over are signs: \"SERVICE AREA ENDS. DEATH AWAITS.\"",
+        "Mother used to say COVENANT never bothered to claim these gods-damned mountains because no one could farm them. But they still bothered to brand the people who tried to climb the mountains '{mountain-mad}.'",
+        "I could put the seeds back. Or I could submit. But I want to be free. But with the storms getting worse, if the Mountain People really exist, they could use this seed.",
+      ],
+      choices: [
+        { label: "Submit mother's seed.", ending: "heritage-recovered" },
+        { label: "Put the seeds back.", ending: "under-the-floorboards" },
+        { label: "Climb in hope.", next: "climb" },
+      ],
+    },
+
+    // ---------- Scene 5 ----------
+    "climb": {
+      image: "commercialSnowMountain",
+      ambient: "wind",
+      text: [
+        "I climb the fence as the sun rises. In honor of Mother.",
+      ],
+      choices: [
+        {
+          id: "climb",
+          label: "Climb.",
+          dim: true,
+          steps: [
+            "It's cold.",
+            "Valley looks so far away.",
+            "The fields are glinting golden in the sun.",
+            "I wonder what Auntie Mollie will think when she finds my house empty.",
+            "Will COVENANT replace me?",
+            "Just another Green Man.",
+            "Faint.",
+          ],
+        },
+        { label: "Continue.", requires: "climb", ending: "to-be-continued" },
       ],
     },
   },
 
   endings: {
-    "to-be-continued": {
-      title: "TO BE CONTINUED",
+    // ---------- Ending A ----------
+    "heritage-recovered": {
+      title: "HERITAGE RECOVERED",
+      image: "commercialMountain",
+      ambient: "hum",
+      text: [
+        "PLACEHOLDER: Ending A. You submit Mother's seed. Auntie Mollie eats this winter. Next season's COVENANT seed arrives with a new line on the sack: NOW WITH HERITAGE DROUGHT TOLERANCE.",
+      ],
+    },
+
+    // ---------- Ending B ----------
+    "under-the-floorboards": {
+      title: "UNDER THE FLOORBOARDS",
       image: "commercialInterior",
       ambient: "rain",
       text: [
-        "PLACEHOLDER: the story continues from the letter.",
+        "PLACEHOLDER: Ending B. You put the seeds back under the floorboard. Years later, another Green pries up the same board.",
+      ],
+    },
+
+    "to-be-continued": {
+      title: "TO BE CONTINUED",
+      image: "commercialSnowMountain",
+      ambient: "wind",
+      text: [
+        "PLACEHOLDER: the story continues with the Mountain People.",
       ],
     },
   },

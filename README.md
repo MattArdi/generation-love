@@ -55,12 +55,16 @@ The full reference is at the top of `public/js/story.js`. In short:
     { label: "Head in.", next: "another-scene" },
     { label: "Look around.", reveal: ["Extra text."] },       // adds text, then disappears
     { label: "Sit and daydream.", reveal: ["..."], moment: true },  // text alone, centred; other options centred below
+    { id: "climb", label: "Climb.", steps: ["...", "..."], dim: true },  // one line per click, picture darkens
+    { label: "Continue.", requires: "climb", ending: "ending-id" },      // appears after "climb" is finished
     { label: "The end.", ending: "ending-id" },
   ],
 },
 ```
 
-Glossary entries (`glossary` in `story.js`) give each keyword its tooltip and, optionally, an illustration that opens on click.
+Glossary entries (`glossary` in `story.js`) give each keyword its tooltip and, optionally, an illustration that opens on click. An entry with `action` runs that scene action when the keyword is clicked (after its illustration closes); the keyword pulses until then. Scene 3 uses this: closing the letter brings up the incubator text and the choices.
+
+A scene with `moment: true` is text alone on a black screen (the dinner scene).
 
 The picture stays fixed at the top; when the text is longer than the space below it, only the text box scrolls, following the newest line while typing.
 
@@ -81,7 +85,7 @@ All artwork is in `public/img/` and listed in the `images` map in `story.js`:
 | `freeMountain` | `free_mountain.png` |
 | `freeHouse` | `free_house.webp` |
 | `forestGrave` | `forest_grave.png` |
-| `snowMountain` | `snow_mountain.png` |
+| `commercialSnowMountain` | `commercial_snow_mountain.png` |
 | `snowMountainTrees` | `snow_mountain_trees.webp` |
 | illustration `incubator` | `incubator.webp` |
 | illustration `letter` | `letter.webp` |

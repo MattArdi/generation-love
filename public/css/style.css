@@ -160,6 +160,16 @@ button {
 
 .frame-flash.on { animation: flash 450ms ease-out; }
 
+/* Darkens the picture step by step (the climb). */
+.frame-dim {
+  position: absolute;
+  inset: 0;
+  background: var(--color-bg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1200ms ease;
+}
+
 @keyframes flash {
   0%   { opacity: 0.55; }
   15%  { opacity: 0; }
@@ -190,6 +200,11 @@ button {
   display: inline;
   text-align: left;
 }
+
+/* A keyword the player must click to continue pulses gently until clicked. */
+.kw[data-then] { animation: kw-pulse 1.6s ease-in-out infinite; }
+
+@keyframes kw-pulse { 50% { opacity: 0.45; } }
 
 .kw:hover, .kw:focus-visible {
   text-decoration: underline;
@@ -281,6 +296,45 @@ button {
   margin: 12px 0 16px;
 }
 
+/* Long illustrations (the letter): darker backdrop, smaller picture, scrolling text below. */
+.illustration.has-text { background: rgba(0, 0, 0, 0.96); }
+
+.illustration.has-text .illustration-box {
+  max-width: 640px;
+  max-height: 92vh;
+  max-height: 92dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.illustration.has-text .illustration-image {
+  width: min(200px, 40vw);
+  flex: none;
+}
+
+.illustration-text {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  text-align: left;
+  margin: 12px 0 16px;
+  padding-right: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-dim) transparent;
+}
+
+.illustration-text[hidden] { display: none; }
+.illustration-text p { margin: 0 0 14px; }
+.illustration-text p[hidden] { display: none; }
+
+/* A quoted document inside an illustration, such as Mother's letter. */
+.letter {
+  border-left: 3px solid var(--color-letter-rule);
+  padding-left: 14px;
+  color: var(--color-letter-text);
+}
+
 /* ---------- Sound toggle ---------- */
 
 .sound-toggle {
@@ -309,4 +363,5 @@ button {
   .screen, .screen.fading, .illustration { animation: none; }
   .frame-image { transition: none; }
   .frame-flash.on { animation: none; }
+  .kw[data-then] { animation: none; text-decoration: underline; }
 }
