@@ -333,7 +333,38 @@ export const story = {
         "I only have one last wish, Auntie. Bury me here in Valley, so I'll always be with you all.",
       ],
       choices: [
-        { label: "Continue.", ending: "to-be-continued" },
+        { label: "Continue.", next: "spring" },
+      ],
+    },
+
+    // ---------- Scene 10 ----------
+    "spring": {
+      image: "freeMountain",
+      ambient: "birdsong",
+      text: [
+        "Now, when spring comes to Valley, Valley greets it in green. Green! The color of the free seed!",
+        "COVENANT cuts off commercial seed to Valley. But Valley's got the free seed, now. The first harvest of free seed is small; just enough to live. But the second is grand, and Valley fills the barn with seed. With each successive harvest, Valley celebrates the Green Man.",
+      ],
+      choices: [
+        { label: "Visit the Green Man's grave.", next: "grave" },
+      ],
+    },
+
+    // ---------- Scene 11 ----------
+    "grave": {
+      image: "forestGrave",
+      ambient: "birdsong",
+      text: [
+        "They buried him on a shaded mound, facing COVENANT's great city. A reminder that while Valley might be free, the city isn't. Not yet.",
+        "That's your job, journeyman.",
+      ],
+      choices: [
+        {
+          id: "meaning",
+          label: "What do you mean?",
+          reveal: ["Traditional farming practices are under threat across the world."],
+        },
+        { label: "Continue.", requires: "meaning", ending: "to-be-continued" },
       ],
     },
   },
@@ -371,10 +402,10 @@ export const story = {
 
     "to-be-continued": {
       title: "TO BE CONTINUED",
-      image: "commercialHouse",
-      ambient: "wind",
+      image: "forestGrave",
+      ambient: "birdsong",
       text: [
-        "PLACEHOLDER: the story continues in scene 10, spring in Valley.",
+        "PLACEHOLDER: scene 11 continues with what is happening in the real world, and what the player can do.",
       ],
     },
   },

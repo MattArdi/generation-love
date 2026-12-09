@@ -103,21 +103,61 @@ The tent art uses patterned textiles, and the Three Sisters is a specific Indige
 - **Key objective:** A death the player saw coming: the cost was stated in scene 8, COVENANT's threat is carried out, and he chooses it in his own words.
 - **Key options:** [Continue.]
 
-## 10. The freed house (`free_house.webp`)
-- **Key exposition:** Auntie Mollie found him, and the letters. She planted hers. Others planted theirs. When the Stewards came, the whole village refused together, one unplugged incubator at a time, over several seasons. The first harvest was small. The second was not.
-- **Key objective:** Joy that is collective, slow and earned, not a sudden revolt.
-- **Must pay off from scene 9:** COVENANT has already cut Valley off, so the village has nothing left to lose. Planting the free seed is its only way to eat, which makes the revolt a necessity, not a whim.
-- **Key options:** [Visit the grave.]
+## 10. Spring (`free_mountain.png`), built
+- **Key exposition:** Valley greets spring in green. COVENANT cuts off commercial seed, but Valley has the free seed. The first harvest is small, the second grand; the barn fills; each harvest, Valley celebrates the Green Man.
+- **Key objective:** Joy that is collective and slow (two harvests), with COVENANT's cut-off paid off.
+- **Key options:** [Visit the Green Man's grave.]
 
-## 11. The grave (`forest_grave.png`)
-- **Key exposition:** His grave on the hill. In the distance, Covenant's city, still standing. Mollie leaves a folded letter of seed on the grave.
-- **Key objective:** Mourning, and a reminder that Covenant still exists. The village is free, the world is not.
-- **Key options:** [Leave a seed.] · [Look out over the valley.]
+## 11. The grave (`forest_grave.png`), built up to the first reveal
+- **Key exposition:** He is buried on a shaded mound facing COVENANT's city. Valley is free; the city is not. "That's your job, journeyman." [What do you mean?] reveals: "Traditional farming practices are under threat across the world."
+- **Key objective:** Turn from the story to the player's world.
 
-## 12. Ending: SEEDS OF LOVE (`free_mountain.png`)
-- **Key exposition:** The valley green under the same mountain. Final line in the region of: *"Borrow, grow, return."*
-- **Key objective:** Close the loop: the letter he found became the letters he sent.
+### Proposed addition, DRAFT, not implemented
+Two step options, reusing the [Climb.] mechanic, one line per click. The game's own voice speaks here, as in "That's your job, journeyman."
+
+**Opening line, after the reveal:**
+> COVENANT is a story. The rest of this is not.
+
+**[Show me.]** (one real case per click)
+1. East Java, Indonesia, 2005 to 2010. More than a dozen farmers are prosecuted after seed companies accuse them of stealing seed. In 2013, the Constitutional Court rules that small farmers may breed their own varieties without a permit.
+2. Campoalegre, Colombia, 2011. Under a seed certification rule, authorities seize and destroy around 60 to 70 tonnes of rice seed. After a national farmers' strike in 2013, the rule is suspended.
+3. Mexico and the United States, 1999. A US patent is granted on a yellow bean of Mexican origin, and fees are charged on imported beans. It takes until 2008 for the patent office to reject it.
+4. The Mekong Delta, Vietnam. Over 300 farmer seed clubs supply seed to some 24,000 households. Since a 2018 law, a variety must be legally protected before it can be sold, and many clubs cannot afford it.
+5. Northern Thailand. Karen rotational farming, honoured as national heritage, now runs up against national park rules.
+6. Worldwide. Four companies sell more than half of all commercial seed.
+
+**[What can I do?]** (one action per click)
+1. Grow something from seed you can save. Heirloom and open-pollinated seed grows true. Hybrid seed does not.
+2. Find a seed library or a seed swap. Borrow seed, grow it, return more.
+3. Buy from farmers who save and share their own seed.
+4. Learn whose land and knowledge your food comes from, and back their right to keep it.
+5. Watch your country's seed laws. The rules on who may save seed are being written now.
+
+**Closing line, then the ending:**
+> Borrow, grow, return.
+
+**Options:** [Continue.] goes to scene 12
+
+### Notes
+- Each case is sourced (see "Sources for the scene 11 addition" below). In the game, each place name could be a yellow keyword whose tooltip names the source.
+- A final "Sources" screen, reachable from the ending, would let players check every claim.
+- "Borrow, grow, return" is set up by scene 7 ("If a community takes, they give back") and matches the real Dayak seed house in Tumbang Oroi, where one bottle of seed borrowed is returned as two.
+
+## 12. Ending: SEEDS OF LOVE
+- **Image:** `free_mountain.png` is now used in scene 10. `free_house.webp` is unused and would suit a final image of Valley at peace.
 - **Key options:** [PLAY AGAIN]
+
+### Sources for the scene 11 addition
+- East Java prosecutions: https://www.resilience.org/?p=1849356 , https://asianfarmers.org/case-documentation-indonesian-farmers-jailed-for-planting-%e2%80%9ccompany%e2%80%9d-corn-seeds/
+- Indonesia Constitutional Court 2013: https://www.hukumonline.com/berita/a/petani-kecil-boleh-kembangkan-varietas-tanpa-izin-lt51e7cb2a46e96/
+- Colombia Resolution 970: https://grain.org/e/4779 , https://gmwatch.org/en/news/archive/2013/15062-colombian-farmers-get-seeds-control-law-suspended
+- Enola bean: https://www.isaaa.org/kc/cropbiotechupdate/article/default.asp?ID=2488
+- Vietnam seed clubs: https://glis.fao.org/glis/csures/2861?page=7 , https://www.croptrust.org/news-events/news/vietnams-seed-clubs-fed-a-nation-now-they-face-new-barriers/
+- Karen rotational farming: https://www.prachatham.com/posts/07092569 , https://www.thaipbs.or.th/news/content/337490
+- Seed market concentration: https://fortune.com/2026/08/25/bayer-corteva-firms-half-world-seed-supply-italian-farmers-banks/ , https://farmaction.us/wp-content/uploads/2024/08/Seeds-and-Pesticides_Farm-Action.pdf
+- Hybrid seed does not breed true: https://extension.missouri.edu/news/saving-seeds-not-a-good-investment
+- Seed libraries: https://pubintlaw.org/cases-and-projects/seed-libraries-in-pennsylvania-allowed-to-engage-in-free-seed-exchange/
+- Dayak seed house: https://mongabay.co.id/2022/10/05/varietas-lokal-dan-sumber-pangan-masyarakat-dayak-di-kalimantan-tengah/amp/
 
 ## Other endings
 | Ending | From | Image | Content |
