@@ -106,7 +106,7 @@ export const story = {
         "Mark Rosewater, head designer of the first trading card game Magic: The Gathering, once said that ['restrictions breed creativity'](https://youtu.be/QHHg99hwQGY?t=3204) and I wholeheartedly agree. I decided to set 3 key restrictions:",
         "1. A textgame. I write very long, so I wanted to try to fix that.",
         "2. Public or Creative Commons pixel art only. No AI art, images, pixelart, etc!",
-        "3. The story is mine. I used an AI assistant (Claude) to build the website's code, research the real-world sources, and suggest edits and a few short lines, which I reviewed and chose whether to keep.",
+        "3. No AI to help me writing. I think the broad outsourcing of independent writing to AI is despicable.",
         "Then I went looking for causes. In the end I settled on farming. It started because I wanted to write about a world without copyright (Aaron Swartz is a personal hero of mine). I then realized that this would be jumping the gun -- I should write about how copyright and IP causes sorrow to the world: it takes away cultural innovations that originally benefit the many, and places them in the hands of a few. So I thought close to my heart. At home in Indonesia, I'm a farmer. So why not write about farming?",
       ],
     },
