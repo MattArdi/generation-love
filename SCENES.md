@@ -93,20 +93,24 @@ The tent art uses patterned textiles, and the Three Sisters is a specific Indige
 - Evolutionary populations: https://pmc.ncbi.nlm.nih.gov/articles/PMC7708809
 - Community seed banks, Nepal: https://alliancebioversityciat.org/stories/nepali-community-seedbanks-join-forces-conserve-agrobiodiversity , https://agris.fao.org/search/en/records/64746b21bf943c8c7980335d
 
-## 8. The return (`commercial_snow_mountain.png`, then `commercial_interior.png`)
-- **Key exposition:** He comes down in late autumn. Covenant has marked him mountain-mad: his incubator light is red and will stay red. Heritage Recovery makes the offer again, bigger: sell the Mountain seed and eat this winter.
-- **Key objective:** The second temptation, now with what he knows. Then spread the seed the way his mother did.
-- **Key options:** [Sell the seed.] goes to **Ending A** · [Fold the seed into letters, one for every house.] (moment: he writes "Borrow, grow, return.")
+## 8. The return (`commercial_house.webp`), built
+- **Key exposition:** He comes home as the first snow falls. The incubator reads ACCOUNT FLAGGED: MOUNTAIN-MAD. PURIFICATION CAPABILITIES REVOKED, then HERITAGE RECOVERY WELCOMES YOU! RICHES AWAIT. FAILURE TO COMPLY MAY LEAD TO SERVICE REVOCATION FOR COMMUNITY. Auntie Mollie wants to eat the seed now.
+- **Key objective:** The second temptation, with the cost stated: enough seed to feed him through winter, or to start a garden for every family.
+- **Key options:** [Give to Heritage Recovery.] goes to **Ending A** · [Save for Spring.] (he tells Mollie: "If we eat it now, there'll be nothing to plant come spring.") then [Continue.]
 
 ## 9. Winter (black screen, moment)
 - **Key exposition:** "The incubator's light stayed red all winter." He gave the seed away and kept none to eat.
 - **Key objective:** The cost, caused by the system, not by the mountain. No violence; just a locked machine.
 - **Key options:** [Continue.]
 - **Screen text:** YOU DIED.
+- **Must pay off from scene 8:**
+  - **The threat.** COVENANT carries out "SERVICE REVOCATION FOR COMMUNITY": it cuts off purification for the whole of Valley because he did not comply. This is also what pushes the village to act in scene 10.
+  - **The refusal.** He turned Auntie Mollie away when she asked to eat the seed. Scene 9 should show what that cost her and him, so the refusal is not forgotten.
 
 ## 10. The freed house (`free_house.webp`)
 - **Key exposition:** Auntie Mollie found him, and the letters. She planted hers. Others planted theirs. When the Stewards came, the whole village refused together, one unplugged incubator at a time, over several seasons. The first harvest was small. The second was not.
 - **Key objective:** Joy that is collective, slow and earned, not a sudden revolt.
+- **Must pay off from scene 9:** COVENANT has already cut Valley off, so the village has nothing left to lose. Planting the free seed is its only way to eat, which makes the revolt a necessity, not a whim.
 - **Key options:** [Visit the grave.]
 
 ## 11. The grave (`forest_grave.png`)
