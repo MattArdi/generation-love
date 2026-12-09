@@ -58,6 +58,37 @@ This is the destroyed vs renewed contrast you wanted, made into the climax. The 
 - **Trial expires (stays):** the overlay drops. His land is half green, and real. A neighbour arrives to trade seed. Final image: the seed tin open on the table.
 - **Signs the contract (leaves):** the screen freezes on the trial-perfect landscape. Text: *"Your trial has been converted to a subscription."* Cut to black.
 
+## The key artefact: the seed packet
+
+A seed packet his mother folded from the fine print of the instant age.
+
+- **Front:** a page of a licence agreement or terms of service from before the departure. *"Licensee may not copy, reproduce, repair or modify..."*
+- **Back:** his mother's handwriting. *"Beans. Swapped with Odile, spring 2131. Sow after the last frost. Save the fattest pods."*
+- **Inside:** seed that breeds true.
+
+### Why this object
+It holds all four steps on one piece of paper:
+1. **Instant age:** the licence text is the lock.
+2. **Departure:** the document is worthless paper now that its owners have gone.
+3. **Choice:** EASE's service contract arrives on the same kind of paper.
+4. **Commons:** the commons is literally written on the back of the lock.
+
+### Role in the encounter
+- It is the first image of the game: a close-up packet that the player can flip between front and back.
+- The ending is an action performed with it. If he stays, he folds EASE's unsigned contract into a new packet, fills it with seed and gives it to the neighbour. The contract becomes a seed packet. If he signs, the packet stays on the table, unopened.
+
+### Pixel-art needs
+- One close-up, front and back (about 64x96), readable at a glance.
+- Use invented legal text and no real logos.
+
+### Plausibility
+In a paperless instant age, paper is rare. The contract arrives as a printed document by delivery drone because the keyholders require a handwritten signature for service contracts. That drone is the last instant delivery he receives.
+
+### Alternatives considered
+- **The service contract alone:** covers steps 1 and 3, but not the commons.
+- **The seed tin alone:** covers the commons and his mother, but not the lock.
+- **His old delivery-rider phone:** covers the instant age and his service, but not the commons. It can stay in the house as set dressing.
+
 ## Real-world dependencies to draw parallels to
 
 ### Ownership turning into access
