@@ -69,7 +69,7 @@ export const story = {
       src: "img/letter.webp",
       alt: "An open envelope full of golden seeds.",
       text: [
-        "A bunch of seeds, golden seeds, spill out onto the ground. The letter's written on an old COVENANT contract. The copy we get every year, when we purify seeds. Reminding us that the grown seed can only be eaten, that replanting them won't work. A symbol of our servitude. I recognize Mother's scrawling writing -- her journals are on the wall.",
+        "A bunch of seeds, golden seeds, spill out onto the ground. The letter's written on an old COVENANT contract. The copy we get every year, when we purify seeds. Reminding us that the grown seed can only be eaten, that replanting it won't work. A symbol of our servitude. I recognize Mother's scrawling writing -- her journals are on the wall.",
       ],
       letter: [
         "Son,",
@@ -110,7 +110,8 @@ export const story = {
       image: "commercialMountain",
       ambient: "wind",
       text: [
-        "Right then auntie! Your {incubator}'s right as rain now. How's your harvest been this year, Auntie Mollie?",
+        "I close the panel. Auntie Mollie's incubator hums green again.",
+        "Right then, Auntie! Your {incubator}'s right as rain now. How's your harvest been this year, Auntie Mollie?",
         "Real bad, real bad. The storms've been killin' mah {seeds} like no other this year! How'm I to survive another year? I've barely got enough to ride out this winter, much less {purify} the next season's seeds.",
         "[[You can hear the distant thunder.|thunder]]",
         "Aw, well, ya better be heading home. Green Man be gone!",
