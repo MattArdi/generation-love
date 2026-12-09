@@ -59,7 +59,9 @@ The full reference is at the top of `public/js/story.js`. In short:
 },
 ```
 
-Glossary entries (`glossary` in `story.js`) give each keyword its tooltip and, optionally, an illustration that opens on click (marked with a small `*`).
+Glossary entries (`glossary` in `story.js`) give each keyword its tooltip and, optionally, an illustration that opens on click.
+
+All text is typed out, with a longer pause between paragraphs; options appear once typing ends. Clicking the page or pressing Space or Enter shows the rest at once. Speeds are set at the top of the Typewriter section in `public/js/main.js` (`TYPE_MS`, `PARAGRAPH_PAUSE_MS`, `START_DELAY_MS`). Players whose device asks for reduced motion get the text at once.
 
 Controls: mouse or touch; number keys 1 to 9 pick options; Escape closes an illustration.
 

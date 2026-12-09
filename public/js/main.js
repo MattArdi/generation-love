@@ -14,6 +14,7 @@ const screens = {
 
 const audio = new AudioManager(story.audio);
 let activeScreen = "splash";
+const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 // Move focus to the first option only for keyboard players, so mouse players
 // don't see a highlighted option on every new screen.
@@ -67,13 +68,103 @@ function renderParagraph(text, extraClass = "") {
   return `<p${extraClass ? ` class="${extraClass}"` : ""}>${html}</p>`;
 }
 
+// Both return the new <p> elements so they can be typed out.
 function renderText(container, paragraphs) {
   container.innerHTML = paragraphs.map((t) => renderParagraph(t)).join("");
+  return Array.from(container.children);
 }
 
 function appendText(container, paragraphs) {
-  container.insertAdjacentHTML("beforeend", paragraphs.map((t) => renderParagraph(t, "revealed")).join(""));
+  const before = container.children.length;
+  container.insertAdjacentHTML("beforeend", paragraphs.map((t) => renderParagraph(t)).join(""));
+  return Array.from(container.children).slice(before);
 }
+
+// ---------- Typewriter ----------
+// Text is typed out a character at a time, with a longer pause between paragraphs.
+// Clicking the page or pressing Space/Enter shows the rest at once.
+
+const TYPE_MS = 28;          // per character
+const PARAGRAPH_PAUSE_MS = 650; // between paragraphs
+const START_DELAY_MS = 350;  // before the first paragraph of a new screen
+
+let typing = null;
+
+function textNodesOf(el) {
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  return nodes;
+}
+
+// Types out `paragraphs` (elements already in the page), then calls onDone.
+function typeOut(container, paragraphs, { delay = 0 } = {}, onDone) {
+  // If something is still typing, fill it in at once (without its follow-up) before starting.
+  typing?.complete();
+  const items = paragraphs.map((p) => {
+    const nodes = textNodesOf(p);
+    const texts = nodes.map((n) => n.nodeValue);
+    nodes.forEach((n) => { n.nodeValue = ""; });
+    p.hidden = true;
+    return { p, nodes, texts };
+  });
+
+  let pi = 0, ni = 0, ci = 0, timer = null, finished = false;
+  container.setAttribute("aria-busy", "true");
+
+  const complete = () => {
+    if (finished) return false;
+    finished = true;
+    clearTimeout(timer);
+    for (const it of items) {
+      it.p.hidden = false;
+      it.nodes.forEach((n, i) => { n.nodeValue = it.texts[i]; });
+    }
+    container.removeAttribute("aria-busy");
+    typing = null;
+    return true;
+  };
+
+  const finish = () => { if (complete()) onDone?.(); };
+
+  const step = () => {
+    if (pi >= items.length) return finish();
+    const it = items[pi];
+    it.p.hidden = false;
+    if (ni >= it.nodes.length) {
+      pi += 1; ni = 0; ci = 0;
+      timer = setTimeout(step, pi < items.length ? PARAGRAPH_PAUSE_MS : 0);
+      return;
+    }
+    const full = it.texts[ni];
+    if (ci >= full.length) { ni += 1; ci = 0; return step(); }
+    ci += 1;
+    it.nodes[ni].nodeValue = full.slice(0, ci);
+    timer = setTimeout(step, TYPE_MS);
+  };
+
+  typing = {
+    finish,
+    complete,
+    cancel() { finished = true; clearTimeout(timer); container.removeAttribute("aria-busy"); typing = null; },
+  };
+
+  if (reducedMotionQuery.matches) finish();
+  else timer = setTimeout(step, delay);
+}
+
+function cancelTyping() { typing?.cancel(); }
+
+// Skip: click anywhere except links and buttons, or press Space / Enter.
+document.addEventListener("click", (e) => {
+  if (typing && !e.target.closest("button, a")) typing.finish();
+});
+document.addEventListener("keydown", (e) => {
+  if (typing && (e.key === " " || e.key === "Enter")) {
+    e.preventDefault();
+    typing.finish();
+  }
+}, true);
 
 // ---------- Images ----------
 
@@ -134,8 +225,9 @@ function goToScene(id) {
     flashTimers.forEach(clearTimeout);
     $("scene-flash-image").style.opacity = "0";
     setImages($("scene-image"), $("scene-overlay"), scene);
-    renderText($("scene-text"), scene.text);
-    renderChoices();
+    $("scene-options").innerHTML = "";
+    const text = $("scene-text");
+    typeOut(text, renderText(text, scene.text), { delay: START_DELAY_MS }, showChoicesAfterTyping);
     audio.playAmbient(scene.ambient ?? null);
   });
 }
@@ -149,7 +241,12 @@ function goToEnding(id) {
   showScreen("ending", () => {
     setImages($("ending-image"), $("ending-overlay"), ending);
     $("ending-title").textContent = ending.title;
-    renderText($("ending-text"), ending.text);
+    $("restart").hidden = true;
+    const text = $("ending-text");
+    typeOut(text, renderText(text, ending.text), { delay: START_DELAY_MS }, () => {
+      $("restart").hidden = false;
+      focusFirstOption(screens.ending);
+    });
     audio.playAmbient(ending.ambient ?? null);
   });
 }
@@ -169,13 +266,23 @@ function renderChoices() {
       else if (choice.next) goToScene(choice.next);
       else if (choice.reveal) {
         current.usedChoices.add(i);
-        appendText($("scene-text"), choice.reveal);
-        renderChoices();
-        focusFirstOption(screens.game);
+        revealText(choice.reveal);
       }
     });
     box.appendChild(btn);
   });
+}
+
+function showChoicesAfterTyping() {
+  renderChoices();
+  focusFirstOption(screens.game);
+}
+
+// Adds paragraphs to the scene, types them out, then shows the choices again.
+function revealText(paragraphs) {
+  $("scene-options").innerHTML = "";
+  const text = $("scene-text");
+  typeOut(text, appendText(text, paragraphs), { delay: PARAGRAPH_PAUSE_MS / 2 }, showChoicesAfterTyping);
 }
 
 // ---------- In-text actions ----------
@@ -192,15 +299,13 @@ function runAction(button) {
   current.done.add(id);
 
   if (action.effect) runEffect(action.effect);
-  if (action.reveal) appendText($("scene-text"), action.reveal);
   if (action.once) {
     button.classList.add("done");
     button.setAttribute("aria-disabled", "true");
   }
-  if (action.showChoices && !current.choicesShown) {
-    current.choicesShown = true;
-    renderChoices();
-  }
+  if (action.showChoices) current.choicesShown = true;
+  if (action.reveal) revealText(action.reveal);
+  else if (action.showChoices) showChoicesAfterTyping();
 }
 
 document.addEventListener("click", (e) => {
@@ -210,7 +315,6 @@ document.addEventListener("click", (e) => {
 
 // ---------- Effects ----------
 
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let flashTimers = [];
 
 function preloadEffects(scene) {
@@ -230,7 +334,7 @@ function runEffect(effect) {
   flashTimers = [];
   img.src = story.images[effect.image] ?? "";
 
-  if (reducedMotion.matches) {
+  if (reducedMotionQuery.matches) {
     // No flicker: show the lightning once, briefly.
     img.style.opacity = "1";
     flashTimers.push(setTimeout(() => { img.style.opacity = "0"; }, 700));
@@ -350,7 +454,10 @@ soundBtn.addEventListener("click", () => {
 
 // ---------- Start ----------
 
+// Splash: type the description, then show [BEGIN].
 $("splash-tagline").textContent = story.description;
+$("begin").hidden = true;
+typeOut(screens.splash, [$("splash-tagline")], { delay: 600 }, () => { $("begin").hidden = false; });
 document.title = story.title;
 updateSoundLabel();
 
@@ -361,6 +468,7 @@ $("begin").addEventListener("click", () => {
 
 $("restart").addEventListener("click", () => {
   audio.playAmbient(null);
+  cancelTyping();
   showScreen("splash");
 });
 

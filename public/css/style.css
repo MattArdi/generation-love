@@ -134,7 +134,7 @@ button {
 
 .scene-text p { margin: 0 0 14px; }
 
-.scene-text p.revealed { animation: fade-in 500ms ease-out; }
+.scene-text p[hidden], .splash-tagline[hidden] { display: none; }
 
 .ending-title {
   font-weight: normal;
@@ -154,12 +154,6 @@ button {
   text-decoration: underline;
   text-underline-offset: 4px;
   outline: none;
-}
-
-.kw[data-illustration]::after {
-  content: "*";
-  font-size: 0.7em;
-  vertical-align: super;
 }
 
 /* [Actions] inside the text: thunder, prying up a floorboard, and so on. */
@@ -271,7 +265,7 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .screen, .screen.fading, .illustration, .scene-text p.revealed { animation: none; }
+  .screen, .screen.fading, .illustration { animation: none; }
   .frame-image { transition: none; }
   .frame-flash.on { animation: none; }
 }
