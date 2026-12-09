@@ -2,15 +2,29 @@
 
 This replaces the story sections of `DESIGN.md`: the pear, the pump and the boarding-day structure. The core of DESIGN.md still applies: the fleet, EASE, SKIP vs WAIT and the BOARD button.
 
-## The shared premise: "They left, and took the keys."
+## The world rule: one change only
 
-Before the fleet left, Elsewhere did not destroy anything. It did something quieter: it kept the **licences**. The seeds, machines and enzymes that could repair Earth are still here, but they are locked under single-season licences, dealer-only firmware and sealed patents. The licence servers, the authorised dealers and the depots left with the fleet.
+**The one change: most of humanity has left Earth.**
 
-The GREEN MAN's work is to repair the land **without the keys**.
+Everything else is Earth as it is today: today's technology, today's products, today's licences and locks. Every detail in the game must pass one test: *does it exist today, or does it follow directly from people leaving?* If neither, cut it.
+
+- **How they left** (ships, cryosleep, the destination) stays offstage and unexplained. Explaining it adds more inventions.
+- **No invented companies or invented technologies.** No activator-locked seed, no Elsewhere monopoly. The locks are today's real locks.
+- **EASE** passes the test only as an ordinary assistant still running on servers that nobody switched off. It is not a new technology.
+
+### The speculative question
+*If the owners of every licence left tomorrow, which locks would still hold?*
+
+- **Legal locks dissolve.** Patents and licence terms need courts and enforcers, and they left.
+- **Technical and biological locks stay.** Firmware that demands a dealer code still demands it. F1 hybrid seed still does not breed true. Abandoned servers still brick the devices that depend on them.
+
+That is the critique: we have built repair dependency into code and biology, not just into law, and it outlasts the people who could grant permission. The GREEN MAN's work is to repair the land **without the keys**.
+
+Real-world precedent: Nest shut down the Revolv smart-home hub on 15 May 2016, which made every hub stop working, including those sold with a promise of lifetime service.
 
 This joins the two critiques into one argument:
 - **Escapism:** the people who could have fixed the planet left it.
-- **Enclosure:** the tools to fix it exist, but someone else owns the right to use them.
+- **Enclosure:** the tools to fix it are locked, and the locks outlive their owners.
 
 ---
 
@@ -35,12 +49,12 @@ Draw each landscape **once**: one composition (horizon, hill, house, path). Then
 **Artefact: his mother's seed tin.**
 
 ### World
-Before departure, Elsewhere's agricultural division replaced the valley's seed stock with licensed hybrid seed under single-season terms. The latest lines carry a genetic lock: the seed only germinates after a spray of a proprietary activator compound, sold through Elsewhere depots. The depots are closed. The licensed fields are dust.
+For decades the valley was sown with F1 hybrid seed bought fresh every season, as most commercial farms do today. Seed saved from F1 hybrids does not breed true: the offspring revert toward their parents and lose the hybrid's vigour. Remaking the hybrid requires the parent lines, and those are held by the seed companies, which have left. Nobody remains to enforce a licence, but the biology still enforces the dependency. The fields are dust.
 
 His mother never signed up. She left a tin of open-pollinated seed: beans, kale, a local wheat, wildflowers for the margins. Each packet carries her handwriting: where it came from, who it was swapped with, the year.
 
 ### The encounter: planting day
-- EASE offers a **Legacy Licence**, free for the Rooted: one drone-drop of licensed seed and activator, enough for the whole valley. *"A full harvest this year. No effort required."* The licence covers one season.
+- EASE finds the last pallet of F1 hybrid seed in an abandoned warehouse and offers to have it delivered. *"A full harvest this year. No effort required."* It is enough for one season, and its harvest cannot be resown.
 - The alternative is the tin. It holds enough seed for **one row**. To feed anyone, he has to plant, save, replant and multiply over years.
 - Tasks: read the packets (mother's notes), choose what to plant, prepare one bed by hand, plant, water, mark the row with her name.
 
@@ -49,7 +63,7 @@ His mother never signed up. She left a tin of open-pollinated seed: beans, kale,
 |-------|-----------|---------------|
 | 0 | Dust field, rusted irrigator, dead uniform rows | same |
 | 1 (year 1) | One green row beside the house | Whole valley uniform bright green |
-| 2 (year 2) | Patchwork beds, first hedge, birds return | Licence expired: valley dust again, nothing germinates |
+| 2 (year 2) | Patchwork beds, first hedge, birds return | Saved hybrid seed comes up patchy and weak; dust returns |
 | 3 (year 5) | Valley polyculture, flowering margins, people downhill planting his seed | Dust, irrigator, a drone circling with nothing to drop |
 
 ### Ending
@@ -57,7 +71,8 @@ He gives seeds away. Every packet he hands out carries his handwriting under her
 
 ### Real-world anchor
 - **Bowman v. Monsanto Co., 569 U.S. 278 (2013):** the US Supreme Court ruled unanimously that a farmer may not replant patented seed without the patent holder's permission. The doctrine that ends a patent holder's rights after a sale (patent exhaustion) does not cover making new copies. Monsanto's licence allowed planting for one season only.
-- **Genetic use restriction technology (GURT, "terminator seeds"):** US Patent 5,723,765, "Control of Plant Gene Expression", was issued on 3 March 1998 to the USDA and Delta & Pine Land. In 2000 the UN Convention on Biological Diversity recommended a de facto moratorium on field-testing and commercial sale, and reaffirmed it in 2006. GURT was never commercialised. **The game extrapolates: this is speculation, not current fact.**
+- **F1 hybrids:** university extension services confirm that seed saved from F1 hybrids reverts toward the parent plants, so growers must buy new seed every year. This is the lock that survives the owners' departure. No invention needed.
+- **Background only, not used in the game:** "terminator" seed technology (genetic use restriction technology, US Patent 5,723,765, 1998) was patented but never commercialised, after the UN Convention on Biological Diversity recommended a moratorium in 2000. Mention it in the written statement as the direction the industry once explored.
 
 ### Critique
 Seed saving is the oldest repair technology humans have, and it is legally restricted for patented varieties. Convenience (buy every season) quietly turns into dependency.
@@ -103,7 +118,7 @@ Owning a machine without the right to fix it. Repair dependency is the convenien
 **Artefact: a vial of plastic-eating enzyme culture, kept alive like a sourdough starter.**
 
 ### World
-The river below the hill is choked with plastic: bottles packed into the bends, a grey film on the water. Upriver stands Elsewhere's enzymatic recycling plant. Its engineered enzymes broke PET bottles down into their chemical building blocks. Before departure the plant was sealed, its cultures declared licensed property and destroyed.
+The river below the hill is choked with plastic: bottles packed into the bends, a grey film on the water. Upriver stands an enzymatic recycling plant of the kind being built today. Its engineered enzymes broke PET bottles down into their chemical building blocks. When the operators left, the plant shut down with its process control locked behind licensed software.
 
 Odile worked there. She smuggled out one vial and gives it to him on the day she boards. *"Feed it like your mother's bread."*
 
@@ -151,7 +166,7 @@ The fix exists, but it scales at the speed of licensing and investment, not at t
 ## Risks across all three
 
 1. **"Patents are evil" is too blunt.** Patents fund development. Carbios's plant is delayed for lack of money, not because of greed. The sharper critique is narrower: **who controls access when the market leaves?** In the fiction, the licence holders have left, so the restriction is pure obstruction. Keep the critique aimed there.
-2. **Speculation must be labelled.** GURT was never sold commercially, and no enzyme cleans rivers in the open. The written statement should separate the real anchor from the fictional extrapolation.
+2. **Speculation must be limited to the one change.** No enzyme cleans rivers in the open. Narrative 3 is the weakest under the one-change rule, because an industrial enzyme plant is still rare today. Narratives 1 and 2 use technology that is commonplace now.
 3. **The shortcut path needs to look tempting.** The fake-lush stage 1 should be the most beautiful image in the game. If the shortcut looks bad from the start, the player learns nothing.
 4. **Facts are time-sensitive.** The FTC case and the Carbios timeline will change. Check both before submission.
 
@@ -163,3 +178,5 @@ The fix exists, but it scales at the speed of licensing and investment, not at t
 - Carbios patents: https://live.euronext.com/en/products/equities/company-news/2023-03-01-carbios-doubles-its-number-granted-patents-two-years-its , https://www.businesswire.com/news/home/20191007005562/en/CARBIOS-New-Patents-Granted-Europe-Japan
 - Carbios Longlaville timeline: https://chemanager-online.com/en/news/carbios-postpones-construction-pet-bio-recycling-facility-france , https://live.euronext.com/en/products/equities/company-news/2025-12-18-carbios-maintains-its-commitment-build-longlaville-plant
 - FAST-PETase: https://cockrell.utexas.edu/news/plastic-eating-enzyme-could-eliminate-billions-of-tons-of-landfill-waste/
+- Revolv shutdown: https://time.com/4283408/nest-google-shuts-down-revolv , https://venturebeat.com/business/alphabets-nest-will-permanently-turn-off-all-revolv-hubs-on-may-15-2016
+- F1 hybrids do not breed true: https://extension.missouri.edu/news/saving-seeds-not-a-good-investment , https://www.rhs.org.uk/vegetables/f1-hybrids
