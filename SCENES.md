@@ -108,40 +108,11 @@ The tent art uses patterned textiles, and the Three Sisters is a specific Indige
 - **Key objective:** Joy that is collective and slow (two harvests), with COVENANT's cut-off paid off.
 - **Key options:** [Visit the Green Man's grave.]
 
-## 11. The grave (`forest_grave.png`), built up to the first reveal
-- **Key exposition:** He is buried on a shaded mound facing COVENANT's city. Valley is free; the city is not. "That's your job, journeyman." [What do you mean?] reveals: "Traditional farming practices are under threat across the world."
-- **Key objective:** Turn from the story to the player's world.
-
-### Proposed addition, DRAFT, not implemented
-Two step options, reusing the [Climb.] mechanic, one line per click. The game's own voice speaks here, as in "That's your job, journeyman."
-
-**Opening line, after the reveal:**
-> COVENANT is a story. The rest of this is not.
-
-**[Show me.]** (one real case per click)
-1. East Java, Indonesia, 2005 to 2010. More than a dozen farmers are prosecuted after seed companies accuse them of stealing seed. In 2013, the Constitutional Court rules that small farmers may breed their own varieties without a permit.
-2. Campoalegre, Colombia, 2011. Under a seed certification rule, authorities seize and destroy around 60 to 70 tonnes of rice seed. After a national farmers' strike in 2013, the rule is suspended.
-3. Mexico and the United States, 1999. A US patent is granted on a yellow bean of Mexican origin, and fees are charged on imported beans. It takes until 2008 for the patent office to reject it.
-4. The Mekong Delta, Vietnam. Over 300 farmer seed clubs supply seed to some 24,000 households. Since a 2018 law, a variety must be legally protected before it can be sold, and many clubs cannot afford it.
-5. Northern Thailand. Karen rotational farming, honoured as national heritage, now runs up against national park rules.
-6. Worldwide. Four companies sell more than half of all commercial seed.
-
-**[What can I do?]** (one action per click)
-1. Grow something from seed you can save. Heirloom and open-pollinated seed grows true. Hybrid seed does not.
-2. Find a seed library or a seed swap. Borrow seed, grow it, return more.
-3. Buy from farmers who save and share their own seed.
-4. Learn whose land and knowledge your food comes from, and back their right to keep it.
-5. Watch your country's seed laws. The rules on who may save seed are being written now.
-
-**Closing line, then the ending:**
-> Borrow, grow, return.
-
-**Options:** [Continue.] goes to scene 12
-
-### Notes
-- Each case is sourced (see "Sources for the scene 11 addition" below). In the game, each place name could be a yellow keyword whose tooltip names the source.
-- A final "Sources" screen, reachable from the ending, would let players check every claim.
-- "Borrow, grow, return" is set up by scene 7 ("If a community takes, they give back") and matches the real Dayak seed house in Tumbang Oroi, where one bottle of seed borrowed is returned as two.
+## 11. The grave (`forest_grave.png`), built
+- **Key exposition:** He is buried on a shaded mound facing COVENANT's city. "That's your job, journeyman." [What do you mean?] reveals the threat to traditional farming and "COVENANT is a story. The rest of this is not."
+- **Key options:** [Show me.] (four real-world cases: worldwide, Africa, Latin America, Asia) · then [What can I do?] (three actions, ending "Borrow, grow, return.") · then [Continue.]
+- **Sources for [Show me.]:** GRAIN, "Seeds, sovereignty, struggle: the ongoing battle against UPOV seed privatisation" (December 2024), https://grain.org/en/article/7214-seeds-sovereignty-struggle-the-ongoing-battle-against-upov-seed-privatisation ; The Guardian, "'Laying claim to nature's work': plant patents sow fear among small growers" (January 2024), https://www.theguardian.com/environment/2024/jan/25/plant-patents-large-companies-intellectual-property-small-breeders
+- **Source for the seed bank:** Singapore Botanic Gardens Seed Bank, opened July 2019, https://nparks.gov.sg/news/2019/7/nparks-opens-singapore%E2%80%99s-first-seed-bank-at-the-singapore-botanic-gardens
 
 ## 12. Ending: SEEDS OF LOVE
 - **Image:** `free_mountain.png` is now used in scene 10. `free_house.webp` is unused and would suit a final image of Valley at peace.

@@ -362,9 +362,42 @@ export const story = {
         {
           id: "meaning",
           label: "What do you mean?",
-          reveal: ["Traditional farming practices are under threat across the world."],
+          reveal: [
+            "Traditional farming practices are under threat across the world.",
+            "COVENANT is a story. The rest of this is not.",
+          ],
         },
-        { label: "Continue.", requires: "meaning", ending: "to-be-continued" },
+        // Real-world cases. Sources: GRAIN, "Seeds, sovereignty, struggle" (Dec 2024),
+        // https://grain.org/en/article/7214-seeds-sovereignty-struggle-the-ongoing-battle-against-upov-seed-privatisation
+        // and The Guardian (25 Jan 2024),
+        // https://www.theguardian.com/environment/2024/jan/25/plant-patents-large-companies-intellectual-property-small-breeders
+        {
+          id: "show",
+          label: "Show me.",
+          requires: "meaning",
+          steps: [
+            "Worldwide. Four major seed companies dominate the global commercial seed market. They lobby developing countries aggressively to use corporate seeds -- which farmers cannot replant and which often destroy the diversity of crops previously being used.",
+            "Africa. Millions of African small-scale producers depend on having diverse varieties of crop. They are crucial to food sovereignty, nutrition, and sustainment of livelihoods. But the African Union is attempting to harmonise seed law, allowing seed companies to enter more areas, outcompete unprotected local varieties, and take away food sovereignty for millions.",
+            "Latin America. Free trade agreements reinforce the passing of \"Monsanto Laws\" which make it illegal to save, share, or exchange seeds. Farmers' unions are fighting the laws, but it's a losing battle.",
+            "Asia. Since the 1990s, SEAsian farmers have been fighting seed law. In Indonesia, a lawsuit brought by a seed company resulted in sentences after alleged IP infringement. Vietnam's seed industry, once dominated by hundreds of small 'seed clubs', has become controlled by a number of large MNCs.",
+          ],
+        },
+        {
+          id: "action",
+          label: "What can I do?",
+          requires: "show",
+          steps: [
+            "Support seed banks in your area, like the Singapore Botanic Gardens Seed Bank. They help protect and preserve biodiversity.",
+            "Buy from farmers who save and share their own seed.",
+            {
+              text: [
+                "Check your daily essentials. Find the companies that use sustainable practices and support biodiversification, and give your money to them.",
+                "Borrow, grow, return.",
+              ],
+            },
+          ],
+        },
+        { label: "Continue.", requires: "action", ending: "to-be-continued" },
       ],
     },
   },
@@ -405,7 +438,7 @@ export const story = {
       image: "forestGrave",
       ambient: "birdsong",
       text: [
-        "PLACEHOLDER: scene 11 continues with what is happening in the real world, and what the player can do.",
+        "PLACEHOLDER: scene 12, the ending.",
       ],
     },
   },
