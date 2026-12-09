@@ -291,6 +291,10 @@ function renderChoices() {
       const needed = choices.findIndex((c) => c.id === choice.requires);
       if (needed >= 0 && !current.usedChoices.has(needed)) return;
     }
+    if (choice.hideAfter) {
+      const after = choices.findIndex((c) => c.id === choice.hideAfter);
+      if (after >= 0 && current.usedChoices.has(after)) return;
+    }
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "option";

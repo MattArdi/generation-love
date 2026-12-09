@@ -27,6 +27,7 @@
 //                   [{ id, label, steps: [...], dim: true }]  each click adds the next line
 //                                             (and darkens the picture); gone after the last
 //                   [{ label, requires: id, ... }]  only shown once option `id` has finished
+//                   [{ label, hideAfter: id, ... }] hidden once option `id` has finished
 //   moment:         true = the whole scene is text alone on a black screen
 //
 // GLOSSARY entries: { tip, illustration, action }. `action` names an action of the
@@ -174,19 +175,9 @@ export const story = {
       },
       choicesHidden: true,
       choices: [
-        { label: "Submit mother's seed.", ending: "heritage-recovered" },
-        { label: "Think about it.", next: "dinner" },
-      ],
-    },
-
-    "dinner": {
-      moment: true,
-      ambient: "rain",
-      text: [
-        "I'll think about it tomorrow. Let's make dinner.",
-      ],
-      choices: [
-        { label: "Continue.", next: "fence" },
+        { label: "Submit mother's seed.", ending: "heritage-recovered", hideAfter: "think" },
+        { id: "think", label: "Think about it.", reveal: ["I'll think about it tomorrow. Let's make dinner."] },
+        { label: "Continue.", requires: "think", next: "fence" },
       ],
     },
 
@@ -225,10 +216,10 @@ export const story = {
             "I wonder what Auntie Mollie will think when she finds my house empty.",
             "Will COVENANT replace me?",
             "Just another Green Man.",
-            "Faint.",
+            "Good-night world.",
           ],
         },
-        { label: "Continue.", requires: "climb", ending: "to-be-continued" },
+        { label: "Wake up.", requires: "climb", ending: "to-be-continued" },
       ],
     },
   },

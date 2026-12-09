@@ -64,7 +64,7 @@ The full reference is at the top of `public/js/story.js`. In short:
 
 Glossary entries (`glossary` in `story.js`) give each keyword its tooltip and, optionally, an illustration that opens on click. An entry with `action` runs that scene action when the keyword is clicked (after its illustration closes); the keyword pulses until then. Scene 3 uses this: closing the letter brings up the incubator text and the choices.
 
-A scene with `moment: true` is text alone on a black screen (the dinner scene).
+A scene with `moment: true` is text alone on a black screen. An option with `hideAfter: "id"` disappears once option `id` has been used (scene 3 hides [Submit mother's seed.] after [Think about it.]).
 
 The picture stays fixed at the top; when the text is longer than the space below it, only the text box scrolls, following the newest line while typing.
 
