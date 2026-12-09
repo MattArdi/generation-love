@@ -726,6 +726,7 @@ function renderAcknowledgements() {
 
 function showAcknowledgements() {
   ackReturn = activeScreen;
+  audio.playAmbient(story.menuAmbient ?? null);
   showScreen("ack", renderAcknowledgements);
 }
 
@@ -734,12 +735,23 @@ $("final-ack").addEventListener("click", showAcknowledgements);
 $("ack-back").addEventListener("click", () => showScreen(ackReturn));
 $("final-restart").addEventListener("click", () => {
   clearInterval(slideTimer);
-  audio.playAmbient(null);
+  audio.playAmbient(story.menuAmbient ?? null);
   cancelTyping();
   showScreen("splash");
 });
 startSplash();
 document.title = story.title;
+
+// Start-page music: browsers only allow sound after the player's first click or key
+// press, so the track is queued now and starts on that first interaction.
+audio.playAmbient(story.menuAmbient ?? null);
+const unlockAudio = () => {
+  audio.unlock();
+  document.removeEventListener("pointerdown", unlockAudio, true);
+  document.removeEventListener("keydown", unlockAudio, true);
+};
+document.addEventListener("pointerdown", unlockAudio, true);
+document.addEventListener("keydown", unlockAudio, true);
 updateSoundLabel();
 
 $("begin").addEventListener("click", () => {
@@ -750,7 +762,7 @@ $("begin").addEventListener("click", () => {
 $("ending-back").addEventListener("click", backToLastPage);
 
 $("restart").addEventListener("click", () => {
-  audio.playAmbient(null);
+  audio.playAmbient(story.menuAmbient ?? null);
   cancelTyping();
   showScreen("splash");
 });

@@ -52,7 +52,7 @@ export const story = {
 
   // Scene 12, the final screen: these images fade from one to the next, in this order.
   finalSlides: ["freeMountain", "forestGrave", "freeHouse", "snowMountainTrees"],
-  finalAmbient: "birdsong",
+  finalAmbient: "springtime",
 
   // The [ACKNOWLEDGEMENTS] screen. A section has `text` (paragraphs, no bullets) and/or
   // `items` (a bulleted list). Both take the usual markup, plus [label](https://...) links.
@@ -68,6 +68,15 @@ export const story = {
         "Backgrounds created by [ansimuz](https://opengameart.org/users/ansimuz) under the CC0 license.",
         "Additional pixel art from [CraftPix](https://opengameart.org/users/craftpixnet-2d-game-assets) under the CC-BY 3.0 license.",
         "Pixel art of key game assets {Incubator|@incubator art} and {Free Seed from Mother|@letter art} created by Matthew.",
+      ],
+    },
+    {
+      heading: "Music",
+      items: [
+        "COVENANT theme: [City of Rain](https://opengameart.org/content/city-of-rain) by Scott Elliott under the CC-BY 4.0 license.",
+        "MOUNTAIN CLIMB theme: [awesomeness](https://opengameart.org/content/menu-music) by mrpoly under the CC0 license.",
+        "MOUNTAIN PEOPLE theme: [TownTheme](https://opengameart.org/content/town-theme-rpg) by cynicmusic under the CC0 license.",
+        "SPRINGTIME theme: [Springtime Morning Birdsong](https://opengameart.org/content/springtime-morning-birdsong) by brylie under the CC-BY 4.0 license.",
       ],
     },
     {
@@ -182,18 +191,20 @@ export const story = {
   // Looped ambient tracks and one-off sound effects. Drop the files into public/audio/.
   // Missing files fail silently, so the game runs without them.
   audio: {
-    wind: "audio/wind.mp3",
-    rain: "audio/rain.mp3",
-    birdsong: "audio/birdsong.mp3",
-    hum: "audio/incubator-hum.mp3",
-    thunder: "audio/thunder.mp3",
+    corpo: "audio/corpo_theme.ogg",                     // scenes 1, 2, 3, 8, 9
+    climb: "audio/mountainclimb.ogg",                   // scenes 4, 5
+    mountainPeople: "audio/mountain_people_theme.ogg",  // scenes 6, 7
+    springtime: "audio/springtime.ogg",                 // everything else
+    thunder: "audio/thunder.mp3",                       // sound effect, not added yet
   },
+  // Music for the start page and the acknowledgements screen.
+  menuAmbient: "springtime",
 
   scenes: {
     // ---------- Scene 1 ----------
     "auntie-mollie": {
       image: "commercialMountain",
-      ambient: "wind",
+      ambient: "corpo",
       text: [
         "I close the panel. Auntie Mollie's incubator hums green again.",
         "Right then, Auntie! Your {incubator}'s right as rain now. How's your harvest been this year, Auntie Mollie?",
@@ -224,7 +235,7 @@ export const story = {
     // ---------- Scene 2 ----------
     "porch": {
       image: "commercialHouse",
-      ambient: "wind",
+      ambient: "corpo",
       text: [
         "Sigh.",
         "The crop's been absolutely terrible for the whole year. I'm running out of cash to purify my own seed, even with my extra pay as a {Green}. The rest of the village must be doing equally badly. We might have to {let go} of Auntie Mollie to survive the season.",
@@ -244,7 +255,7 @@ export const story = {
     // ---------- Scene 3 ----------
     "interior": {
       image: "commercialInterior",
-      ambient: "rain",
+      ambient: "corpo",
       text: [
         "This old house. Leaky when it rains, creaky floorboards. Nothing to eat other than grown seed.",
         "Eh, what's this under the floorboards?",
@@ -276,7 +287,7 @@ export const story = {
     // ---------- Scene 4 ----------
     "fence": {
       image: "commercialSnowMountain",
-      ambient: "wind",
+      ambient: "climb",
       text: [
         "Morning. There's a fence at the edge of the {mountains}. COVENANT built it, when they came to take over Valley. Plastered all over are signs: \"SERVICE AREA ENDS. DEATH AWAITS.\"",
         "Mother used to say COVENANT never bothered to claim these gods-damned mountains because no one could farm them. But they still bothered to brand the people who tried to climb the mountains {'mountain-mad'|@mountain-mad}.",
@@ -292,7 +303,7 @@ export const story = {
     // ---------- Scene 5 ----------
     "climb": {
       image: "commercialSnowMountain",
-      ambient: "wind",
+      ambient: "climb",
       text: [
         "I climb the fence as the sun rises. In honour of mother.",
       ],
@@ -319,7 +330,7 @@ export const story = {
     // ---------- Scene 6 ----------
     "mountain-people": {
       image: "mountainPeople",
-      ambient: "birdsong",
+      ambient: "mountainPeople",
       text: [
         "The sun is bloody blinding.",
         "Wait, I'm alive? I'm alive! I have a splitting headache, but I'm alive!",
@@ -341,7 +352,7 @@ export const story = {
     // ---------- Scene 7 ----------
     "seasons": {
       image: "mountainPeople",
-      ambient: "birdsong",
+      ambient: "mountainPeople",
       text: [
         "I stay a time with the Mountain People. I learn their practices, their histories.",
       ],
@@ -370,7 +381,7 @@ export const story = {
     // ---------- Scene 8 ----------
     "return": {
       image: "commercialHouse",
-      ambient: "wind",
+      ambient: "corpo",
       text: [
         "The journey home is surprisingly easy. I took free seed from the community barns according to my right, and no more. It would be enough for Valley. The Mountain People gave me tea, too. How I love tea. I reach the fence just as the first snow falls.",
         "Home is... dilapidated and dusty. But miraculously, still standing. It's as if COVENANT, and Valley, have just forgotten about me. Almost.",
@@ -399,7 +410,7 @@ export const story = {
     "winter": {
       image: "commercialHouseWinter",
       fadeToBlack: true,
-      ambient: "wind",
+      ambient: "corpo",
       text: [
         "COVENANT make good on their threat. They switch off every single incubator in the village. No purification next season.",
         "I have just enough seed for everyone to plant, come spring. I fold it up into neat packets, using old COVENANT contracts that I've kept for some unknown reason. Then I give them out.",
@@ -415,7 +426,7 @@ export const story = {
     // ---------- Scene 10 ----------
     "spring": {
       image: "freeMountain",
-      ambient: "birdsong",
+      ambient: "springtime",
       text: [
         "Now, when spring comes to Valley, Valley greets it in green. Green! The colour of the free seed!",
         "COVENANT cuts off commercial seed to Valley. But Valley's got the free seed, now. The first harvest of free seed is small; just enough to live. But the second is grand, and Valley fills the barn with seed. With each successive harvest, Valley celebrates the Green Man.",
@@ -428,7 +439,7 @@ export const story = {
     // ---------- Scene 11 ----------
     "grave": {
       image: "forestGrave",
-      ambient: "birdsong",
+      ambient: "springtime",
       text: [
         "He lies buried on a shaded mound, facing COVENANT's great city. A reminder that while Valley might be free, the city isn't. Not yet.",
         "That's your job. Yes, you, the person reading now.",
@@ -482,7 +493,7 @@ export const story = {
     "heritage-recovered": {
       title: "HERITAGE RECOVERED",
       image: "commercialMountain",
-      ambient: "hum",
+      ambient: "springtime",
       text: [
         "I submit the seed. We eat this winter! Next season's commercial seed arrives with a new trait on the sack: Floodbreaker®.",
       ],
@@ -492,7 +503,7 @@ export const story = {
     "under-the-floorboards": {
       title: "UNDER THE FLOORBOARDS",
       image: "commercialInterior",
-      ambient: "rain",
+      ambient: "springtime",
       text: [
         "I put the seed back. One day, when I grow old, I'll head up into those mountains and find mother. But not today.",
       ],
@@ -502,7 +513,7 @@ export const story = {
     "the-wall": {
       title: "THE WALL",
       image: "mountainPeopleDusk",
-      ambient: "birdsong",
+      ambient: "springtime",
       text: [
         "I stay with the Mountain People. I honour the heritage and keep the seed. Down in Valley, nothing changes.",
       ],

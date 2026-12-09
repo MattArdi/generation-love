@@ -14,8 +14,13 @@ export class AudioManager {
     this.current = null;
   }
 
+  // Call from a click or key press. Starts whatever track was asked for before then.
   unlock() {
+    if (this.unlocked) return;
     this.unlocked = true;
+    const key = this.currentKey;
+    this.currentKey = null;
+    this.playAmbient(key);
   }
 
   // Start a looped track, fading out whatever is playing. Pass null for silence.
