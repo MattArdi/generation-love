@@ -315,13 +315,24 @@ function renderChoices() {
 
 // A steps option (e.g. [Climb.]) adds its next line each time it is clicked, and can
 // darken the picture a little more each time. It disappears after its last line.
+// A step is a line of text, or { text: "..." or [...], image: key } to add several
+// paragraphs and fade the picture to another image.
 function runStep(choice, i) {
   const n = current.stepIndex.get(i) ?? 0;
-  const line = choice.steps[n];
+  const step = choice.steps[n];
   current.stepIndex.set(i, n + 1);
   if (n + 1 >= choice.steps.length) current.usedChoices.add(i);
   if (choice.dim) $("scene-dim").style.opacity = String((n + 1) / choice.steps.length);
-  revealText([line]);
+  const lines = typeof step === "string" ? [step] : [].concat(step.text);
+  if (step.image) fadeToImage(step.image);
+  revealText(lines);
+}
+
+// Fades the scene picture to another image (through the overlay layer).
+function fadeToImage(key) {
+  const overlay = $("scene-overlay");
+  overlay.src = story.images[key] ?? "";
+  overlay.style.opacity = "1";
 }
 
 function showChoicesAfterTyping() {
@@ -388,8 +399,11 @@ document.addEventListener("click", (e) => {
 let flashTimers = [];
 
 function preloadEffects(scene) {
-  for (const action of Object.values(scene.actions ?? {})) {
-    const key = action.effect?.image;
+  const keys = Object.values(scene.actions ?? {}).map((a) => a.effect?.image);
+  for (const choice of scene.choices ?? []) {
+    for (const step of choice.steps ?? []) keys.push(step?.image);
+  }
+  for (const key of keys) {
     if (key && story.images[key]) new Image().src = story.images[key];
   }
 }

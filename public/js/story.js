@@ -25,7 +25,9 @@
 //                   [{ label, reveal: [...], moment: true }]  the text appears alone, centred
 //                                             on an empty screen; other options centred below
 //                   [{ id, label, steps: [...], dim: true }]  each click adds the next line
-//                                             (and darkens the picture); gone after the last
+//                                             (and darkens the picture); gone after the last.
+//                                             A step can also be { text: "..." or [...], image: key }
+//                                             to add several paragraphs and fade to another picture
 //                   [{ label, requires: id, ... }]  only shown once option `id` has finished
 //                   [{ label, hideAfter: id, ... }] hidden once option `id` has finished
 //   moment:         true = the whole scene is text alone on a black screen
@@ -243,7 +245,57 @@ export const story = {
         "He stands, offers his hand, and I take it.",
       ],
       choices: [
-        { label: "Leave the tent.", ending: "to-be-continued" },
+        { label: "Leave the tent.", next: "seasons" },
+      ],
+    },
+
+    // ---------- Scene 7 ----------
+    "seasons": {
+      image: "mountainPeople",
+      ambient: "birdsong",
+      text: [
+        "I stay a time with the Mountain People. I learn their practices, their histories.",
+      ],
+      choices: [
+        {
+          id: "seasons",
+          label: "Next season.",
+          steps: [
+            "Spring. The People keep their seed in hidden barns across the mountains. Each community knows the locations, and contributes where they can. If a community takes, they give back.",
+            "Summer. The People farm the rough mountainsides with care, ensuring the fields aren't depleted. Each field is fallow for a time after planting, to allow the nutrients time to return.",
+            "Fall. The People harvest. A time of renewing the community barns with the most successful seeds. A time of joy and celebration.",
+            {
+              image: "mountainPeopleDusk",
+              text: [
+                "Winter. The People conserve strength, and seed. Everyone goes a bit hungry, but everyone survives. A COVENANT buyer pays in bread if we sell seed, but the Mountain People would rather go hungry than submit.",
+                "By the time my second Fall ends, I begin to think of Valley. Should I stay, or return with what I've learned? I could help Valley, but there's no telling what Covenant would do to me if I return.",
+              ],
+            },
+          ],
+        },
+        { label: "Stay with the Mountain People.", requires: "seasons", ending: "the-wall" },
+        { label: "Return to Valley.", requires: "seasons", next: "return" },
+      ],
+    },
+
+    // ---------- Scene 8 ----------
+    "return": {
+      image: "commercialHouse",
+      ambient: "wind",
+      text: [
+        "The journey home was surprisingly easy. The Mountain People gave me seed enough and food enough. They gave me tea, too. How I love tea. I reached the fence just as the first snow fell.",
+        "Home was... dilapidated and dusty. But miraculously, still standing. It was as if COVENANT, and Valley, had just forgotten about me.",
+        "The incubator was still there, too. But the screen was red, and it said ACCOUNT FLAGGED: MOUNTAIN-MAD. PURIFICATION CAPABILITIES REVOKED.",
+        "Suddenly, the screen flashed. It said HERITAGE RECOVERY WELCOMES YOU! RICHES AWAIT. FAILURE TO COMPLY MAY LEAD TO SERVICE REVOCATION FOR COMMUNITY.",
+        "Auntie Mollie was the first to come by.",
+        "Green Man, why have you come back?",
+        "Auntie! I have learned so much from the Mountain People. I have seed -- as good or better than COVENANT's. Free seed.",
+        "If only you'd come sooner. Valley's dying, Green Man. We have only a li'l grown seed left, and none left to trade for purification next seas'n. But you can feed us, now! Food for days!",
+        "I look down at my seed. It would be enough to feed me through the winter. Or enough to start a garden for every family in Valley.",
+      ],
+      choices: [
+        { label: "Give to Heritage Recovery.", ending: "heritage-recovered" },
+        { label: "Save for Spring.", ending: "to-be-continued" },
       ],
     },
   },
@@ -269,12 +321,22 @@ export const story = {
       ],
     },
 
-    "to-be-continued": {
-      title: "TO BE CONTINUED",
-      image: "mountainPeople",
+    // ---------- Ending C ----------
+    "the-wall": {
+      title: "THE WALL",
+      image: "mountainPeopleDusk",
       ambient: "birdsong",
       text: [
-        "PLACEHOLDER: the story continues in scene 7, three seasons with the Mountain People.",
+        "PLACEHOLDER: Ending C. I stay with the Mountain People. The pass closes behind me. The mountain holds. Down in Valley, nothing changes.",
+      ],
+    },
+
+    "to-be-continued": {
+      title: "TO BE CONTINUED",
+      image: "commercialHouse",
+      ambient: "wind",
+      text: [
+        "PLACEHOLDER: the story continues in scene 9, winter.",
       ],
     },
   },
