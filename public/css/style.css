@@ -128,12 +128,11 @@ button {
 /* ---------- Final screen ---------- */
 
 .final {
-  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
   text-align: center;
+  margin-top: 28px;
 }
 
 .final-title {
@@ -237,6 +236,12 @@ button {
 }
 
 .scene-text p { margin: 0 0 14px; }
+
+/* "1. ...", "2. ..." paragraphs: numbered list with a hanging indent. */
+.scene-text p.numbered {
+  padding-left: 3ch;  /* the width of "1. " */
+  text-indent: -3ch;
+}
 
 .scene-text p[hidden], .splash-tagline[hidden] { display: none; }
 

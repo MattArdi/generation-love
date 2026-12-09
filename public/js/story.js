@@ -51,7 +51,7 @@ export const story = {
   start: "auntie-mollie",
 
   // Scene 12, the final screen: these images fade from one to the next, in this order.
-  finalSlides: ["snowMountainTrees", "forestGrave", "freeHouse", "freeMountain"],
+  finalSlides: ["freeMountain", "forestGrave", "freeHouse", "snowMountainTrees"],
   finalAmbient: "birdsong",
 
   // The [ACKNOWLEDGEMENTS] screen. Items are plain text, or { text, url } for a link.
@@ -114,7 +114,7 @@ export const story = {
       src: "img/letter.webp",
       alt: "An open envelope full of golden seed.",
       text: [
-        "A bunch of seed, golden seed, spills out onto the ground. The letter's written on an old COVENANT contract. The copy we get every year, when we purify seed. Reminding us that the grown seed can only be eaten, that replanting it won't work. A symbol of our servitude. I recognize mother's scrawling writing -- her journals are on the wall.",
+        "A bunch of seed, golden seed, spills out onto the ground. The letter's written on an old COVENANT contract. The copy we get every year, when we purify seed. Reminding us that the grown seed can only be eaten, that replanting it won't work. A symbol of our servitude. I recognise mother's scrawling writing -- her journals are on the wall.",
       ],
       letter: [
         "Son,",
@@ -140,13 +140,13 @@ export const story = {
     "mountain-mad": { tip: "COVENANT's term for those who head up into the mountains surrounding Valley." },
     // Scene 3 (the first two appear inside mother's letter)
     "free seed": { tip: "Seed that grows without needing to be purified by COVENANT, containing desirable genetic characteristics." },
-    "mountain people, as told in valley": { tip: "Legendary people that live in the mountains, adhering to barbaric characteristics." },
+    "mountain people, as told in valley": { tip: "Legendary people that live in the mountains, adhering to barbarous practices. At least according to COVENANT textbooks." },
     "dinner": { tip: "Grown seed, boiled, mashed, fried, steamed." },
     // Scene 4
     "mountains": { tip: "They ring Valley, hemming it in." },
     // Scene 6
     "mountain people": { tip: "The people who escaped COVENANT, heading up into the 'unfarmable' mountains. They survive through community strength." },
-    "tent": { tip: "The Mountain People have mastered the art of weaving the fibers of grown seed into sturdy tents." },
+    "tent": { tip: "The Mountain People have mastered the art of weaving the fibres of grown seed into sturdy tents." },
     "tea": { tip: "A drink made from the seed. Evidently, free seed tea tastes better." },
     "joined our seed": { tip: "A Mountain People ritual. The community barns are opened, a new variety is added, and the contributor is celebrated." },
     "letter": { illustration: "letter", action: "readLetter" },
@@ -412,8 +412,7 @@ export const story = {
           id: "meaning",
           label: "What do you mean?",
           reveal: [
-            "Traditional farming practices are under threat across the world.",
-            "COVENANT is a story. The rest of this is not.",
+            "While COVENANT is just a story, biodiverse farming practices are under threat in the real world as well.",
           ],
         },
         // Real-world cases. Sources: GRAIN, "Seeds, sovereignty, struggle" (Dec 2024),
@@ -428,22 +427,23 @@ export const story = {
             "Worldwide. Four major seed companies dominate the global commercial seed market. They lobby developing countries aggressively to use corporate seed -- which farmers cannot replant and which often destroys the diversity of crops previously grown.",
             "Africa. Millions of African small-scale producers depend on having diverse varieties of crop. They are crucial to food sovereignty, nutrition, and sustaining livelihoods. But the African Union is attempting to harmonise seed law, allowing seed companies to enter more areas, outcompete unprotected local varieties, and take away food sovereignty for millions.",
             "Latin America. Free trade agreements reinforce the passing of \"Monsanto Laws\" which make it illegal to save, share, or exchange seed. Farmers' unions are fighting the laws, but it's a losing battle.",
-            "Asia. Since the 1990s, Southeast Asian farmers have been fighting seed law. In Indonesia, a lawsuit brought by a seed company resulted in sentences after alleged intellectual property infringement. Vietnam's seed industry, once dominated by hundreds of small 'seed clubs', has become controlled by a number of large multinational companies.",
+            {
+              text: [
+                "Asia. Since the 1990s, Southeast Asian farmers have been fighting seed law. In Indonesia, a lawsuit brought by a seed company resulted in sentences after alleged intellectual property infringement. Vietnam's seed industry, once dominated by hundreds of small 'seed clubs', has become controlled by a number of large multinational companies.",
+                "Here's what you can do.",
+              ],
+            },
           ],
         },
         {
           id: "action",
           label: "What can I do?",
           requires: "show",
-          steps: [
-            "Support seed banks in your area, like the Singapore Botanic Gardens Seed Bank. They help protect and preserve biodiversity.",
-            "Buy from farmers who save and share their own seed.",
-            {
-              text: [
-                "Check your daily essentials. Find the companies that use sustainable practices and support biodiversity, and give your money to them.",
-                "Borrow, grow, return.",
-              ],
-            },
+          // Paragraphs starting with "1. ", "2. " ... are shown as a numbered list.
+          reveal: [
+            "1. Support seed banks in your area, like the Singapore Botanic Gardens Seed Bank. They help protect and preserve biodiversity.",
+            "2. Buy from farmers who save and share their own seed.",
+            "3. Check your daily essentials. Find the companies that use sustainable practices and support biodiversity, and give your money to them.",
           ],
         },
         { label: "Continue.", requires: "action", final: true },

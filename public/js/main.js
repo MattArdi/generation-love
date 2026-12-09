@@ -72,6 +72,8 @@ function renderParagraph(text, extraClass = "") {
     last = m.index + m[0].length;
   }
   html += escapeHtml(text.slice(last));
+  // "1. ...", "2. ..." become numbered items with a hanging indent.
+  if (/^\d+\.\s/.test(text)) extraClass = `${extraClass} numbered`.trim();
   return `<p${extraClass ? ` class="${extraClass}"` : ""}>${html}</p>`;
 }
 
@@ -266,24 +268,59 @@ function goToScene(id) {
   });
 }
 
+// The scene the player left for an ending, kept exactly as it was, so
+// [Back to last page.] can return to it without replaying it.
+let lastPage = null;
+
 function goToEnding(id) {
   const ending = story.endings[id];
   if (!ending) {
     console.error(`Unknown ending: ${id}`);
     return;
   }
+  typing?.complete();
+  lastPage = activeScreen === "game" && current ? {
+    state: current,
+    html: $("scene-text").innerHTML,
+    image: $("scene-image").src,
+    overlay: { src: $("scene-overlay").src, opacity: $("scene-overlay").style.opacity },
+    dim: $("scene-dim").style.opacity,
+    moment: screens.game.classList.contains("moment"),
+  } : null;
+  const back = $("ending-back");
   showScreen("ending", () => {
     setImages($("ending-image"), $("ending-overlay"), ending);
     $("ending-title").textContent = ending.title;
     $("restart").hidden = true;
+    back.hidden = true;
     const text = $("ending-text");
     const ps = renderText(text, ending.text);
     text.scrollTop = 0;
     typeOut(text, ps, { delay: START_DELAY_MS }, () => {
       $("restart").hidden = false;
+      back.hidden = !lastPage;
       focusFirstOption(screens.ending);
     });
     audio.playAmbient(ending.ambient ?? null);
+  });
+}
+
+function backToLastPage() {
+  if (!lastPage) return;
+  const page = lastPage;
+  cancelTyping();
+  current = page.state;
+  showScreen("game", () => {
+    $("scene-image").src = page.image;
+    $("scene-overlay").src = page.overlay.src;
+    $("scene-overlay").style.opacity = page.overlay.opacity;
+    $("scene-dim").style.transition = "";
+    $("scene-dim").style.opacity = page.dim;
+    screens.game.classList.toggle("moment", page.moment);
+    $("scene-text").innerHTML = page.html;
+    renderChoices();
+    followText($("scene-text"));
+    audio.playAmbient(current.scene.ambient ?? null);
   });
 }
 
@@ -695,6 +732,8 @@ $("begin").addEventListener("click", () => {
   audio.unlock();
   goToScene(story.start);
 });
+
+$("ending-back").addEventListener("click", backToLastPage);
 
 $("restart").addEventListener("click", () => {
   audio.playAmbient(null);
