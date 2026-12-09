@@ -19,7 +19,11 @@
     <div class="splash">
       <h1 id="splash-title" class="splash-title">SEEDS OF LOVE</h1>
       <p class="splash-tagline" id="splash-tagline"></p>
-      <button class="option" id="begin" type="button">[BEGIN]</button>
+      <p class="splash-hint" id="splash-hint">Click words in <button type="button" class="kw kw-demo" data-tip="Like this! Some open a picture, some do something stranger.">yellow</button> as you read.</p>
+      <div class="splash-buttons" id="splash-buttons">
+        <button class="option" id="begin" type="button">[BEGIN]</button>
+        <button class="option" id="splash-ack" type="button">[ACKNOWLEDGEMENTS]</button>
+      </div>
       <p class="splash-note">Best played with sound.</p>
     </div>
   </section>
@@ -47,6 +51,30 @@
     <div id="ending-text" class="scene-text"></div>
     <div class="options">
       <button class="option" id="restart" type="button">[PLAY AGAIN]</button>
+    </div>
+  </section>
+
+  <!-- 4. Final: slideshow, thanks -->
+  <section id="screen-final" class="screen fixed" hidden>
+    <div class="frame">
+      <img id="final-a" class="frame-image slide" alt="">
+      <img id="final-b" class="frame-image slide" alt="">
+    </div>
+    <div class="final">
+      <h2 class="final-title">Thank You for Playing!</h2>
+      <div class="options">
+        <button class="option" id="final-restart" type="button">[PLAY AGAIN]</button>
+        <button class="option" id="final-ack" type="button">[ACKNOWLEDGEMENTS]</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Acknowledgements -->
+  <section id="screen-ack" class="screen" hidden>
+    <h2 class="ack-title">ACKNOWLEDGEMENTS</h2>
+    <div id="ack-list" class="ack-list"></div>
+    <div class="options">
+      <button class="option" id="ack-back" type="button">[BACK]</button>
     </div>
   </section>
 

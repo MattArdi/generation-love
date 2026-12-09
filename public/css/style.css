@@ -110,11 +110,64 @@ button {
   margin: 0;
 }
 
+.splash-hint { margin: 0; }
+
+.splash-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
 .splash-note {
   color: var(--color-dim);
   font-size: 20px;
   margin: 0;
 }
+
+/* ---------- Final screen ---------- */
+
+.final {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.final-title {
+  font-size: 72px;
+  font-weight: normal;
+  letter-spacing: 2px;
+  line-height: 1;
+  margin: 0 0 12px;
+  color: var(--color-title);
+}
+
+.frame .slide { opacity: 0; transition: opacity 1500ms ease; }
+.frame .slide.on { opacity: 1; }
+
+/* ---------- Acknowledgements ---------- */
+
+.ack-title {
+  font-weight: normal;
+  font-size: 44px;
+  color: var(--color-title);
+  margin: 0 0 16px;
+}
+
+.ack-list h3 {
+  font-weight: normal;
+  font-size: 30px;
+  color: var(--color-keyword);
+  margin: 22px 0 6px;
+}
+
+.ack-list ul { margin: 0; padding-left: 22px; }
+.ack-list li { margin: 0 0 6px; }
+.ack-list a { color: var(--color-text); text-underline-offset: 4px; overflow-wrap: anywhere; }
+.ack-list a:hover, .ack-list a:focus-visible { color: var(--color-hover); }
 
 /* ---------- Image frame ---------- */
 
@@ -202,7 +255,7 @@ button {
 }
 
 /* Keywords that open an illustration (incubator, letter) pulse gently, always. */
-.kw[data-illustration] { animation: kw-pulse 1.6s ease-in-out infinite; }
+.kw[data-illustration], .kw-demo { animation: kw-pulse 1.6s ease-in-out infinite; }
 
 @keyframes kw-pulse { 50% { opacity: 0.45; } }
 
@@ -355,7 +408,7 @@ button {
 
 @media (max-width: 560px) {
   html, body { font-size: 22px; }
-  .splash-title { font-size: 52px; }
+  .splash-title, .final-title { font-size: 52px; }
   .screen { padding: 44px 16px 32px; }
 }
 
@@ -363,5 +416,6 @@ button {
   .screen, .screen.fading, .illustration { animation: none; }
   .frame-image { transition: none; }
   .frame-flash.on { animation: none; }
-  .kw[data-illustration] { animation: none; text-decoration: underline; }
+  .kw[data-illustration], .kw-demo { animation: none; text-decoration: underline; }
+  .frame .slide { transition: none; }
 }

@@ -30,7 +30,9 @@ To write the game, you should only need to edit `public/js/story.js` and add fil
 
 1. **Splash:** title, tagline, [BEGIN]. The click also unlocks audio (browsers block sound until the player interacts).
 2. **Game:** each scene shows an image (with an optional blended overlay), text and options.
-3. **Ending:** title, image, text, [PLAY AGAIN] back to the splash.
+3. **Ending:** title, image, text, [PLAY AGAIN] back to the splash (endings A, B, C).
+4. **Final screen (scene 12):** the images in `finalSlides` fade from one to the next, with "Thank You for Playing!", [PLAY AGAIN] and [ACKNOWLEDGEMENTS]. An option with `final: true` leads here.
+5. **Acknowledgements:** reached from the splash or the final screen; its content is `acknowledgements` in `story.js`.
 
 ## Writing scenes
 

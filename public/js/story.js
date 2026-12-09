@@ -50,6 +50,38 @@ export const story = {
     "When you find free seed, will you sell it for a better life or grow it and take control of your own destiny?",
   start: "auntie-mollie",
 
+  // Scene 12, the final screen: these images fade from one to the next, in this order.
+  finalSlides: ["snowMountainTrees", "forestGrave", "freeHouse", "freeMountain"],
+  finalAmbient: "birdsong",
+
+  // The [ACKNOWLEDGEMENTS] screen. Items are plain text, or { text, url } for a link.
+  acknowledgements: [
+    {
+      heading: "Made by",
+      items: ["PLACEHOLDER: your name."],
+    },
+    {
+      heading: "Pixel art",
+      items: ["PLACEHOLDER: credit the artist and licence of every image in public/img."],
+    },
+    {
+      heading: "Music and sound",
+      items: ["PLACEHOLDER: credit the source and licence of every file in public/audio."],
+    },
+    {
+      heading: "Font",
+      items: [{ text: "VT323 by Peter Hull, SIL Open Font License.", url: "https://fonts.google.com/specimen/VT323" }],
+    },
+    {
+      heading: "Real-world sources",
+      items: [
+        { text: "GRAIN, Seeds, sovereignty, struggle (December 2024).", url: "https://grain.org/en/article/7214-seeds-sovereignty-struggle-the-ongoing-battle-against-upov-seed-privatisation" },
+        { text: "The Guardian, plant patents and small breeders (January 2024).", url: "https://www.theguardian.com/environment/2024/jan/25/plant-patents-large-companies-intellectual-property-small-breeders" },
+        { text: "Singapore Botanic Gardens Seed Bank.", url: "https://sbg.nparks.gov.sg/attractions/museums-and-galleries/seed-bank/" },
+      ],
+    },
+  ],
+
   // All artwork. Swap a file by changing its path here.
   images: {
     commercialMountain: "img/commercial_mountain.png",
@@ -397,7 +429,7 @@ export const story = {
             },
           ],
         },
-        { label: "Continue.", requires: "action", ending: "to-be-continued" },
+        { label: "Continue.", requires: "action", final: true },
       ],
     },
   },
@@ -433,13 +465,5 @@ export const story = {
       ],
     },
 
-    "to-be-continued": {
-      title: "TO BE CONTINUED",
-      image: "forestGrave",
-      ambient: "birdsong",
-      text: [
-        "PLACEHOLDER: scene 12, the ending.",
-      ],
-    },
   },
 };

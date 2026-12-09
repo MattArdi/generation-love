@@ -10,6 +10,8 @@ const screens = {
   splash: $("screen-splash"),
   game: $("screen-game"),
   ending: $("screen-ending"),
+  final: $("screen-final"),
+  ack: $("screen-ack"),
 };
 
 const audio = new AudioManager(story.audio);
@@ -305,7 +307,8 @@ function renderChoices() {
     btn.className = "option";
     btn.textContent = `[${choice.label}]`;
     btn.addEventListener("click", () => {
-      if (choice.ending) goToEnding(choice.ending);
+      if (choice.final) goToFinal();
+      else if (choice.ending) goToEnding(choice.ending);
       else if (choice.next) goToScene(choice.next);
       else if (choice.steps) runStep(choice, i);
       else if (choice.reveal) {
@@ -596,20 +599,94 @@ soundBtn.addEventListener("click", () => {
 
 // ---------- Start ----------
 
-// Splash: type the description, then show [BEGIN]. The description's final height and
-// the button's space are reserved first, so the title stays where it ends up.
+// Splash: type the description, then show the hint and the buttons. Their space is
+// reserved first, so the title stays where it ends up.
 async function startSplash() {
   const tagline = $("splash-tagline");
-  const begin = $("begin");
+  const later = [$("splash-hint"), $("splash-buttons")];
   tagline.textContent = story.description;
-  begin.style.visibility = "hidden";
+  later.forEach((el) => { el.style.visibility = "hidden"; });
   try { await document.fonts?.ready; } catch { /* use the fallback font's size */ }
   tagline.style.minHeight = `${tagline.offsetHeight}px`;
   typeOut(screens.splash, [tagline], { delay: 600, keepSpace: true }, () => {
-    begin.style.visibility = "";
+    later.forEach((el) => { el.style.visibility = ""; });
     tagline.style.minHeight = "";
   });
 }
+
+// ---------- Final screen: slideshow and thanks ----------
+
+const SLIDE_MS = 4500;
+let slideTimer = null;
+
+function goToFinal() {
+  const keys = story.finalSlides ?? [];
+  const layers = [$("final-a"), $("final-b")];
+  let i = 0;
+  let front = 0;
+  clearInterval(slideTimer);
+  showScreen("final", () => {
+    layers.forEach((l) => l.classList.remove("on"));
+    layers[0].src = story.images[keys[0]] ?? "";
+    layers[0].classList.add("on");
+    audio.playAmbient(story.finalAmbient ?? null);
+  });
+  keys.forEach((k) => { new Image().src = story.images[k]; });
+  slideTimer = setInterval(() => {
+    i = (i + 1) % keys.length;
+    const back = 1 - front;
+    layers[back].src = story.images[keys[i]] ?? "";
+    layers[back].classList.add("on");
+    layers[front].classList.remove("on");
+    front = back;
+  }, SLIDE_MS);
+}
+
+// ---------- Acknowledgements ----------
+
+let ackReturn = "splash";
+
+function renderAcknowledgements() {
+  const box = $("ack-list");
+  if (box.childElementCount) return;
+  for (const section of story.acknowledgements ?? []) {
+    const h = document.createElement("h3");
+    h.textContent = section.heading;
+    box.appendChild(h);
+    const ul = document.createElement("ul");
+    for (const item of section.items) {
+      const li = document.createElement("li");
+      if (item.url) {
+        if (item.text) li.append(`${item.text} `);
+        const a = document.createElement("a");
+        a.href = item.url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = item.url;
+        li.appendChild(a);
+      } else {
+        li.textContent = item.text ?? item;
+      }
+      ul.appendChild(li);
+    }
+    box.appendChild(ul);
+  }
+}
+
+function showAcknowledgements() {
+  ackReturn = activeScreen;
+  showScreen("ack", renderAcknowledgements);
+}
+
+$("splash-ack").addEventListener("click", showAcknowledgements);
+$("final-ack").addEventListener("click", showAcknowledgements);
+$("ack-back").addEventListener("click", () => showScreen(ackReturn));
+$("final-restart").addEventListener("click", () => {
+  clearInterval(slideTimer);
+  audio.playAmbient(null);
+  cancelTyping();
+  showScreen("splash");
+});
 startSplash();
 document.title = story.title;
 updateSoundLabel();
