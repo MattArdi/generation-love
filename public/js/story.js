@@ -36,6 +36,7 @@
 //
 // GLOSSARY entries: { tip, illustration, action }. `action` names an action of the
 // current scene that runs when the keyword is clicked (after its illustration closes).
+// Keywords with an illustration, or without a tip, show no tooltip; illustrated ones pulse.
 //
 // ILLUSTRATIONS: { src, caption } for a short caption, or { src, text: [...], letter: [...] }
 // for narration plus a quoted document, typed out in a scrolling box.
@@ -90,7 +91,8 @@ export const story = {
 
   // Tooltips for {keywords}. Keys are lower case.
   glossary: {
-    "incubator": { tip: "PLACEHOLDER: incubator tooltip.", illustration: "incubator" },
+    "incubator": { illustration: "incubator", action: "incubator" },
+    "thunder": { action: "thunder" },
     "seeds": { tip: "PLACEHOLDER: seeds tooltip." },
     "purify": { tip: "PLACEHOLDER: purify tooltip." },
     "green": { tip: "A Green keeps Valley's incubators running for COVENANT." },
@@ -99,7 +101,7 @@ export const story = {
     "heritage recovery": { tip: "PLACEHOLDER: Heritage Recovery tooltip." },
     "old seed": { tip: "PLACEHOLDER: old seed tooltip." },
     "mountain-mad": { tip: "PLACEHOLDER: mountain-mad tooltip." },
-    "letter": { tip: "PLACEHOLDER: letter tooltip.", illustration: "letter", action: "readLetter" },
+    "letter": { illustration: "letter", action: "readLetter" },
   },
 
   // Looped ambient tracks and one-off sound effects. Drop the files into public/audio/.
@@ -120,16 +122,25 @@ export const story = {
       text: [
         "I close the panel. Auntie Mollie's incubator hums green again.",
         "Right then, Auntie! Your {incubator}'s right as rain now. How's your harvest been this year, Auntie Mollie?",
-        "Real bad, real bad. The storms've been killin' mah {seeds} like no other this year! How'm I to survive another year? I've barely got enough to ride out this winter, much less {purify} the next season's seeds.",
-        "[[You can hear the distant thunder.|thunder]]",
-        "Aw, well, ya better be heading home. Green Man be gone!",
-        "Alright, Auntie Mollie. Stay safe. I'm sure we'll be able to chip in something.",
       ],
       actions: {
+        // Runs when the player closes the incubator (see glossary "incubator").
+        incubator: {
+          once: true,
+          reveal: [
+            "Real bad, real bad. The storms've been killin' mah {seeds} like no other this year! How'm I to survive another year? I've barely got enough to ride out this winter, much less {purify} the next season's seeds.",
+            "You can hear the distant {thunder}.",
+            "Aw, well, ya better be heading home. Green Man be gone!",
+            "Alright, Auntie Mollie. Stay safe. I'm sure we'll be able to chip in something.",
+          ],
+          showChoices: true,
+        },
+        // Runs every time "thunder" is clicked.
         thunder: {
           effect: { type: "flash", image: "commercialMountainThunder", sfx: "thunder" },
         },
       },
+      choicesHidden: true,
       choices: [
         { label: "Head home.", next: "porch" },
       ],
@@ -264,7 +275,7 @@ export const story = {
           id: "seasons",
           label: "Next season.",
           steps: [
-            "Spring. The People keep their seed in hidden barns across the mountains. Each community knows the locations, and contributes where they can. If a community takes, they give back.",
+            "Spring. The People keep their seed in hidden barns across the mountains. Each community knows the locations, and contributes where they can. If a community takes, they give back. I give Mother's seed -- her seed, back with her seed.",
             "Summer. The People farm the rough mountainsides with care, ensuring the fields aren't depleted. Each field is fallow for a time after planting, to allow the nutrients time to return.",
             "Fall. The People harvest. A time of renewing the community barns with the most successful seeds. A time of joy and celebration.",
             {
@@ -287,14 +298,14 @@ export const story = {
       ambient: "wind",
       text: [
         "The journey home is surprisingly easy. I took free seed from the community barns according to my right, and no more. It would be enough for Valley. The Mountain People gave me tea, too. How I love tea. I reach the fence just as the first snow falls.",
-        "Home is... dilapidated and dusty. But miraculously, still standing. It's as if COVENANT, and Valley, have just forgotten about me.",
+        "Home is... dilapidated and dusty. But miraculously, still standing. It's as if COVENANT, and Valley, have just forgotten about me. Almost.",
         "The incubator is still there, too. But the screen is red, and it says ACCOUNT FLAGGED: MOUNTAIN-MAD. PURIFICATION CAPABILITIES REVOKED.",
         "Suddenly, the screen flashes. It says HERITAGE RECOVERY WELCOMES YOU! RICHES AWAIT. FAILURE TO COMPLY MAY LEAD TO SERVICE REVOCATION FOR COMMUNITY.",
         "Auntie Mollie is the first to come by.",
         "Green Man, why have you come back?",
         "Auntie! I have learned so much from the Mountain People. I have seed -- as good or better than COVENANT's. Free seed.",
         "If only you'd come sooner. Valley's dying, Green Man. We have only a li'l grown seed left, and none left to trade for purification next seas'n. But you can feed us, now! Food for days!",
-        "I look down at my seed. It would be enough to feed me through the winter. Or enough to start a garden for every family in Valley.",
+        "Every house has just enough grown seed left to feed its own, and not a grain to spare. I look down at my seed. It would be enough to feed me through the winter. Or enough to start a garden for every family in Valley.",
       ],
       choices: [
         { label: "Give to Heritage Recovery.", ending: "heritage-recovered", hideAfter: "spring" },
@@ -315,10 +326,11 @@ export const story = {
       fadeToBlack: true,
       ambient: "wind",
       text: [
-        "COVENANT makes good on their threat. No purification next season, for every house in the village.",
+        "COVENANT make good on their threat. They switch off every single incubator in the village. No purification next season.",
         "I have just enough seed for everyone to plant, come spring. I fold them up into neat packets, using old COVENANT contracts that I'd kept for some unknown reason. Then I give them out.",
         "Only Auntie Mollie has the presence of mind to put two and two together. If I give out all my seed, what will I eat for winter?",
         "Auntie, I climbed the mountain expecting to die. The Mountain People saved me. I'm living on their time, and I've done everything I've wanted to do. So, this is the end of my story. But it's just the start of Valley's story.",
+        "I only have one last wish, Auntie. Bury me here in Valley, so I'll always be with you all.",
       ],
       choices: [
         { label: "Continue.", ending: "to-be-continued" },

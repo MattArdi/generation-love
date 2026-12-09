@@ -60,9 +60,9 @@ function renderParagraph(text, extraClass = "") {
     } else {
       const k = keywordData(word, tip?.trim(), illo?.trim());
       let illoAttr = k.illo ? ` data-illustration="${escapeHtml(k.illo)}"` : "";
-      // A keyword whose glossary entry names an action of the current scene unlocks
-      // that action when clicked; it pulses until then.
-      if (k.then && current?.scene.actions?.[k.then] && !current.done.has(k.then)) {
+      // A keyword whose glossary entry names an action of the current scene runs that
+      // action when clicked (after its illustration closes, if it has one).
+      if (k.then && current?.scene.actions?.[k.then]) {
         illoAttr += ` data-then="${escapeHtml(k.then)}"`;
       }
       html += `<button type="button" class="kw" data-tip="${escapeHtml(k.tip)}"${illoAttr}>${escapeHtml(word)}</button>`;
@@ -477,16 +477,22 @@ function hideTooltip() {
   tooltip.hidden = true;
 }
 
+// Keywords with an illustration (incubator, letter) or without tooltip text
+// (thunder) show no tooltip: clicking them does something instead.
+function hasTooltip(kw) {
+  return Boolean(kw.dataset.tip) && !kw.dataset.illustration;
+}
+
 document.addEventListener("mouseover", (e) => {
   const kw = e.target.closest(".kw");
-  if (kw) showTooltip(kw);
+  if (kw && hasTooltip(kw)) showTooltip(kw);
 });
 document.addEventListener("mouseout", (e) => {
   if (e.target.closest(".kw")) hideTooltip();
 });
 document.addEventListener("focusin", (e) => {
   const kw = e.target.closest(".kw");
-  if (kw) showTooltip(kw);
+  if (kw && hasTooltip(kw)) showTooltip(kw);
   else hideTooltip();
 });
 window.addEventListener("scroll", hideTooltip, { passive: true });
@@ -538,7 +544,6 @@ function closeIllustration() {
   if (illoThen) {
     const id = illoThen;
     illoThen = null;
-    illoReturnFocus?.removeAttribute("data-then");
     runActionById(id);
   }
 }
@@ -549,10 +554,8 @@ document.addEventListener("click", (e) => {
   if (kw.dataset.illustration) {
     openIllustration(kw.dataset.illustration, kw);
   } else if (kw.dataset.then) {
-    const id = kw.dataset.then;
-    kw.removeAttribute("data-then");
-    runActionById(id);
-  } else {
+    runActionById(kw.dataset.then);
+  } else if (hasTooltip(kw)) {
     // Touch screens have no hover: a tap toggles the tooltip.
     if (tooltip.hidden) showTooltip(kw);
     else hideTooltip();

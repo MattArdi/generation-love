@@ -201,8 +201,8 @@ button {
   text-align: left;
 }
 
-/* A keyword the player must click to continue pulses gently until clicked. */
-.kw[data-then] { animation: kw-pulse 1.6s ease-in-out infinite; }
+/* Keywords that open an illustration (incubator, letter) pulse gently, always. */
+.kw[data-illustration] { animation: kw-pulse 1.6s ease-in-out infinite; }
 
 @keyframes kw-pulse { 50% { opacity: 0.45; } }
 
@@ -363,5 +363,5 @@ button {
   .screen, .screen.fading, .illustration { animation: none; }
   .frame-image { transition: none; }
   .frame-flash.on { animation: none; }
-  .kw[data-then] { animation: none; text-decoration: underline; }
+  .kw[data-illustration] { animation: none; text-decoration: underline; }
 }

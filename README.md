@@ -62,7 +62,7 @@ The full reference is at the top of `public/js/story.js`. In short:
 },
 ```
 
-Glossary entries (`glossary` in `story.js`) give each keyword its tooltip and, optionally, an illustration that opens on click. An entry with `action` runs that scene action when the keyword is clicked (after its illustration closes); the keyword pulses until then. Scene 3 uses this: closing the letter brings up the incubator text and the choices.
+Glossary entries (`glossary` in `story.js`) give each keyword its tooltip and, optionally, an illustration that opens on click. An entry with `action` runs that scene action when the keyword is clicked (after its illustration closes, if it has one). Keywords with an illustration show no tooltip and always pulse; a keyword with no `tip` shows no tooltip either. Scene 1 uses this for the incubator (closing it brings up the rest of the scene) and for *thunder* (each click makes lightning); scene 3 uses it for the letter.
 
 A scene with `moment: true` is text alone on a black screen. A scene with `fadeToBlack: true` slowly fades its picture to black after the last line, then shows its options (scene 9). An option with `hideAfter: "id"` disappears once option `id` has been used (scene 3 hides [Submit mother's seed.] after [Think about it.]).
 
