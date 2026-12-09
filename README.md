@@ -82,6 +82,8 @@ All artwork is in `public/img/` and listed in the `images` map in `story.js`:
 | `commercialMountainThunder` | `commercial_mountain_thunder.png` |
 | `commercialHouse` | `commercial_house.webp` |
 | `commercialInterior` | `commercial_interior.png` |
+| `mountainPeople` | `mountain_people.webp` |
+| `mountainPeopleDusk` | `mountain_people_dusk.png` |
 | `freeMountain` | `free_mountain.png` |
 | `freeHouse` | `free_house.webp` |
 | `forestGrave` | `forest_grave.png` |

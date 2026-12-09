@@ -51,6 +51,8 @@ export const story = {
     commercialMountainThunder: "img/commercial_mountain_thunder.png",
     commercialHouse: "img/commercial_house.webp",
     commercialInterior: "img/commercial_interior.png",
+    mountainPeople: "img/mountain_people.webp",
+    mountainPeopleDusk: "img/mountain_people_dusk.png",
     freeMountain: "img/free_mountain.png",
     freeHouse: "img/free_house.webp",
     forestGrave: "img/forest_grave.png",
@@ -219,7 +221,29 @@ export const story = {
             "Good-night world.",
           ],
         },
-        { label: "Wake up.", requires: "climb", ending: "to-be-continued" },
+        { label: "Wake up.", requires: "climb", next: "mountain-people" },
+      ],
+    },
+
+    // ---------- Scene 6 ----------
+    "mountain-people": {
+      image: "mountainPeople",
+      ambient: "birdsong",
+      text: [
+        "The sun is bloody blinding.",
+        "Wait, I'm alive? I'm alive! I have a splitting headache, but I'm alive!",
+        "Welcome back to the land of the living, Green Man.",
+        "Where am I?",
+        "You found the Mountain People. Or more accurately, the Mountain People found you, Green Man.",
+        "I sit up. I'm in a colourful tent. The sun filters in through the gap. A burly man is cross-legged, making tea.",
+        "The Mountain Man pushes a cup of tea into my hand. I take a sip. It tastes... heavenly. It tastes real, unlike the tea we make from the grown seed.",
+        "We found your mother's letter in your pocket, Green Man. She passed, but her seed joined our seed. They brought flood and storm resistance just as the storms began to get real bad.",
+        "I slump.",
+        "Don't worry, Green Man. She lives on in the seed. In our shared heritage. Come and see.",
+        "He stands, offers his hand, and I take it.",
+      ],
+      choices: [
+        { label: "Leave the tent.", ending: "to-be-continued" },
       ],
     },
   },
@@ -247,10 +271,10 @@ export const story = {
 
     "to-be-continued": {
       title: "TO BE CONTINUED",
-      image: "commercialSnowMountain",
-      ambient: "wind",
+      image: "mountainPeople",
+      ambient: "birdsong",
       text: [
-        "PLACEHOLDER: the story continues with the Mountain People.",
+        "PLACEHOLDER: the story continues in scene 7, three seasons with the Mountain People.",
       ],
     },
   },
