@@ -1,105 +1,165 @@
-# GENERATION LOVE: story arc
+# GENERATION LOVE: world, Company, Library and story arc
 
-This file replaces all earlier story material. The exodus, the fleet and the free-trial encounter are cut. `DESIGN.md` and `NARRATIVES.md` are kept for history only; where they conflict with this file, this file wins.
+This file replaces all earlier story material. `DESIGN.md` and `NARRATIVES.md` are kept for history only.
 
 ## The one change from today
 
 **Crop seed only germinates after activation in a Company incubator.**
 
-Everything else is today's world. The incubator is the single speculative object.
-
-Real anchor: the 1998 "terminator" patent (US 5,723,765) described seed whose traits stay switched off until a chemical inducer is applied. It was never commercialised, after the UN Convention on Biological Diversity recommended a moratorium in 2000. The incubator is that idea built into a household appliance.
+Everything else is recognisably today's world, a few generations further along the same road.
 
 ## One-liner
 
 > **A letter from his mother holds the only seeds in the valley that don't need permission to grow.**
 
-## The key images
+---
 
-| Image | Role |
-|-------|------|
-| **The incubator** | Control. It activates the season's ration, logs every household, withholds activation for debt, and pays rewards for reporting unregistered seed. |
-| **The mother's letter** | Freedom and inheritance. Handwritten, sealed, full of open seed. |
-| **Gray landscape** | The Company's valley. |
-| **Green landscape** | The free land. |
+## 1. The Company
 
-The gray and green landscapes share one composition: the same mountain, the same horizon. Use that. It says the free land is not better soil; it is the same earth treated differently. It also allows the crossing to be shown as a gradual palette blend between the two images, with no extra art.
+**Working name: COVENANT.** (A placeholder. It is a contract word, which suits a company whose real product is a contract.)
 
-## The arc
+**Slogan:** *Every seed a promise.*
 
-### 1. Discovery
+### How it took over (three steps, one per generation)
+1. **The rescue.** After years of droughts and failed harvests, Covenant sold seed with guaranteed germination. It worked. Famine ended. People were grateful, and many still are.
+2. **The law.** Governments passed a Seed Integrity Act on biosecurity grounds: only registered, certified seed may be planted. Unregistered seed became "unregistered genetic material", treated as a contaminant.
+3. **The lock.** Covenant introduced activation. Seed ships dormant and only germinates after a season in a household incubator. The incubator is leased, never sold. The seed that once guaranteed harvests now guarantees subscribers.
 
-**Scene 1: Activation day (gray, incubator).**
-He inserts his ration card. The incubator answers: **ACCOUNT IN ARREARS. ACTIVATION WITHHELD.** Without activation the season's seed is dead weight. The gray valley outside is the result of decades of activated planting.
+### The product
+| Element | What it is |
+|---------|-----------|
+| **The incubator** | Leased household unit. Activates the season's ration after checking the account. Logs every household. Its sensor detects unregistered seed. |
+| **Activated seed** | Yellow grain, uniform, high-yield. Dormant until activated. Its harvest is sterile. |
+| **The Input Package** | Mandatory fertiliser and "soil conditioner", billed per season. |
+| **Standing** | Every household's score: payments, yields, compliance. Low Standing means activation is withheld. |
 
-**Scene 2: The letter (envelope).**
-That night a letter arrives, years late, from his mother, who left the valley when he was a child. Inside: seeds that need nothing but soil and time, and directions: *"Over the mountain. Bring these. Plant the rest wherever you stop."*
+### The contract (the real cause of the gray)
+- Plant only activated seed, every season.
+- Use the Input Package.
+- No rotation, no fallow, no cover crops: they lower "yield-days".
+- Report all harvests.
 
-### 2. The dilemma
+Soil under these terms loses organic matter, structure and life every year. Yields fall, so households need more inputs, so they fall into debt, so activation is withheld. **The seed is not the villain; the contract is.**
 
-**Scene 3: The incubator notices.**
-The incubator's sensor picks up the seeds: **UNREGISTERED GENETIC MATERIAL DETECTED.** It offers a reward for submitting them:
-- his arrears cleared and his ration activated,
-- a bonus activation for one neighbour of his choice.
+### Enforcement
+- **Stewards:** local field agents, usually villagers. Friendly, familiar, paid in Standing.
+- **The Heritage Recovery Programme:** a reward for reporting or surrendering unregistered seed. The name makes betrayal sound like conservation.
+- **The Vault:** where surrendered seed goes. It is sequenced, and its useful traits (drought tolerance, disease resistance) are bred into Covenant lines and patented.
 
-Odile, his elderly neighbour, knocks. Her activation was withheld too. She cannot walk over a mountain.
+### Self-image
+Covenant believes it feeds the world, and for a generation it did. Its voice is warm, patient and helpful. It never threatens. It waits. Write it as sincere, not sinister; that is what makes it convincing.
 
-The reward feeds Odile this season. The escape abandons her. Turning in the seeds is not greed; it is care, the short-term kind. That is what makes the dilemma real.
+### Its view of the free land
+Internally Covenant calls it **"the Leak"**. It tolerates the Leak because the Leak is useful: its gardeners keep breeding diverse seed, and Covenant's collectors buy or seize that seed at the edges. The free land is, without knowing it, Covenant's unpaid research department.
 
-**Mechanic:** the letter sits on the table beside the incubator's intake slot. The player can drag it in at any time. The incubator never insists. It just waits, the slot lit.
+---
 
-**Ending A: submit.**
-The incubator hums. Activation granted. Odile's ration too. The valley stays gray. Final screen: next season's Company seed packet, with a new line on the label: *"Now with heritage drought tolerance."* His mother's seed, absorbed and sold back to him.
+## 2. The world: the valley
 
-### 3. The escape
+- **Look:** the gray landscape. Dust on everything. Uniform yellow grain in straight rows. Silos. No hedges.
+- **No flowers.** Ornamental plants were never worth licensing. Children have seen flowers only in pictures.
+- **Activation Day:** the year's ritual. Households queue at their incubators. Good Standing hums; bad Standing gets a red light.
+- **Language:** "seed" means a product you receive. Saving seed is called **"leaking"**. Nobody remembers how to do it.
+- **The people** are not stupid or lazy. They depend on the system because the alternative was made illegal and then forgotten. The dependency took three generations.
 
-**Scene 4: Leaving Odile.**
-He offers her half the seeds. She refuses: *"They'd find them in a week. Go."* He leaves with the letter.
+### Characters
+- **The protagonist (the GREEN MAN):** an incubator technician. He services the village's units, so he knows exactly how the machine controls everyone, and he is in debt anyway. He maintains the thing that controls him. "Green man" is a name he earns by the end, not one he starts with.
+- **His mother:** left the valley when he was a child. He was told she died.
+- **Odile:** his elderly neighbour. Old enough to remember gardens. Depends on her ration; cannot walk over a mountain.
+- **Optional, Teo:** Odile's grandson and the village Steward. Kind, loyal to Covenant, and the person who would process the surrender.
 
-**Scene 5: The crossing.**
-He walks toward the mountain. The landscape blends from gray to green, step by step, as he climbs. Short: three or four screens of text over the blend.
+---
 
-### 4. The free land
+## 3. The escape-location: the Library
 
-**Scene 6: The green side (green landscape).**
-A valley planted from saved seed, generation after generation. His mother's garden. Whether she is still alive is your call: if she is, the reunion is the reward; if she is gone, the garden itself is the letter's real answer.
+### What it is
+Not a paradise and not a hidden country. It is the steep land on the far slopes of the mountain, land Covenant never contracted because machines could not farm it. Over forty years, people who walked out of the valleys turned it into a **living seed library**.
 
-**Scene 7: The return letter (envelope, reused).**
-The next spring he folds seeds from his first harvest into a letter addressed to Odile. Final line, in the region of: *"These need nothing but soil and time."* The same words his mother wrote. The game ends on the envelope.
+**It is close.** The gray and green images show the same mountain. The Library is not a distant utopia; it is next door, close enough to walk to and close enough to carry seed back from. That closeness is the point.
 
-The escape becomes transmission. He leaves the people who depend on the Company, but he does not forget them. The ending answers step 3's cost without cancelling it: the letter will take years to arrive, as his mother's did.
+### How it works
+- **The rule: Borrow, grow, return.** Every seed borrowed must be returned as more seed after harvest. Real seed libraries run on exactly this model.
+- **Seed is never kept in one place.** It is spread across a hundred kitchens in jars, tins and letters. *"A vault can be raided. A hundred kitchens can't."*
+- **The green is work, not magic.** Terraces cut by hand, rotation, fallow, cover crops, compost, hedges, bees. The soil was gray here too, once. The seed and the practice together made it green.
+- **The Return.** Every member is expected, once in their life, to carry seed back over the mountain into a gray valley. Letters with seed are the small version of the Return. Most are intercepted. A few get through.
 
-## Why the Company wants the free seed
+### Its flaws (this is what keeps it from being escapism)
+- **It is poorer.** Harvests are thinner and less certain than activated yields. Some winters are hungry.
+- **It is leaky.** Some members sell seed to Covenant's collectors for things they need. Everyone knows; nobody stops it.
+- **It is divided.** A faction called **the Wall** wants to close the passes, stop the Returns and keep the Library safe. They are the escapists inside the free land. His mother belongs to the other side, the **Returners**.
 
-Two reasons, both stated by the incubator's reward screen:
-1. **Control:** free seed is a way out of the system.
-2. **Genetics:** open-pollinated seed carries traits (drought tolerance, disease resistance) bred by generations of farmers. The Company wants to breed them into its licensed lines.
+### The mother
+She was a Returner. She crossed back many times with seed and sent letters for years. The one that reached him was posted long ago. She is now too old to cross. When he arrives, she is not a reward at the end of the road; she is handing over a job.
 
-Ending A makes reason 2 visible.
+---
 
-## Real-world parallels
+## 4. The story arc
+
+### Act 1: Discovery (gray, incubator, letter)
+- **Scene 1, Activation Day.** He services Odile's incubator before his own. Hers: red light, activation withheld. His: **ACCOUNT IN ARREARS. ACTIVATION WITHHELD.**
+- **Scene 2, The letter.** That night a letter arrives, years late, from the mother he was told was dead. Inside: open seed, a pressed flower (the first flower he has ever held) and one line: *"Over the mountain. Borrow, grow, return."*
+
+### Act 2: The dilemma (incubator)
+- **Scene 3, Detection.** His own incubator detects the seed: **UNREGISTERED GENETIC MATERIAL DETECTED. Heritage Recovery reward available.** The reward: his arrears cleared and Odile's ration activated.
+- The letter lies beside the lit intake slot. The player can drag it in at any time. The incubator never insists.
+- **Ending A (surrender):** both incubators hum. Odile eats this year. Final screen: next season's Covenant packet, *"Now with heritage drought tolerance."* His mother's seed, sold back to him.
+
+### Act 3: The crossing and the Library (gray to green)
+- **Scene 4, Leaving Odile.** He tells her where he is going. She does not ask him to stay. *"Bring something back."* The line sets up the ending; the escape is framed as a trip to fetch something, not a departure.
+- **Scene 5, The crossing.** Gray blends to green as he climbs.
+- **Scene 6, The Library (green).** Not a welcome party. Work: a season of terracing, sowing, saving seed. A hungry stretch before harvest. A collector at the boundary buying seed from a member. An argument between the Wall and the Returners. His mother, frail, teaching him to fold seed into paper.
+
+### Act 4: The green world and the Return
+- **Scene 7, Harvest (full green).** The beautiful world. Earned, not found: the player has seen the work that made it.
+- **Scene 8, The Return.** He borrows seed from the Library, folds it into letters and walks back over the mountain.
+- **Final image:** the home valley, still gray, with one small green patch at Odile's door (the gray and green images blended at about 20% green). Final line, in the region of: *"It will take as long as it took to break. Longer. Start."*
+
+### Optional epilogue
+The same valley, full green, captioned *"Forty years later."* Recommended **against**. The project began as a critique of instant solutions; ending on a single green patch keeps the recovery honest and slow.
+
+---
+
+## 5. How this cuts the escapism
+
+| Earlier version | Now |
+|-----------------|-----|
+| The free land is a refuge | The free land is a school with an obligation |
+| Arriving is the reward | Arriving is the start of work |
+| The free land is far away | It is on the same mountain |
+| The free land is perfect | It is poorer, leaky and divided |
+| The ending is the green world | The ending is the return to the gray world |
+| The escapist impulse belongs to the hero | It belongs to the Wall, a faction the player can disagree with |
+
+The arc is now **leave, learn, return**, rather than **leave, arrive, stay**.
+
+---
+
+## 6. Real-world parallels
 
 | In the game | Real world |
 |-------------|------------|
-| Seed that needs activation | The 1998 terminator patent (US 5,723,765): traits switched on by a chemical inducer. Never commercialised; UN moratorium recommended in 2000. |
-| One-season ration, no replanting | *Bowman v. Monsanto* (2013): the US Supreme Court ruled unanimously that farmers may not replant patented seed without permission. |
-| Unregistered seed seized | Colombia, Resolution 970 (2010): authorities seized and destroyed uncertified seed, including 62 to 70 tonnes of rice in Campoalegre in 2011 (sources differ). Suspended after the 2013 agrarian strike and repealed in 2015. |
-| The Company absorbs his mother's seed | The Enola bean: a yellow bean of Mexican origin was patented in the US in 1999 (US 5,894,079), and the patent holder charged fees on imported yellow beans. The USPTO rejected the patent's claims in 2008 after a challenge by the research centre CIAT. |
-| One Company | Four firms (Bayer, Corteva, Syngenta, BASF) hold a majority of the world's commercial seed market. Recent figures range from 51% to 56% depending on year and definition. |
-| The gray valley | FAO (2015): about 33% of land is moderately to highly degraded, through erosion, salinisation, compaction, acidification and chemical pollution. |
+| Activation | The 1998 "terminator" patent (US 5,723,765): traits switched off until a chemical inducer is applied. Never commercialised; UN moratorium recommended in 2000. |
+| One-season seed | *Bowman v. Monsanto* (2013): farmers may not replant patented seed without permission. |
+| Farm-saved seed restricted by law | The UPOV 1991 Convention extends breeders' rights; letting farmers reuse their own harvest of a protected variety is only an optional exception that each member state may adopt. |
+| The Seed Integrity Act | Colombia, Resolution 970 (2010): uncertified seed seized and destroyed, including 62 to 70 tonnes of rice in Campoalegre in 2011. Suspended in 2013 after a farmers' strike, repealed in 2015. |
+| The Library | Seed libraries work on "borrow, grow, return". In 2014 Pennsylvania's agriculture department told the Simpson library in Mechanicsburg its seed library violated the state Seed Act; in 2015 it clarified that free, non-commercial seed libraries are not distributors under the law. |
+| The Vault | The Enola bean: a bean of Mexican origin patented in the US in 1999 and used to charge fees on imported beans. The USPTO rejected the claims in 2008. |
+| One Company | Four firms hold 51% to 56% of the world's commercial seed market, depending on year and definition. |
+| The gray | FAO (2015): about 33% of land is moderately to highly degraded. |
 
-## Risks and weak points
+## 7. Remaining risks
 
-1. **The escape is escapism.** The project began as a critique of leaving instead of putting in the work. An arc whose payoff is "run to the free land" is the same exit, relocated. The real world has no free land beyond the mountain. The return-letter ending (scene 7) is what turns the escape into an act for others. Without it, the arc contradicts the original thesis.
-2. **"Seeds that suck nutrients from the earth" is not true of real seed.** No real seed, modified or not, drains soil by itself. Soil is degraded by the system: monoculture, no rotation, no fallow, heavy chemical inputs. In the game, make the gray come from the Company's **contract** (only activated seed, every season, with Company inputs, no rotation, no cover crops), not from the seed's biology. The visual stays the same; the critique becomes accurate and harder to dismiss.
-3. **Do not frame it as "GM seed bad".** That framing invites easy scientific rebuttal. The problem is ownership and control, not genetic modification. Every crop seed is human-made, including the mother's: farmers bred it over generations. Use **"licensed seed"** against **"open seed"**, not "GM" against "natural".
-4. **Ending A must be tempting.** If submitting the letter looks plainly evil, there is no dilemma. Odile's hunger has to be real, and the reward has to work.
-5. **Scope.** Seven scenes, four images plus the blend. The crossing and the free land should be short. The centre of gravity is the letter and the incubator.
+1. **Scope has grown.** The Library act could swallow the game. Keep Act 3 to three or four short scenes. The letter and the incubator remain the centre.
+2. **The Wall and the Returners can turn into a lecture.** One overheard argument is enough.
+3. **Ending A must still tempt.** Odile's hunger is the counterweight to the whole Library.
+4. **Art.** The partial-green final image and the crossing are both blends of the two existing landscapes, so no new landscape art is needed. Act 3 needs one or two small images at most (terraces, the folded seed papers).
 
 ## Sources
 - Terminator patent and moratorium: https://wikipedia.com/wiki/Terminator_technology , https://dev-chm.cbd.int/doc/meetings/sbstta/sbstta-04/official/sbstta-04-09-rev1-en.pdf
 - Bowman v. Monsanto: https://www.law.cornell.edu/supremecourt/text/11-796
+- UPOV 1991 farm-saved seed exception: https://www.upov.int/documents/d/upov/explanatory-notes-en-upov_exn_exc.pdf
 - Colombia Resolution 970: https://grain.org/e/4779 , https://gmwatch.org/en/news/archive/2013/15062-colombian-farmers-get-seeds-control-law-suspended , https://www.lasillavacia.com/detector-de-mentiras/la-resolucion-970-de-uribe-afecto-a-campesinos-pero-no-creo-nuevos-delitos/
-- Enola bean: https://www.isaaa.org/kc/cropbiotechupdate/article/default.asp?ID=2488 , https://www.uspto.gov/sites/default/files/ip/boards/bpai/decisions/inform/fd073938.pdf
+- Pennsylvania seed library: https://grist.org/food/the-little-seed-library-that-could-get-busted-by-the-state-agriculture-department , https://pubintlaw.org/cases-and-projects/seed-libraries-in-pennsylvania-allowed-to-engage-in-free-seed-exchange/
+- Enola bean: https://www.isaaa.org/kc/cropbiotechupdate/article/default.asp?ID=2488
 - Seed market concentration: https://fortune.com/2026/08/25/bayer-corteva-firms-half-world-seed-supply-italian-farmers-banks/ , https://farmaction.us/wp-content/uploads/2024/08/Seeds-and-Pesticides_Farm-Action.pdf
 - FAO soil degradation: https://www.fao.org/newsroom/detail/Soils-are-endangered-but-the-degradation-can-be-rolled-back/
