@@ -302,7 +302,22 @@ export const story = {
             "I'm sorry, Auntie. If we eat it now, there'll be nothing to plant come spring.",
           ],
         },
-        { label: "Continue.", requires: "spring", ending: "to-be-continued" },
+        { label: "Continue.", requires: "spring", next: "winter" },
+      ],
+    },
+
+    // ---------- Scene 9 ----------
+    "winter": {
+      image: "commercialInterior",
+      ambient: "wind",
+      text: [
+        "COVENANT makes good on their threat. No purification next season, for every house in the village.",
+        "I have just enough seed for everyone to plant, come spring. I fold them up into neat packets, using old COVENANT contracts that I'd kept for some unknown reason. Then I give them out.",
+        "Only Auntie Mollie has the presence of mind to put two and two together. If I give out all my seed, what will I eat for winter?",
+        "Auntie, I climbed the mountain expecting to die. The Mountain People saved me. I'm living on their time, and I've done everything I've wanted to do. So, this is the end of my story. But it's just the start of Valley's story.",
+      ],
+      choices: [
+        { label: "Continue.", ending: "to-be-continued" },
       ],
     },
   },
@@ -343,7 +358,7 @@ export const story = {
       image: "commercialHouse",
       ambient: "wind",
       text: [
-        "PLACEHOLDER: the story continues in scene 9, winter.",
+        "PLACEHOLDER: the story continues in scene 10, spring in Valley.",
       ],
     },
   },

@@ -98,14 +98,10 @@ The tent art uses patterned textiles, and the Three Sisters is a specific Indige
 - **Key objective:** The second temptation, with the cost stated: enough seed to feed him through winter, or to start a garden for every family.
 - **Key options:** [Give to Heritage Recovery.] goes to **Ending A** · [Save for Spring.] (he tells Mollie: "If we eat it now, there'll be nothing to plant come spring.") then [Continue.]
 
-## 9. Winter (black screen, moment)
-- **Key exposition:** "The incubator's light stayed red all winter." He gave the seed away and kept none to eat.
-- **Key objective:** The cost, caused by the system, not by the mountain. No violence; just a locked machine.
+## 9. Winter (`commercial_interior.png`), built
+- **Key exposition:** COVENANT revokes purification for every house in Valley. He folds his seed into packets made from old COVENANT contracts, as Mother did with her letter, and gives them all out. Auntie Mollie realises he has kept nothing to eat. He tells her this is the end of his story and the start of Valley's.
+- **Key objective:** A death the player saw coming: the cost was stated in scene 8, COVENANT's threat is carried out, and he chooses it in his own words.
 - **Key options:** [Continue.]
-- **Screen text:** YOU DIED.
-- **Must pay off from scene 8:**
-  - **The threat.** COVENANT carries out "SERVICE REVOCATION FOR COMMUNITY": it cuts off purification for the whole of Valley because he did not comply. This is also what pushes the village to act in scene 10.
-  - **The refusal.** He turned Auntie Mollie away when she asked to eat the seed. Scene 9 should show what that cost her and him, so the refusal is not forgotten.
 
 ## 10. The freed house (`free_house.webp`)
 - **Key exposition:** Auntie Mollie found him, and the letters. She planted hers. Others planted theirs. When the Stewards came, the whole village refused together, one unplugged incubator at a time, over several seasons. The first harvest was small. The second was not.
