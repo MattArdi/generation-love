@@ -53,13 +53,16 @@ The full reference is at the top of `public/js/story.js`. In short:
   choicesHidden: true,                       // optional: wait for an action with showChoices
   choices: [
     { label: "Head in.", next: "another-scene" },
-    { label: "Sit and daydream.", reveal: ["Extra text."] },  // adds text, then disappears
+    { label: "Look around.", reveal: ["Extra text."] },       // adds text, then disappears
+    { label: "Sit and daydream.", reveal: ["..."], moment: true },  // text alone, centred; other options centred below
     { label: "The end.", ending: "ending-id" },
   ],
 },
 ```
 
 Glossary entries (`glossary` in `story.js`) give each keyword its tooltip and, optionally, an illustration that opens on click.
+
+The picture stays fixed at the top; when the text is longer than the space below it, only the text box scrolls, following the newest line while typing.
 
 All text is typed out, with a longer pause between paragraphs; options appear once typing ends. Clicking the page or pressing Space or Enter shows the rest at once. Speeds are set at the top of the Typewriter section in `public/js/main.js` (`TYPE_MS`, `PARAGRAPH_PAUSE_MS`, `START_DELAY_MS`). Players whose device asks for reduced motion get the text at once.
 

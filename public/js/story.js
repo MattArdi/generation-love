@@ -22,6 +22,8 @@
 //   choices:        [{ label, next }]        go to another scene
 //                   [{ label, ending }]      go to an ending
 //                   [{ label, reveal: [...] }]  add text, then the option disappears
+//                   [{ label, reveal: [...], moment: true }]  the text appears alone, centred
+//                                             on an empty screen; other options centred below
 //
 // ENDINGS have image, overlay, ambient, title and text.
 
@@ -116,6 +118,7 @@ export const story = {
       choices: [
         {
           label: "Sit and daydream on the porch.",
+          moment: true,
           reveal: [
             "I miss mother... ever since she went {mountain-mad}, the whole village's been doing worse.",
           ],

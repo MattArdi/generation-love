@@ -98,14 +98,14 @@ function textNodesOf(el) {
 }
 
 // Types out `paragraphs` (elements already in the page), then calls onDone.
-function typeOut(container, paragraphs, { delay = 0 } = {}, onDone) {
+function typeOut(container, paragraphs, { delay = 0, keepSpace = false } = {}, onDone) {
   // If something is still typing, fill it in at once (without its follow-up) before starting.
   typing?.complete();
   const items = paragraphs.map((p) => {
     const nodes = textNodesOf(p);
     const texts = nodes.map((n) => n.nodeValue);
     nodes.forEach((n) => { n.nodeValue = ""; });
-    p.hidden = true;
+    if (!keepSpace) p.hidden = true;
     return { p, nodes, texts };
   });
 
@@ -121,11 +121,17 @@ function typeOut(container, paragraphs, { delay = 0 } = {}, onDone) {
       it.nodes.forEach((n, i) => { n.nodeValue = it.texts[i]; });
     }
     container.removeAttribute("aria-busy");
+    followText(container);
     typing = null;
     return true;
   };
 
-  const finish = () => { if (complete()) onDone?.(); };
+  // The options appear in onDone and shrink the text box, so keep the end in view after.
+  const finish = () => {
+    if (!complete()) return;
+    onDone?.();
+    followText(container);
+  };
 
   const step = () => {
     if (pi >= items.length) return finish();
@@ -140,6 +146,7 @@ function typeOut(container, paragraphs, { delay = 0 } = {}, onDone) {
     if (ci >= full.length) { ni += 1; ci = 0; return step(); }
     ci += 1;
     it.nodes[ni].nodeValue = full.slice(0, ci);
+    followText(container);
     timer = setTimeout(step, TYPE_MS);
   };
 
@@ -154,6 +161,11 @@ function typeOut(container, paragraphs, { delay = 0 } = {}, onDone) {
 }
 
 function cancelTyping() { typing?.cancel(); }
+
+// Long text scrolls inside its own box; keep the newest line in view while typing.
+function followText(container) {
+  if (container.scrollHeight > container.clientHeight) container.scrollTop = container.scrollHeight;
+}
 
 // Skip: click anywhere except links and buttons, or press Space / Enter.
 document.addEventListener("click", (e) => {
@@ -225,9 +237,12 @@ function goToScene(id) {
     flashTimers.forEach(clearTimeout);
     $("scene-flash-image").style.opacity = "0";
     setImages($("scene-image"), $("scene-overlay"), scene);
+    screens.game.classList.remove("moment");
     $("scene-options").innerHTML = "";
     const text = $("scene-text");
-    typeOut(text, renderText(text, scene.text), { delay: START_DELAY_MS }, showChoicesAfterTyping);
+    const ps = renderText(text, scene.text);
+    text.scrollTop = 0;
+    typeOut(text, ps, { delay: START_DELAY_MS }, showChoicesAfterTyping);
     audio.playAmbient(scene.ambient ?? null);
   });
 }
@@ -243,7 +258,9 @@ function goToEnding(id) {
     $("ending-title").textContent = ending.title;
     $("restart").hidden = true;
     const text = $("ending-text");
-    typeOut(text, renderText(text, ending.text), { delay: START_DELAY_MS }, () => {
+    const ps = renderText(text, ending.text);
+    text.scrollTop = 0;
+    typeOut(text, ps, { delay: START_DELAY_MS }, () => {
       $("restart").hidden = false;
       focusFirstOption(screens.ending);
     });
@@ -266,7 +283,8 @@ function renderChoices() {
       else if (choice.next) goToScene(choice.next);
       else if (choice.reveal) {
         current.usedChoices.add(i);
-        revealText(choice.reveal);
+        if (choice.moment) showMoment(choice.reveal);
+        else revealText(choice.reveal);
       }
     });
     box.appendChild(btn);
@@ -283,6 +301,22 @@ function revealText(paragraphs) {
   $("scene-options").innerHTML = "";
   const text = $("scene-text");
   typeOut(text, appendText(text, paragraphs), { delay: PARAGRAPH_PAUSE_MS / 2 }, showChoicesAfterTyping);
+}
+
+// A "moment": the picture and earlier text step aside, the new text sits alone in the
+// middle of the screen, and the remaining options are centred at the bottom.
+function showMoment(paragraphs) {
+  hideTooltip();
+  $("scene-options").innerHTML = "";
+  const game = screens.game;
+  game.classList.add("moment");
+  game.style.animation = "none";
+  void game.offsetHeight;
+  game.style.animation = "";
+  const text = $("scene-text");
+  const ps = renderText(text, paragraphs);
+  text.scrollTop = 0;
+  typeOut(text, ps, { delay: START_DELAY_MS + 200 }, showChoicesAfterTyping);
 }
 
 // ---------- In-text actions ----------
@@ -385,6 +419,7 @@ document.addEventListener("focusin", (e) => {
   else hideTooltip();
 });
 window.addEventListener("scroll", hideTooltip, { passive: true });
+document.querySelectorAll(".scene-text").forEach((el) => el.addEventListener("scroll", hideTooltip, { passive: true }));
 
 // ---------- Illustration pop-up ----------
 
@@ -454,10 +489,21 @@ soundBtn.addEventListener("click", () => {
 
 // ---------- Start ----------
 
-// Splash: type the description, then show [BEGIN].
-$("splash-tagline").textContent = story.description;
-$("begin").hidden = true;
-typeOut(screens.splash, [$("splash-tagline")], { delay: 600 }, () => { $("begin").hidden = false; });
+// Splash: type the description, then show [BEGIN]. The description's final height and
+// the button's space are reserved first, so the title stays where it ends up.
+async function startSplash() {
+  const tagline = $("splash-tagline");
+  const begin = $("begin");
+  tagline.textContent = story.description;
+  begin.style.visibility = "hidden";
+  try { await document.fonts?.ready; } catch { /* use the fallback font's size */ }
+  tagline.style.minHeight = `${tagline.offsetHeight}px`;
+  typeOut(screens.splash, [tagline], { delay: 600, keepSpace: true }, () => {
+    begin.style.visibility = "";
+    tagline.style.minHeight = "";
+  });
+}
+startSplash();
 document.title = story.title;
 updateSoundLabel();
 

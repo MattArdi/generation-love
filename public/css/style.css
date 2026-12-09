@@ -42,6 +42,47 @@ button {
 
 .screen.fading { animation: fade-out 300ms ease-in forwards; }
 
+/* Game and ending screens fill the window exactly: the picture stays put,
+   only the text box scrolls when the text is long, options stay at the bottom. */
+.screen.fixed {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  padding-bottom: 24px;
+  overflow: hidden;
+}
+
+.screen.fixed .frame,
+.screen.fixed .options,
+.screen.fixed .ending-title { flex: none; }
+
+.screen.fixed .scene-text {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-dim) transparent;
+}
+
+.screen.fixed .scene-text::-webkit-scrollbar { width: 6px; }
+.screen.fixed .scene-text::-webkit-scrollbar-thumb { background: var(--color-dim); }
+
+/* A "moment": only the new text, centred, with the options centred at the bottom. */
+#screen-game.moment .frame { display: none; }
+
+#screen-game.moment .scene-text {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  margin-top: 0;
+}
+
+#screen-game.moment .scene-text p:first-of-type { margin-top: auto; }
+#screen-game.moment .scene-text p:last-of-type { margin-bottom: auto; }
+
+#screen-game.moment .options { justify-content: center; }
+
 @keyframes fade-in  { from { opacity: 0; } to { opacity: 1; } }
 @keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
 
