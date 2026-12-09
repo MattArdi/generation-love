@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SEEDS OF LOVE: scene map</title>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../public/css/theme.css">
+<style>
+  /* Rendered to docs/scene-map.jpg. Same look as the game: black, VT323, green and yellow. */
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    width: 1800px;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font);
+    -webkit-font-smoothing: none;
+  }
+  .map { padding: 56px 60px 64px; }
+
+  h1 {
+    margin: 0;
+    font-weight: normal;
+    font-size: 84px;
+    letter-spacing: 4px;
+    color: var(--color-green);
+    text-align: center;
+    line-height: 1;
+  }
+  .sub {
+    text-align: center;
+    color: var(--color-dim);
+    font-size: 28px;
+    margin: 10px 0 0;
+  }
+
+  .legend {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    font-size: 24px;
+    margin: 22px 0 36px;
+    color: var(--color-dim);
+  }
+  .legend b { font-weight: normal; }
+  .g { color: var(--color-green); }
+  .y { color: var(--color-yellow); }
+
+  .section {
+    font-size: 34px;
+    color: var(--color-yellow);
+    margin: 0 0 16px;
+    letter-spacing: 2px;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 34px 1fr 34px 1fr 34px 1fr;
+    align-items: start;
+    margin-bottom: 18px;
+  }
+  .arrow {
+    color: var(--color-green);
+    font-size: 40px;
+    text-align: center;
+    padding-top: 92px;
+  }
+  .turn {
+    text-align: right;
+    color: var(--color-green);
+    font-size: 26px;
+    margin: -6px 0 18px;
+  }
+
+  .card {
+    border: 2px solid #2b2b2b;
+    background: #0b0b0b;
+    padding: 12px 12px 14px;
+  }
+  .card.ending { border: 2px dashed var(--color-yellow); }
+  .card.final { border-color: var(--color-green); }
+
+  .num {
+    font-size: 26px;
+    color: var(--color-dim);
+    letter-spacing: 1px;
+  }
+  .name {
+    font-size: 34px;
+    line-height: 1;
+    margin: 2px 0 10px;
+    color: var(--color-text);
+  }
+  .ending .name { color: var(--color-yellow); }
+  .final .name { color: var(--color-green); }
+
+  .pic {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    image-rendering: pixelated;
+    display: block;
+    background: #1b1b1b;
+  }
+  .pic.dim { filter: brightness(0.45); }
+  .quad {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    aspect-ratio: 16 / 9;
+  }
+  .quad img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; display: block; }
+
+  .desc {
+    font-size: 24px;
+    line-height: 1.2;
+    margin: 12px 0 10px;
+    min-height: 4.8em;
+  }
+  .exits { font-size: 24px; line-height: 1.25; }
+
+  .endings {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 34px;
+    margin-top: 8px;
+  }
+  .endings .desc { min-height: 3.6em; }
+
+  .foot {
+    margin-top: 36px;
+    text-align: center;
+    color: var(--color-dim);
+    font-size: 24px;
+  }
+</style>
+</head>
+<body>
+<div class="map">
+  <h1>SEEDS OF LOVE</h1>
+  <p class="sub">Scene map: twelve scenes, three other endings</p>
+  <div class="legend">
+    <span><b class="g">→ green</b>: main path</span>
+    <span><b class="y">→ yellow</b>: branch to another ending</span>
+  </div>
+
+  <div class="section">MAIN PATH</div>
+
+  <div class="row">
+    <div class="card">
+      <div class="num">SCENE 1</div>
+      <div class="name">Auntie Mollie</div>
+      <img class="pic" src="../public/img/commercial_mountain.png" alt="">
+      <p class="desc">The Green Man fixes Auntie Mollie's incubator and hears how the storms are killing her seed. Thunder rolls over Valley.</p>
+      <div class="exits"><span class="g">→ Scene 2</span></div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="card">
+      <div class="num">SCENE 2</div>
+      <div class="name">The porch</div>
+      <img class="pic" src="../public/img/commercial_house.webp" alt="">
+      <p class="desc">Money is short, and Valley may have to let Auntie Mollie go. He daydreams about his mother, who went mountain-mad.</p>
+      <div class="exits"><span class="g">→ Scene 3</span></div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="card">
+      <div class="num">SCENE 3</div>
+      <div class="name">The letter</div>
+      <img class="pic" src="../public/img/commercial_interior.png" alt="">
+      <p class="desc">Under the floorboards he finds his mother's letter and her free seed. The incubator detects it and offers a reward.</p>
+      <div class="exits"><span class="g">→ Scene 4</span><br><span class="y">→ Ending A (submit the seed)</span></div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="card">
+      <div class="num">SCENE 4</div>
+      <div class="name">The fence</div>
+      <img class="pic" src="../public/img/commercial_snow_mountain.png" alt="">
+      <p class="desc">At COVENANT's fence, he weighs submitting the seed, putting it back, or climbing to find his mother.</p>
+      <div class="exits"><span class="g">→ Scene 5 (climb)</span><br><span class="y">→ Ending A · → Ending B</span></div>
+    </div>
+  </div>
+  <div class="turn">↓ continues on the next row</div>
+
+  <div class="row">
+    <div class="card">
+      <div class="num">SCENE 5</div>
+      <div class="name">The climb</div>
+      <img class="pic dim" src="../public/img/commercial_snow_mountain.png" alt="">
+      <p class="desc">He climbs as Valley and COVENANT's city shrink behind him. The picture darkens until he collapses in the snow.</p>
+      <div class="exits"><span class="g">→ Scene 6</span></div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="card">
+      <div class="num">SCENE 6</div>
+      <div class="name">The Mountain People</div>
+      <img class="pic" src="../public/img/mountain_people.webp" alt="">
+      <p class="desc">He wakes in a Mountain People tent. His mother has died, but her seed lives on in their barns.</p>
+      <div class="exits"><span class="g">→ Scene 7</span></div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="card">
+      <div class="num">SCENE 7</div>
+      <div class="name">Three seasons</div>
+      <img class="pic" src="../public/img/mountain_people_dusk.png" alt="">
+      <p class="desc">He learns how the Mountain People save, share and rest their land, and returns his mother's seed to their barns.</p>
+      <div class="exits"><span class="g">→ Scene 8 (return)</span><br><span class="y">→ Ending C (stay)</span></div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="card">
+      <div class="num">SCENE 8</div>
+      <div class="name">The return</div>
+      <img class="pic" src="../public/img/commercial_house.webp" alt="">
+      <p class="desc">Home again, his incubator is revoked and Heritage Recovery threatens the village. He saves the seed for spring, even from Auntie Mollie.</p>
+      <div class="exits"><span class="g">→ Scene 9</span><br><span class="y">→ Ending A (sell the seed)</span></div>
+    </div>
+  </div>
+  <div class="turn">↓ continues on the next row</div>
+
+  <div class="row">
+    <div class="card">
+      <div class="num">SCENE 9</div>
+      <div class="name">Winter</div>
+      <img class="pic" src="../public/img/commercial_house_winter.webp" alt="">
+      <p class="desc">COVENANT switches off every incubator. He gives all his seed to Valley and dies, asking to be buried at home.</p>
+      <div class="exits"><span class="g">→ Scene 10 (fade to black)</span></div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="card">
+      <div class="num">SCENE 10</div>
+      <div class="name">Spring</div>
+      <img class="pic" src="../public/img/free_mountain.png" alt="">
+      <p class="desc">Valley plants the free seed. The harvests grow, and Valley celebrates the Green Man.</p>
+      <div class="exits"><span class="g">→ Scene 11</span></div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="card">
+      <div class="num">SCENE 11</div>
+      <div class="name">The grave</div>
+      <img class="pic" src="../public/img/forest_grave.png" alt="">
+      <p class="desc">At his grave facing COVENANT's city, the game turns to the player: real threats to seed, and what you can do.</p>
+      <div class="exits"><span class="g">→ Scene 12</span></div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="card final">
+      <div class="num">SCENE 12</div>
+      <div class="name">Thank you for playing</div>
+      <div class="quad">
+        <img src="../public/img/free_mountain.png" alt="">
+        <img src="../public/img/forest_grave.png" alt="">
+        <img src="../public/img/free_house.webp" alt="">
+        <img src="../public/img/snow_mountain_trees.webp" alt="">
+      </div>
+      <p class="desc">Four pictures fade one into the next above "Thank You for Playing!".</p>
+      <div class="exits"><span class="g">→ Play again · Acknowledgements</span></div>
+    </div>
+  </div>
+
+  <div class="section" style="margin-top: 30px;">OTHER ENDINGS</div>
+  <div class="endings">
+    <div class="card ending">
+      <div class="num">ENDING A · from scenes 3, 4 and 8</div>
+      <div class="name">Heritage Recovered</div>
+      <img class="pic" src="../public/img/commercial_mountain.png" alt="">
+      <p class="desc">He submits the seed. Valley eats this winter, and COVENANT sells the seed's traits back as Floodbreaker®.</p>
+      <div class="exits"><span class="y">← Back to last page · Play again</span></div>
+    </div>
+    <div class="card ending">
+      <div class="num">ENDING B · from scene 4</div>
+      <div class="name">Under the Floorboards</div>
+      <img class="pic" src="../public/img/commercial_interior.png" alt="">
+      <p class="desc">He puts the seed back and stays in Valley, promising to climb and find his mother one day.</p>
+      <div class="exits"><span class="y">← Back to last page · Play again</span></div>
+    </div>
+    <div class="card ending">
+      <div class="num">ENDING C · from scene 7</div>
+      <div class="name">The Wall</div>
+      <img class="pic" src="../public/img/mountain_people_dusk.png" alt="">
+      <p class="desc">He stays with the Mountain People and keeps the seed. Down in Valley, nothing changes.</p>
+      <div class="exits"><span class="y">← Back to last page · Play again</span></div>
+    </div>
+  </div>
+
+  <p class="foot">seeds-of-love.elirproject.workers.dev</p>
+</div>
+</body>
+</html>
