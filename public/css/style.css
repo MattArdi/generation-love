@@ -306,7 +306,7 @@ button {
 
 .tooltip {
   position: fixed;
-  z-index: 20;
+  z-index: 40; /* above the illustration pop-up, for keywords inside the letter */
   max-width: 320px;
   padding: 8px 12px;
   background: var(--color-tooltip-bg);

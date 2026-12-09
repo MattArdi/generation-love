@@ -46,7 +46,7 @@
 export const story = {
   title: "SEEDS OF LOVE",
   description:
-    "You are the GREEN MAN. You live in Valley, where farming the commercial seed is all that's left. " +
+    "You are the Green Man. You live in Valley, where farming the commercial seed is all that's left. " +
     "When you find free seed, will you sell it for a better life or grow it and take control of your own destiny?",
   start: "auntie-mollie",
 
@@ -104,19 +104,23 @@ export const story = {
   illustrations: {
     incubator: {
       src: "img/incubator.webp",
-      caption: "PLACEHOLDER: incubator description.",
+      alt: "A COVENANT incubator full of golden seed.",
+      text: [
+        "Leased from COVENANT, the global agri-conglomerate. Every household in Valley has one. Commercial seed is distributed in a dormant state by COVENANT -- the incubator purifies the seed, allowing it to grow. It grows for a whole year and must be harvested on time.",
+        "Grown seed can be used in two ways. It can be eaten for sustenance, or returned to COVENANT in exchange for cash to activate the incubators. Exorbitant amounts of cash can also be used to buy minor luxuries.",
+      ],
     },
     letter: {
       src: "img/letter.webp",
-      alt: "An open envelope full of golden seeds.",
+      alt: "An open envelope full of golden seed.",
       text: [
-        "A bunch of seeds, golden seeds, spill out onto the ground. The letter's written on an old COVENANT contract. The copy we get every year, when we purify seeds. Reminding us that the grown seed can only be eaten, that replanting it won't work. A symbol of our servitude. I recognize Mother's scrawling writing -- her journals are on the wall.",
+        "A bunch of seed, golden seed, spills out onto the ground. The letter's written on an old COVENANT contract. The copy we get every year, when we purify seed. Reminding us that the grown seed can only be eaten, that replanting it won't work. A symbol of our servitude. I recognize mother's scrawling writing -- her journals are on the wall.",
       ],
       letter: [
         "Son,",
-        "I remember the days when we had our own seed. Before we sold them all to COVENANT. Before the incubator.",
-        "These are the last of our free seed. It grows true. Won't be the best crop, but hardy. Lived through many a storm, in the old times. Fourteen generations of the family bred this seed. Use it well. The floorboards hide the seeds from the incubator.",
-        "I'm going to go climb the mountain now. They say the Mountain People are free, that they breed seed like in our old days. I was born free. I'll die free or die trying.",
+        "I remember the days when we had our own seed. Before we sold it all to COVENANT. Before the incubator.",
+        "These are the last of our {free seed}. It grows true. Won't be the best crop, but hardy. Lived through many a storm, in the old times. Fourteen generations of the family bred this seed. Use it well. The floorboards hide the seed from the incubator.",
+        "I'm going to go climb the mountain now. They say the {Mountain People|@mountain people, as told in valley} are free, that they breed seed like in our old days. I was born free. I'll die free or die trying.",
       ],
     },
   },
@@ -125,14 +129,26 @@ export const story = {
   glossary: {
     "incubator": { illustration: "incubator", action: "incubator" },
     "thunder": { action: "thunder" },
-    "seeds": { tip: "PLACEHOLDER: seeds tooltip." },
-    "purify": { tip: "PLACEHOLDER: purify tooltip." },
-    "green": { tip: "A Green keeps Valley's incubators running for COVENANT." },
-    "terrible": { tip: "PLACEHOLDER: terrible tooltip." },
-    "let go": { tip: "PLACEHOLDER: let go tooltip." },
-    "heritage recovery": { tip: "PLACEHOLDER: Heritage Recovery tooltip." },
-    "old seed": { tip: "PLACEHOLDER: old seed tooltip." },
-    "mountain-mad": { tip: "PLACEHOLDER: mountain-mad tooltip." },
+    // Scene 1
+    "seed": { tip: "Commercial seed is Fungusproof®, Quattro-Vita-Enhanced®, and Droughtstrong®. But the storms are something else." },
+    "purify": { tip: "Activation of commercial seed through viral gene editing." },
+    // Scene 2
+    "green": { tip: "Fixer of incubators, essential to the community." },
+    "let go": { tip: "When Valley can't feed every mouth, the cultural tradition is to push the least productive into the mountains to die by exposure." },
+    "heritage recovery": { tip: "COVENANT's scheme to recover old seed that still has valuable genetic characteristics. These genetic characteristics are then incorporated into commercial seed." },
+    "old seed": { tip: "Seed from before COVENANT. Also known as free seed." },
+    "mountain-mad": { tip: "COVENANT's term for those who head up into the mountains surrounding Valley." },
+    // Scene 3 (the first two appear inside mother's letter)
+    "free seed": { tip: "Seed that grows without needing to be purified by COVENANT, containing desirable genetic characteristics." },
+    "mountain people, as told in valley": { tip: "Legendary people that live in the mountains, adhering to barbaric characteristics." },
+    "dinner": { tip: "Grown seed, boiled, mashed, fried, steamed." },
+    // Scene 4
+    "mountains": { tip: "They ring Valley, hemming it in." },
+    // Scene 6
+    "mountain people": { tip: "The people who escaped COVENANT, heading up into the 'unfarmable' mountains. They survive through community strength." },
+    "tent": { tip: "The Mountain People have mastered the art of weaving the fibers of grown seed into sturdy tents." },
+    "tea": { tip: "A drink made from the seed. Evidently, free seed tea tastes better." },
+    "joined our seed": { tip: "A Mountain People ritual. The community barns are opened, a new variety is added, and the contributor is celebrated." },
     "letter": { illustration: "letter", action: "readLetter" },
   },
 
@@ -160,8 +176,8 @@ export const story = {
         incubator: {
           once: true,
           reveal: [
-            "Real bad, real bad. The storms've been killin' mah {seeds} like no other this year! How'm I to survive another year? I've barely got enough to ride out this winter, much less {purify} the next season's seeds.",
-            "You can hear the distant {thunder}.",
+            "Real bad, real bad. The storms've been killin' mah {seed} like no other this year! How'm I to survive another year? I've barely got enough to ride out this winter, much less {purify} the next season's seed.",
+            "I can hear the distant {thunder}.",
             "Aw, well, ya better be heading home. Green Man be gone!",
             "Alright, Auntie Mollie. Stay safe. I'm sure we'll be able to chip in something.",
           ],
@@ -184,7 +200,7 @@ export const story = {
       ambient: "wind",
       text: [
         "Sigh.",
-        "The crop's been absolutely {terrible} for the whole year. I'm running out of cash to purify my own seed, even with my duties as a {Green}. The rest of the village must be doing equally badly. We might have to {let go} of Auntie Mollie to survive the season.",
+        "The crop's been absolutely terrible for the whole year. I'm running out of cash to purify my own seed, even with my extra pay as a {Green}. The rest of the village must be doing equally badly. We might have to {let go} of Auntie Mollie to survive the season.",
         "If only we'd kept any of the family's old seed. We could have sold it to {Heritage Recovery}. They're paying so much for {old seed} now. It's insane.",
       ],
       choices: [
@@ -204,7 +220,7 @@ export const story = {
       image: "commercialInterior",
       ambient: "rain",
       text: [
-        "This old house. Leaky when it rains, creaky floorboards. Nothing to eat other than grown seed, except when we let someone go.",
+        "This old house. Leaky when it rains, creaky floorboards. Nothing to eat other than grown seed.",
         "Eh, what's this under the floorboards?",
         "[[Pry up a floorboard.|pry]]",
       ],
@@ -218,7 +234,7 @@ export const story = {
           once: true,
           reveal: [
             "The incubator next to me whirs to life. The screen on it reads \"UNREGISTERED GENETIC MATERIAL DETECTED. TURN IN TO HERITAGE RECOVERY WITHIN 24 HOURS. RICHES AWAIT.\"",
-            "My breath catches. This could save Auntie Mollie. Or it could make me rich. I could trade for a new motorbike from COVENANT, at least. But what would Mother say?",
+            "My breath catches. This could save Auntie Mollie. Or it could make me rich. I could trade for a new motorbike from COVENANT, at least. But what would mother say?",
           ],
           showChoices: true,
         },
@@ -226,7 +242,7 @@ export const story = {
       choicesHidden: true,
       choices: [
         { label: "Submit mother's seed.", ending: "heritage-recovered", hideAfter: "think" },
-        { id: "think", label: "Think about it.", reveal: ["I'll think about it tomorrow. Let's make dinner."] },
+        { id: "think", label: "Think about it.", reveal: ["I'll think about it tomorrow. Let's make {dinner}."] },
         { label: "Continue.", requires: "think", next: "fence" },
       ],
     },
@@ -236,13 +252,13 @@ export const story = {
       image: "commercialSnowMountain",
       ambient: "wind",
       text: [
-        "Morning. There's a fence at the edge of the mountains. COVENANT built it, when they came to take over Valley. Plastered all over are signs: \"SERVICE AREA ENDS. DEATH AWAITS.\"",
-        "Mother used to say COVENANT never bothered to claim these gods-damned mountains because no one could farm them. But they still bothered to brand the people who tried to climb the mountains '{mountain-mad}.'",
-        "I could put the seeds back. Or I could submit. But I want to be free, and see Mother again. Plus, the seed will only help COVENANT oppress us more.",
+        "Morning. There's a fence at the edge of the {mountains}. COVENANT built it, when they came to take over Valley. Plastered all over are signs: \"SERVICE AREA ENDS. DEATH AWAITS.\"",
+        "Mother used to say COVENANT never bothered to claim these gods-damned mountains because no one could farm them. But they still bothered to brand the people who tried to climb the mountains {'mountain-mad'|@mountain-mad}.",
+        "I could put the seed back. Or I could submit. But I want to be free, and see mother again. Plus, the seed will only help COVENANT oppress us more.",
       ],
       choices: [
         { label: "Submit mother's seed.", ending: "heritage-recovered" },
-        { label: "Put the seeds back.", ending: "under-the-floorboards" },
+        { label: "Put the seed back.", ending: "under-the-floorboards" },
         { label: "Climb in hope.", next: "climb" },
       ],
     },
@@ -252,7 +268,7 @@ export const story = {
       image: "commercialSnowMountain",
       ambient: "wind",
       text: [
-        "I climb the fence as the sun rises. In honor of Mother.",
+        "I climb the fence as the sun rises. In honour of mother.",
       ],
       choices: [
         {
@@ -263,6 +279,7 @@ export const story = {
             "It's cold.",
             "Valley looks so far away.",
             "The fields are glinting golden in the sun.",
+            "Is that COVENANT's great city, glinting from afar?",
             "I wonder what Auntie Mollie will think when she finds my house empty.",
             "Will COVENANT replace me?",
             "Just another Green Man.",
@@ -282,10 +299,10 @@ export const story = {
         "Wait, I'm alive? I'm alive! I have a splitting headache, but I'm alive!",
         "Welcome back to the land of the living, Green Man.",
         "Where am I?",
-        "You found the Mountain People. Or more accurately, the Mountain People found you, Green Man.",
-        "I sit up. I'm in a colourful tent. The sun filters in through the gap. A burly man is cross-legged, making tea.",
-        "The Mountain Man pushes a cup of tea into my hand. I take a sip. It tastes... heavenly. It tastes real, unlike the tea we make from the grown seed.",
-        "We found your mother's letter in your pocket, Green Man. She passed, but her seed joined our seed. They brought flood and storm resistance just as the storms began to get real bad.",
+        "You found the {Mountain People}. Or more accurately, the Mountain People found you, Green Man.",
+        "I sit up. I'm in a colourful {tent}. The sun filters in through the gap. A burly man is cross-legged, making {tea}.",
+        "The Mountain Man pushes a cup of tea into my hand. I take a sip. It tastes... heavenly. It tastes real, unlike the tea we make from the commercial seed.",
+        "We found your mother's letter in your pocket, Green Man. Along with your badge. She passed, but her seed {joined our seed}. They brought flood and storm resistance just as the storms began to get real bad.",
         "I slump.",
         "Don't worry, Green Man. She lives on in the seed. In our shared heritage. Come and see.",
         "He stands, offers his hand, and I take it.",
@@ -307,14 +324,14 @@ export const story = {
           id: "seasons",
           label: "Next season.",
           steps: [
-            "Spring. The People keep their seed in hidden barns across the mountains. Each community knows the locations, and contributes where they can. If a community takes, they give back. I give Mother's seed -- her seed, back with her seed.",
+            "Spring. The People keep their seed in hidden barns across the mountains. Each community knows the locations, and contributes where they can. If a community takes, they give back. I give mother's seed -- her seed, back with her seed.",
             "Summer. The People farm the rough mountainsides with care, ensuring the fields aren't depleted. Each field is fallow for a time after planting, to allow the nutrients time to return.",
-            "Fall. The People harvest. A time of renewing the community barns with the most successful seeds. A time of joy and celebration.",
+            "Fall. The People harvest. A time of renewing the community barns with the most successful seed. A time of joy and celebration.",
             {
               image: "mountainPeopleDusk",
               text: [
                 "Winter. The People conserve strength, and seed. Everyone goes a bit hungry, but everyone survives. A COVENANT buyer pays in bread if we sell seed, but the Mountain People would rather go hungry than submit.",
-                "By the time my second Fall ends, I begin to think of Valley. Should I stay, or return with what I've learned? I could help Valley, but there's no telling what COVENANT would do to me if I return.",
+                "By the time my second fall ends, I begin to think of Valley. Should I stay, or return with what I've learned? I could help Valley, but there's no telling what COVENANT would do to me if I return.",
               ],
             },
           ],
@@ -343,7 +360,7 @@ export const story = {
         { label: "Give to Heritage Recovery.", ending: "heritage-recovered", hideAfter: "spring" },
         {
           id: "spring",
-          label: "Save for Spring.",
+          label: "Save for spring.",
           reveal: [
             "I'm sorry, Auntie. If we eat it now, there'll be nothing to plant come spring.",
           ],
@@ -359,7 +376,7 @@ export const story = {
       ambient: "wind",
       text: [
         "COVENANT make good on their threat. They switch off every single incubator in the village. No purification next season.",
-        "I have just enough seed for everyone to plant, come spring. I fold them up into neat packets, using old COVENANT contracts that I'd kept for some unknown reason. Then I give them out.",
+        "I have just enough seed for everyone to plant, come spring. I fold it up into neat packets, using old COVENANT contracts that I've kept for some unknown reason. Then I give them out.",
         "Only Auntie Mollie has the presence of mind to put two and two together. If I give out all my seed, what will I eat for winter?",
         "Auntie, I climbed the mountain expecting to die. The Mountain People saved me. I'm living on their time, and I've done everything I've wanted to do. So, this is the end of my story. But it's just the start of Valley's story.",
         "I only have one last wish, Auntie. Bury me here in Valley, so I'll always be with you all.",
@@ -374,7 +391,7 @@ export const story = {
       image: "freeMountain",
       ambient: "birdsong",
       text: [
-        "Now, when spring comes to Valley, Valley greets it in green. Green! The color of the free seed!",
+        "Now, when spring comes to Valley, Valley greets it in green. Green! The colour of the free seed!",
         "COVENANT cuts off commercial seed to Valley. But Valley's got the free seed, now. The first harvest of free seed is small; just enough to live. But the second is grand, and Valley fills the barn with seed. With each successive harvest, Valley celebrates the Green Man.",
       ],
       choices: [
@@ -387,8 +404,8 @@ export const story = {
       image: "forestGrave",
       ambient: "birdsong",
       text: [
-        "They buried him on a shaded mound, facing COVENANT's great city. A reminder that while Valley might be free, the city isn't. Not yet.",
-        "That's your job, journeyman.",
+        "He lies buried on a shaded mound, facing COVENANT's great city. A reminder that while Valley might be free, the city isn't. Not yet.",
+        "That's your job. Yes, you, the person reading now.",
       ],
       choices: [
         {
@@ -408,10 +425,10 @@ export const story = {
           label: "Show me.",
           requires: "meaning",
           steps: [
-            "Worldwide. Four major seed companies dominate the global commercial seed market. They lobby developing countries aggressively to use corporate seeds -- which farmers cannot replant and which often destroy the diversity of crops previously being used.",
-            "Africa. Millions of African small-scale producers depend on having diverse varieties of crop. They are crucial to food sovereignty, nutrition, and sustainment of livelihoods. But the African Union is attempting to harmonise seed law, allowing seed companies to enter more areas, outcompete unprotected local varieties, and take away food sovereignty for millions.",
-            "Latin America. Free trade agreements reinforce the passing of \"Monsanto Laws\" which make it illegal to save, share, or exchange seeds. Farmers' unions are fighting the laws, but it's a losing battle.",
-            "Asia. Since the 1990s, SEAsian farmers have been fighting seed law. In Indonesia, a lawsuit brought by a seed company resulted in sentences after alleged IP infringement. Vietnam's seed industry, once dominated by hundreds of small 'seed clubs', has become controlled by a number of large MNCs.",
+            "Worldwide. Four major seed companies dominate the global commercial seed market. They lobby developing countries aggressively to use corporate seed -- which farmers cannot replant and which often destroys the diversity of crops previously grown.",
+            "Africa. Millions of African small-scale producers depend on having diverse varieties of crop. They are crucial to food sovereignty, nutrition, and sustaining livelihoods. But the African Union is attempting to harmonise seed law, allowing seed companies to enter more areas, outcompete unprotected local varieties, and take away food sovereignty for millions.",
+            "Latin America. Free trade agreements reinforce the passing of \"Monsanto Laws\" which make it illegal to save, share, or exchange seed. Farmers' unions are fighting the laws, but it's a losing battle.",
+            "Asia. Since the 1990s, Southeast Asian farmers have been fighting seed law. In Indonesia, a lawsuit brought by a seed company resulted in sentences after alleged intellectual property infringement. Vietnam's seed industry, once dominated by hundreds of small 'seed clubs', has become controlled by a number of large multinational companies.",
           ],
         },
         {
@@ -423,7 +440,7 @@ export const story = {
             "Buy from farmers who save and share their own seed.",
             {
               text: [
-                "Check your daily essentials. Find the companies that use sustainable practices and support biodiversification, and give your money to them.",
+                "Check your daily essentials. Find the companies that use sustainable practices and support biodiversity, and give your money to them.",
                 "Borrow, grow, return.",
               ],
             },
@@ -441,7 +458,7 @@ export const story = {
       image: "commercialMountain",
       ambient: "hum",
       text: [
-        "PLACEHOLDER: Ending A. You submit Mother's seed. Auntie Mollie eats this winter. Next season's COVENANT seed arrives with a new line on the sack: NOW WITH HERITAGE DROUGHT TOLERANCE.",
+        "I submit the seed. We eat this winter! Next season's commercial seed arrives with a new trait on the sack: Floodbreaker®.",
       ],
     },
 
@@ -451,7 +468,7 @@ export const story = {
       image: "commercialInterior",
       ambient: "rain",
       text: [
-        "PLACEHOLDER: Ending B. You put the seeds back under the floorboard. Years later, another Green pries up the same board.",
+        "I put the seed back. One day, when I grow old, I'll head up into those mountains and find mother. But not today.",
       ],
     },
 
@@ -461,7 +478,7 @@ export const story = {
       image: "mountainPeopleDusk",
       ambient: "birdsong",
       text: [
-        "PLACEHOLDER: Ending C. I stay with the Mountain People. The pass closes behind me. The mountain holds. Down in Valley, nothing changes.",
+        "I stay with the Mountain People. I honour the heritage and keep the seed. Down in Valley, nothing changes.",
       ],
     },
 
