@@ -4,9 +4,8 @@
 const FADE_MS = 1500;
 const STORAGE_KEY = "gl-muted";
 
-// Music sits at near-ambient level; one-off effects (thunder) are louder.
+// Music sits at near-ambient level.
 const MUSIC_VOLUME = 0.15;
-const SFX_VOLUME = 0.5;
 
 export class AudioManager {
   constructor(tracks, volume = MUSIC_VOLUME) {
@@ -16,6 +15,7 @@ export class AudioManager {
     this.unlocked = false;
     this.currentKey = null;
     this.current = null;
+    this.live = new Set(); // every element still making sound, including ones fading out
   }
 
   // Call from a click or key press. Starts whatever track was asked for before then.
@@ -40,39 +40,52 @@ export class AudioManager {
     const el = new Audio(this.tracks[key]);
     el.loop = true;
     el.volume = 0;
+    el.muted = this.muted;
     el.addEventListener("error", () => {
       // Missing or unreadable file: stay silent rather than break the game.
+      this.live.delete(el);
       if (this.current === el) this.current = null;
     });
     this.current = el;
-    if (!this.muted) {
-      el.play().then(() => this.#fade(el, this.volume)).catch(() => {});
-    }
+    this.live.add(el);
+    if (!this.muted) this.#start(el);
   }
 
-  // Play a one-off sound effect (e.g. thunder) over the ambient track.
-  playSfx(key) {
-    if (!key || !this.tracks[key] || !this.unlocked || this.muted) return;
-    const el = new Audio(this.tracks[key]);
-    el.volume = SFX_VOLUME;
-    el.play().catch(() => {});
-  }
-
+  // Sound off stops everything at once; sound on fades the current track back in.
   setMuted(muted) {
     this.muted = muted;
     localStorage.setItem(STORAGE_KEY, muted ? "1" : "0");
-    if (!this.current) {
-      // Nothing loaded yet (e.g. first unmute): retry the current track.
+    for (const el of this.live) {
+      el.muted = muted;
+      if (muted) {
+        clearInterval(el._fadeTimer);
+        el.pause();
+      }
+    }
+    if (muted) return;
+
+    if (this.current) {
+      this.#start(this.current);
+    } else {
+      // Nothing loaded yet: start the track that was asked for.
       const key = this.currentKey;
       this.currentKey = null;
       this.playAmbient(key);
-      return;
     }
-    if (muted) {
-      this.#fade(this.current, 0, () => this.current?.pause());
-    } else {
-      this.current.play().then(() => this.#fade(this.current, this.volume)).catch(() => {});
-    }
+  }
+
+  // Play, then fade in, but only if the track is still wanted when playback actually begins
+  // (play() is asynchronous, and the player may have muted or moved on meanwhile).
+  #start(el) {
+    el.play()
+      .then(() => {
+        if (this.muted || this.current !== el) {
+          el.pause();
+          return;
+        }
+        this.#fade(el, this.volume);
+      })
+      .catch(() => {});
   }
 
   #fadeOutAndStop(el) {
@@ -80,6 +93,7 @@ export class AudioManager {
       el.pause();
       el.removeAttribute("src");
       el.load();
+      this.live.delete(el);
     });
   }
 

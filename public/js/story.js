@@ -14,7 +14,7 @@
 //   ambient:        key from `audio` (looped), or null for silence
 //   text:           array of paragraphs
 //   actions:        { id: { effect, once, reveal, showChoices } }
-//                     effect:      { type: "flash", image: key, sfx: audioKey }
+//                     effect:      { type: "flash", image: key }
 //                     once:        true = the action can only be used once
 //                     reveal:      paragraphs appended to the text when clicked
 //                     showChoices: true = the choices appear after this action
@@ -195,7 +195,6 @@ export const story = {
     climb: "audio/mountainclimb.ogg",                   // scenes 4, 5
     mountainPeople: "audio/mountain_people_theme.ogg",  // scenes 6, 7
     springtime: "audio/springtime.ogg",                 // everything else
-    thunder: "audio/thunder.mp3",                       // sound effect, not added yet
   },
   // Music for the start page and the acknowledgements screen.
   menuAmbient: "springtime",
@@ -223,7 +222,7 @@ export const story = {
         },
         // Runs every time "thunder" is clicked.
         thunder: {
-          effect: { type: "flash", image: "commercialMountainThunder", sfx: "thunder" },
+          effect: { type: "flash", image: "commercialMountainThunder" },
         },
       },
       choicesHidden: true,

@@ -49,7 +49,7 @@ The full reference is at the top of `public/js/story.js`. In short:
     "[[You can hear the distant thunder.|thunder]] is a green action in the text.",
   ],
   actions: {
-    thunder: { effect: { type: "flash", image: "commercialMountainThunder", sfx: "thunder" } },
+    thunder: { effect: { type: "flash", image: "commercialMountainThunder" } },
     pry:     { once: true, reveal: ["Oh, it's a {letter}."], showChoices: true },
   },
   choicesHidden: true,                       // optional: wait for an action with showChoices

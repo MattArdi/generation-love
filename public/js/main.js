@@ -478,7 +478,6 @@ function preloadEffects(scene) {
 }
 
 function runEffect(effect) {
-  if (effect.sfx) audio.playSfx(effect.sfx);
   if (effect.type !== "flash") return;
 
   const img = $("scene-flash-image");

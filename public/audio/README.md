@@ -1,6 +1,6 @@
 # Audio
 
-Ambient tracks loop and crossfade between scenes. Each scene names its track in `js/story.js` (`ambient: "wind"`). Sound effects play once, when an in-text action runs (`sfx: "thunder"`). The keys map to files here:
+Ambient tracks loop and crossfade between scenes. Each scene names its track in `js/story.js` (`ambient: "wind"`). The keys map to files here:
 
 | Key | File | Used in |
 |-----|------|---------|
@@ -8,7 +8,6 @@ Ambient tracks loop and crossfade between scenes. Each scene names its track in 
 | `climb` | `mountainclimb.ogg` | Scenes 4, 5 |
 | `mountainPeople` | `mountain_people_theme.ogg` | Scenes 6, 7 |
 | `springtime` | `springtime.ogg` | Start page, acknowledgements, scenes 10 to 12, endings A to C |
-| `thunder` | `thunder.mp3` | Sound effect in scene 1 (file not added yet) |
 
 All tracks are Ogg Vorbis, at most 60 seconds, looped. The three cut tracks fade out over their last 2 seconds.
 
