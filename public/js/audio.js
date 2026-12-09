@@ -4,8 +4,12 @@
 const FADE_MS = 1500;
 const STORAGE_KEY = "gl-muted";
 
+// Music sits at near-ambient level; one-off effects (thunder) are louder.
+const MUSIC_VOLUME = 0.15;
+const SFX_VOLUME = 0.5;
+
 export class AudioManager {
-  constructor(tracks, volume = 0.6) {
+  constructor(tracks, volume = MUSIC_VOLUME) {
     this.tracks = tracks;
     this.volume = volume;
     this.muted = localStorage.getItem(STORAGE_KEY) === "1";
@@ -50,7 +54,7 @@ export class AudioManager {
   playSfx(key) {
     if (!key || !this.tracks[key] || !this.unlocked || this.muted) return;
     const el = new Audio(this.tracks[key]);
-    el.volume = this.volume;
+    el.volume = SFX_VOLUME;
     el.play().catch(() => {});
   }
 

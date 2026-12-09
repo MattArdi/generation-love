@@ -152,7 +152,7 @@ export const story = {
       letter: [
         "Son,",
         "I remember the days when we had our own seed. Before we sold it all to COVENANT. Before the incubator.",
-        "These are the last of our {free seed}. It grows true. Won't be the best crop, but hardy. Lived through many a storm, in the old times. Fourteen generations of the family bred this seed. Use it well. The floorboards hide the seed from the incubator.",
+        "These are the last of our {free seed}. It grows true. Won't be the best crop, but hardy. Lived through many a storm, in the old times. Fourteen generations of the family bred this seed. Use it well. I've taken half with me. The floorboards hide the seed from the incubator.",
         "I'm going to go climb the mountain now. They say the {Mountain People|@mountain people, as told in valley} are free, that they breed seed like in our old days. I was born free. I'll die free or die trying.",
       ],
     },
@@ -178,8 +178,8 @@ export const story = {
     // Scene 4
     "mountains": { tip: "They ring Valley, hemming it in." },
     // Scene 6
-    "mountain people": { tip: "The people who escaped COVENANT, heading up into the 'unfarmable' mountains. They survive through community strength." },
-    "tent": { tip: "The Mountain People have mastered the art of weaving the fibres of grown seed into sturdy tents." },
+    "mountain people": { tip: "The people who escaped COVENANT, heading up into the 'unfarmable' mountains. They survive through community strength. Their respective communities, like Valley, let them go." },
+    "tent": { tip: "The Mountain People have mastered the art of weaving the fibres of seed stalks into sturdy tents." },
     "tea": { tip: "A drink made from the seed. Evidently, free seed tea tastes better." },
     "joined our seed": { tip: "A Mountain People ritual. The community barns are opened, a new variety is added, and the contributor is celebrated." },
     "letter": { illustration: "letter", action: "readLetter" },
@@ -429,7 +429,7 @@ export const story = {
       ambient: "springtime",
       text: [
         "Now, when spring comes to Valley, Valley greets it in green. Green! The colour of the free seed!",
-        "COVENANT cuts off commercial seed to Valley. But Valley's got the free seed, now. The first harvest of free seed is small; just enough to live. But the second is grand, and Valley fills the barn with seed. With each successive harvest, Valley celebrates the Green Man.",
+        "COVENANT cuts off commercial seed to Valley. But Valley's got the free seed, now. The first harvest of free seed is small; just enough to live. But the second is grand enough that Valley can build a seed barn. Slowly, they fill that barn with seed, and build another. With each successive harvest, Valley celebrates the Green Man.",
       ],
       choices: [
         { label: "Visit the Green Man's grave.", next: "grave" },
