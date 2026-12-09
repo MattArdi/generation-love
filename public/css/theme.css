@@ -1,0 +1,26 @@
+/* SEEDS OF LOVE: shared colours and font.
+   Change a colour here and it changes everywhere (game, 404 page). */
+
+:root {
+  /* Brand colours */
+  --color-green: #6cc24a;
+  --color-yellow: #e8b33a;
+
+  /* Base */
+  --color-bg: #000000;
+  --color-text: #f2efe8;
+  --color-dim: #8d8a84;
+  --color-frame: #1b1b1b;
+
+  /* Roles (point these at a brand colour or any other value) */
+  --color-title: var(--color-green);
+  --color-keyword: var(--color-yellow);   /* highlighted words with tooltips */
+  --color-action: var(--color-green);     /* clickable [actions] inside the text */
+  --color-hover: var(--color-yellow);     /* hovered options and buttons */
+  --color-tooltip-bg: var(--color-text);
+  --color-tooltip-text: var(--color-bg);
+  --color-flash: #ffffff;                 /* thunder flash */
+
+  /* Font */
+  --font: "VT323", monospace;
+}

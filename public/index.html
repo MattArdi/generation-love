@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GENERATION LOVE</title>
-  <meta name="description" content="A letter from his mother holds the only seeds in the valley that don't need permission to grow.">
+  <title>SEEDS OF LOVE</title>
+  <meta name="description" content="You are the GREEN MAN. When you find free seed, will you sell it for a better life or grow it and take control of your own destiny?">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -16,7 +17,7 @@
   <!-- 1. Splash -->
   <section id="screen-splash" class="screen" aria-labelledby="splash-title">
     <div class="splash">
-      <h1 id="splash-title" class="splash-title">GENERATION LOVE</h1>
+      <h1 id="splash-title" class="splash-title">SEEDS OF LOVE</h1>
       <p class="splash-tagline" id="splash-tagline"></p>
       <button class="option" id="begin" type="button">[BEGIN]</button>
       <p class="splash-note">Best played with sound.</p>
@@ -28,6 +29,8 @@
     <div class="frame">
       <img id="scene-image" class="frame-image" alt="">
       <img id="scene-overlay" class="frame-image frame-overlay" alt="">
+      <img id="scene-flash-image" class="frame-flash-image" alt="">
+      <div id="scene-flash" class="frame-flash"></div>
     </div>
     <div id="scene-text" class="scene-text" aria-live="polite"></div>
     <div id="scene-options" class="options"></div>

@@ -1,8 +1,8 @@
-# GENERATION LOVE
+# SEEDS OF LOVE
 
 A short text-based game with pixel art. Static site, hosted on a Cloudflare Worker.
 
-> A letter from his mother holds the only seeds in the valley that don't need permission to grow.
+> You are the GREEN MAN. You live in Valley, where farming the commercial seed is all that's left. When you find free seed, will you sell it for a better life or grow it and take control of your own destiny?
 
 Story and world: see `STORY.md`.
 
@@ -15,7 +15,8 @@ public/
   index.html            the three screens: splash, game, ending
   404.html              not-found page
   _headers              cache rules for images and audio
-  css/style.css         all styling (one font: VT323)
+  css/theme.css         ALL colours (green, yellow and the roles that use them) and the font
+  css/style.css         layout and components (uses the colours from theme.css)
   js/story.js           ALL game content: scenes, endings, images, audio
   js/main.js            screen flow, text markup, tooltips, illustrations
   js/audio.js           looped ambient audio with crossfades
@@ -23,7 +24,7 @@ public/
   audio/                ambient tracks (see audio/README.md)
 ```
 
-To write the game, you should only need to edit `public/js/story.js` and add files to `img/` and `audio/`.
+To write the game, you should only need to edit `public/js/story.js` and add files to `img/` and `audio/`. To change colours, edit `public/css/theme.css`.
 
 ## Flow
 
@@ -33,28 +34,54 @@ To write the game, you should only need to edit `public/js/story.js` and add fil
 
 ## Writing scenes
 
-Each scene in `story.js`:
+The full reference is at the top of `public/js/story.js`. In short:
 
 ```js
 "scene-id": {
-  image: "gray",                              // key from `images`
-  overlay: { image: "green", opacity: 0.25 }, // optional blend on top
-  ambient: "wind",                            // key from `audio`, or null
+  image: "commercialMountain",               // key from `images`
+  ambient: "wind",                           // key from `audio`, or null
   text: [
     "One paragraph per string.",
-    "A {keyword|tooltip text} is yellow and shows a tooltip on hover.",
-    "A {keyword|tooltip text|letter} also opens the `letter` illustration on click.",
+    "A {keyword} is yellow; its tooltip comes from `glossary`.",
+    "A {keyword|tooltip text} has its tooltip written inline.",
+    "[[You can hear the distant thunder.|thunder]] is a green action in the text.",
   ],
+  actions: {
+    thunder: { effect: { type: "flash", image: "commercialMountainThunder", sfx: "thunder" } },
+    pry:     { once: true, reveal: ["Oh, it's a {letter}."], showChoices: true },
+  },
+  choicesHidden: true,                       // optional: wait for an action with showChoices
   choices: [
-    { label: "OPTION 1", next: "another-scene" },
-    { label: "OPTION 2", ending: "ending-id" },
+    { label: "Head in.", next: "another-scene" },
+    { label: "Sit and daydream.", reveal: ["Extra text."] },  // adds text, then disappears
+    { label: "The end.", ending: "ending-id" },
   ],
 },
 ```
 
-Endings use the same fields plus `title`, without `choices`.
+Glossary entries (`glossary` in `story.js`) give each keyword its tooltip and, optionally, an illustration that opens on click (marked with a small `*`).
 
-Controls: mouse or touch; number keys 1 to 9 pick options; Escape closes an illustration. Keywords with an illustration are marked with a small `*`.
+Controls: mouse or touch; number keys 1 to 9 pick options; Escape closes an illustration.
+
+## Images
+
+All artwork is in `public/img/` and listed in the `images` map in `story.js`:
+
+| Key | File |
+|-----|------|
+| `commercialMountain` | `commercial_mountain.png` |
+| `commercialMountainThunder` | `commercial_mountain_thunder.png` |
+| `commercialHouse` | `commercial_house.webp` |
+| `commercialInterior` | `commercial_interior.png` |
+| `freeMountain` | `free_mountain.png` |
+| `freeHouse` | `free_house.webp` |
+| `forestGrave` | `forest_grave.png` |
+| `snowMountain` | `snow_mountain.png` |
+| `snowMountainTrees` | `snow_mountain_trees.webp` |
+| illustration `incubator` | `incubator.webp` |
+| illustration `letter` | `letter.webp` |
+
+`landscape-gray.png`, `landscape-green.png`, `incubator.png` and `letter.png` are the earlier versions, still used by the poster mockups in `poster/`.
 
 ## Run locally
 

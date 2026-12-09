@@ -1,21 +1,16 @@
-/* GENERATION LOVE: one font (VT323), black ground, pixel art framed at the top. */
+/* SEEDS OF LOVE: layout and components.
+   All colours come from theme.css: edit colours there, not here. */
 
 :root {
-  --bg: #000;
-  --fg: #f2efe8;
-  --dim: #8d8a84;
-  --key: #e8b33a;          /* yellow keywords */
-  --frame: #1b1b1b;
   --max-width: 760px;
-  --font: "VT323", monospace;
 }
 
 * { box-sizing: border-box; }
 
 html, body {
   margin: 0;
-  background: var(--bg);
-  color: var(--fg);
+  background: var(--color-bg);
+  color: var(--color-text);
   font-family: var(--font);
   font-size: 26px;
   line-height: 1.25;
@@ -66,16 +61,16 @@ button {
   font-weight: normal;
   letter-spacing: 4px;
   margin: 0;
+  color: var(--color-title);
 }
 
 .splash-tagline {
-  color: var(--dim);
-  max-width: 32ch;
+  max-width: 40ch;
   margin: 0;
 }
 
 .splash-note {
-  color: var(--dim);
+  color: var(--color-dim);
   font-size: 20px;
   margin: 0;
 }
@@ -86,7 +81,7 @@ button {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  background: var(--frame);
+  background: var(--color-frame);
   overflow: hidden;
 }
 
@@ -102,6 +97,35 @@ button {
 
 .frame-overlay { opacity: 0; }
 
+/* Thunder: the lightning image and the white flash appear instantly. */
+.frame-flash-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.frame-flash {
+  position: absolute;
+  inset: 0;
+  background: var(--color-flash);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.frame-flash.on { animation: flash 450ms ease-out; }
+
+@keyframes flash {
+  0%   { opacity: 0.55; }
+  15%  { opacity: 0; }
+  30%  { opacity: 0.35; }
+  100% { opacity: 0; }
+}
+
 /* ---------- Text ---------- */
 
 .scene-text {
@@ -110,16 +134,18 @@ button {
 
 .scene-text p { margin: 0 0 14px; }
 
+.scene-text p.revealed { animation: fade-in 500ms ease-out; }
+
 .ending-title {
   font-weight: normal;
   font-size: 34px;
-  color: var(--key);
+  color: var(--color-keyword);
   margin: 24px 0 0;
 }
 
 /* Yellow keywords: hover for a tooltip, some open an illustration on click. */
 .kw {
-  color: var(--key);
+  color: var(--color-keyword);
   display: inline;
   text-align: left;
 }
@@ -136,6 +162,23 @@ button {
   vertical-align: super;
 }
 
+/* [Actions] inside the text: thunder, prying up a floorboard, and so on. */
+.act {
+  color: var(--color-action);
+  display: inline;
+  text-align: left;
+}
+
+.act:hover, .act:focus-visible {
+  color: var(--color-hover);
+  outline: none;
+}
+
+.act.done {
+  color: var(--color-dim);
+  cursor: default;
+}
+
 /* ---------- Options ---------- */
 
 .options {
@@ -147,12 +190,12 @@ button {
 }
 
 .option {
-  color: var(--fg);
+  color: var(--color-text);
   text-decoration: none;
 }
 
 .option:hover, .option:focus-visible {
-  color: var(--key);
+  color: var(--color-hover);
   outline: none;
 }
 
@@ -163,8 +206,8 @@ button {
   z-index: 20;
   max-width: 320px;
   padding: 8px 12px;
-  background: var(--fg);
-  color: var(--bg);
+  background: var(--color-tooltip-bg);
+  color: var(--color-tooltip-text);
   font-size: 22px;
   line-height: 1.15;
   pointer-events: none;
@@ -190,7 +233,7 @@ button {
 
 .illustration-box {
   text-align: center;
-  max-width: 480px;
+  max-width: 520px;
 }
 
 .illustration-image {
@@ -211,11 +254,11 @@ button {
   right: 14px;
   z-index: 10;
   font-size: 20px;
-  color: var(--dim);
+  color: var(--color-dim);
 }
 
 .sound-toggle:hover, .sound-toggle:focus-visible {
-  color: var(--key);
+  color: var(--color-hover);
   outline: none;
 }
 
@@ -228,6 +271,7 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .screen, .screen.fading, .illustration { animation: none; }
+  .screen, .screen.fading, .illustration, .scene-text p.revealed { animation: none; }
   .frame-image { transition: none; }
+  .frame-flash.on { animation: none; }
 }

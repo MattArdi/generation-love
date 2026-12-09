@@ -1,4 +1,4 @@
-// GENERATION LOVE: screen flow and scene rendering.
+// SEEDS OF LOVE: screen flow and scene rendering.
 // Flow: splash -> game scenes -> ending -> (play again) splash.
 
 import { story } from "./story.js";
@@ -35,25 +35,44 @@ function escapeHtml(s) {
     .replaceAll('"', "&quot;");
 }
 
-// {word|tooltip} or {word|tooltip|illustrationId}
-const KEYWORD = /\{([^|{}]+)\|([^|{}]+)(?:\|([^|{}]+))?\}/g;
+// [[label|actionId]]  or  {word}  {word|@key}  {word|tooltip}  {word|tooltip|illustrationId}
+const MARKUP = /\[\[([^\]|]+)\|([^\]]+)\]\]|\{([^|{}]+)(?:\|([^|{}]+))?(?:\|([^|{}]+))?\}/g;
 
-function renderParagraph(text) {
+function keywordData(word, tip, illo) {
+  if (tip === undefined || tip.startsWith("@")) {
+    const key = (tip ? tip.slice(1) : word).trim().toLowerCase();
+    const entry = story.glossary?.[key];
+    if (!entry) console.warn(`No glossary entry for "${key}"`);
+    return { tip: entry?.tip ?? "", illo: entry?.illustration };
+  }
+  return { tip, illo };
+}
+
+function renderParagraph(text, extraClass = "") {
   let html = "";
   let last = 0;
-  for (const m of text.matchAll(KEYWORD)) {
+  for (const m of text.matchAll(MARKUP)) {
     html += escapeHtml(text.slice(last, m.index));
-    const [, word, tip, illo] = m;
-    const illoAttr = illo ? ` data-illustration="${escapeHtml(illo.trim())}"` : "";
-    html += `<button type="button" class="kw" data-tip="${escapeHtml(tip.trim())}"${illoAttr}>${escapeHtml(word)}</button>`;
+    const [, actLabel, actId, word, tip, illo] = m;
+    if (actLabel) {
+      html += `<button type="button" class="act" data-action="${escapeHtml(actId.trim())}">[${escapeHtml(actLabel)}]</button>`;
+    } else {
+      const k = keywordData(word, tip?.trim(), illo?.trim());
+      const illoAttr = k.illo ? ` data-illustration="${escapeHtml(k.illo)}"` : "";
+      html += `<button type="button" class="kw" data-tip="${escapeHtml(k.tip)}"${illoAttr}>${escapeHtml(word)}</button>`;
+    }
     last = m.index + m[0].length;
   }
   html += escapeHtml(text.slice(last));
-  return `<p>${html}</p>`;
+  return `<p${extraClass ? ` class="${extraClass}"` : ""}>${html}</p>`;
 }
 
 function renderText(container, paragraphs) {
-  container.innerHTML = paragraphs.map(renderParagraph).join("");
+  container.innerHTML = paragraphs.map((t) => renderParagraph(t)).join("");
+}
+
+function appendText(container, paragraphs) {
+  container.insertAdjacentHTML("beforeend", paragraphs.map((t) => renderParagraph(t, "revealed")).join(""));
 }
 
 // ---------- Images ----------
@@ -100,16 +119,23 @@ function showScreen(name, render) {
   setTimeout(swap, 300);
 }
 
+// State of the scene on screen: which actions and reveal-options were used.
+let current = null;
+
 function goToScene(id) {
   const scene = story.scenes[id];
   if (!scene) {
     console.error(`Unknown scene: ${id}`);
     return;
   }
+  current = { scene, done: new Set(), usedChoices: new Set(), choicesShown: !scene.choicesHidden };
+  preloadEffects(scene);
   showScreen("game", () => {
+    flashTimers.forEach(clearTimeout);
+    $("scene-flash-image").style.opacity = "0";
     setImages($("scene-image"), $("scene-overlay"), scene);
     renderText($("scene-text"), scene.text);
-    renderChoices(scene.choices ?? []);
+    renderChoices();
     audio.playAmbient(scene.ambient ?? null);
   });
 }
@@ -128,20 +154,97 @@ function goToEnding(id) {
   });
 }
 
-function renderChoices(choices) {
+function renderChoices() {
   const box = $("scene-options");
   box.innerHTML = "";
-  choices.forEach((choice) => {
+  if (!current || !current.choicesShown) return;
+  (current.scene.choices ?? []).forEach((choice, i) => {
+    if (current.usedChoices.has(i)) return;
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "option";
     btn.textContent = `[${choice.label}]`;
     btn.addEventListener("click", () => {
       if (choice.ending) goToEnding(choice.ending);
-      else goToScene(choice.next);
+      else if (choice.next) goToScene(choice.next);
+      else if (choice.reveal) {
+        current.usedChoices.add(i);
+        appendText($("scene-text"), choice.reveal);
+        renderChoices();
+        focusFirstOption(screens.game);
+      }
     });
     box.appendChild(btn);
   });
+}
+
+// ---------- In-text actions ----------
+
+function runAction(button) {
+  if (!current) return;
+  const id = button.dataset.action;
+  const action = current.scene.actions?.[id];
+  if (!action) {
+    console.error(`Unknown action: ${id}`);
+    return;
+  }
+  if (action.once && current.done.has(id)) return;
+  current.done.add(id);
+
+  if (action.effect) runEffect(action.effect);
+  if (action.reveal) appendText($("scene-text"), action.reveal);
+  if (action.once) {
+    button.classList.add("done");
+    button.setAttribute("aria-disabled", "true");
+  }
+  if (action.showChoices && !current.choicesShown) {
+    current.choicesShown = true;
+    renderChoices();
+  }
+}
+
+document.addEventListener("click", (e) => {
+  const act = e.target.closest(".act");
+  if (act) runAction(act);
+});
+
+// ---------- Effects ----------
+
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let flashTimers = [];
+
+function preloadEffects(scene) {
+  for (const action of Object.values(scene.actions ?? {})) {
+    const key = action.effect?.image;
+    if (key && story.images[key]) new Image().src = story.images[key];
+  }
+}
+
+function runEffect(effect) {
+  if (effect.sfx) audio.playSfx(effect.sfx);
+  if (effect.type !== "flash") return;
+
+  const img = $("scene-flash-image");
+  const flash = $("scene-flash");
+  flashTimers.forEach(clearTimeout);
+  flashTimers = [];
+  img.src = story.images[effect.image] ?? "";
+
+  if (reducedMotion.matches) {
+    // No flicker: show the lightning once, briefly.
+    img.style.opacity = "1";
+    flashTimers.push(setTimeout(() => { img.style.opacity = "0"; }, 700));
+    return;
+  }
+
+  // Lightning strikes twice, with a white flash.
+  flash.classList.remove("on");
+  void flash.offsetWidth;
+  flash.classList.add("on");
+  const steps = [[0, 1], [120, 0], [200, 1], [480, 0]];
+  for (const [t, o] of steps) {
+    flashTimers.push(setTimeout(() => { img.style.opacity = String(o); }, t));
+  }
 }
 
 // ---------- Tooltip ----------
@@ -247,7 +350,7 @@ soundBtn.addEventListener("click", () => {
 
 // ---------- Start ----------
 
-$("splash-tagline").textContent = story.tagline;
+$("splash-tagline").textContent = story.description;
 document.title = story.title;
 updateSoundLabel();
 

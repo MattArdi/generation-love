@@ -41,6 +41,14 @@ export class AudioManager {
     }
   }
 
+  // Play a one-off sound effect (e.g. thunder) over the ambient track.
+  playSfx(key) {
+    if (!key || !this.tracks[key] || !this.unlocked || this.muted) return;
+    const el = new Audio(this.tracks[key]);
+    el.volume = this.volume;
+    el.play().catch(() => {});
+  }
+
   setMuted(muted) {
     this.muted = muted;
     localStorage.setItem(STORAGE_KEY, muted ? "1" : "0");
