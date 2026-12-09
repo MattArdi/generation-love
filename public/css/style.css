@@ -1,0 +1,233 @@
+/* GENERATION LOVE: one font (VT323), black ground, pixel art framed at the top. */
+
+:root {
+  --bg: #000;
+  --fg: #f2efe8;
+  --dim: #8d8a84;
+  --key: #e8b33a;          /* yellow keywords */
+  --frame: #1b1b1b;
+  --max-width: 760px;
+  --font: "VT323", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: 26px;
+  line-height: 1.25;
+  -webkit-font-smoothing: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* ---------- Screens ---------- */
+
+.screen {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  animation: fade-in 400ms ease-out;
+}
+
+.screen[hidden] { display: none; }
+
+.screen.fading { animation: fade-out 300ms ease-in forwards; }
+
+@keyframes fade-in  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+
+/* ---------- Splash ---------- */
+
+.splash {
+  margin: auto 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.splash-title {
+  font-size: 72px;
+  font-weight: normal;
+  letter-spacing: 4px;
+  margin: 0;
+}
+
+.splash-tagline {
+  color: var(--dim);
+  max-width: 32ch;
+  margin: 0;
+}
+
+.splash-note {
+  color: var(--dim);
+  font-size: 20px;
+  margin: 0;
+}
+
+/* ---------- Image frame ---------- */
+
+.frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--frame);
+  overflow: hidden;
+}
+
+.frame-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+  transition: opacity 600ms ease;
+}
+
+.frame-overlay { opacity: 0; }
+
+/* ---------- Text ---------- */
+
+.scene-text {
+  margin-top: 24px;
+}
+
+.scene-text p { margin: 0 0 14px; }
+
+.ending-title {
+  font-weight: normal;
+  font-size: 34px;
+  color: var(--key);
+  margin: 24px 0 0;
+}
+
+/* Yellow keywords: hover for a tooltip, some open an illustration on click. */
+.kw {
+  color: var(--key);
+  display: inline;
+  text-align: left;
+}
+
+.kw:hover, .kw:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  outline: none;
+}
+
+.kw[data-illustration]::after {
+  content: "*";
+  font-size: 0.7em;
+  vertical-align: super;
+}
+
+/* ---------- Options ---------- */
+
+.options {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 12px 32px;
+}
+
+.option {
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.option:hover, .option:focus-visible {
+  color: var(--key);
+  outline: none;
+}
+
+/* ---------- Tooltip ---------- */
+
+.tooltip {
+  position: fixed;
+  z-index: 20;
+  max-width: 320px;
+  padding: 8px 12px;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 22px;
+  line-height: 1.15;
+  pointer-events: none;
+}
+
+.tooltip[hidden] { display: none; }
+
+/* ---------- Illustration pop-up ---------- */
+
+.illustration {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(0, 0, 0, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: fade-in 250ms ease-out;
+}
+
+.illustration[hidden] { display: none; }
+
+.illustration-box {
+  text-align: center;
+  max-width: 480px;
+}
+
+.illustration-image {
+  width: min(384px, 80vw);
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.illustration-caption {
+  margin: 12px 0 16px;
+}
+
+/* ---------- Sound toggle ---------- */
+
+.sound-toggle {
+  position: fixed;
+  top: 10px;
+  right: 14px;
+  z-index: 10;
+  font-size: 20px;
+  color: var(--dim);
+}
+
+.sound-toggle:hover, .sound-toggle:focus-visible {
+  color: var(--key);
+  outline: none;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 560px) {
+  html, body { font-size: 22px; }
+  .splash-title { font-size: 52px; }
+  .screen { padding: 44px 16px 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen, .screen.fading, .illustration { animation: none; }
+  .frame-image { transition: none; }
+}

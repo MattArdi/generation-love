@@ -1,0 +1,11 @@
+{
+  // Cloudflare Worker that serves the static game from ./public.
+  // No server code is needed: Workers Static Assets serves the files directly.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "generation-love",
+  "compatibility_date": "2025-12-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}

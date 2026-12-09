@@ -1,0 +1,13 @@
+{
+  "name": "generation-love",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GENERATION LOVE: a short text-based game with pixel art.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.172.1"
+  }
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GENERATION LOVE</title>
+  <meta name="description" content="A letter from his mother holds the only seeds in the valley that don't need permission to grow.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="true">[SOUND: ON]</button>
+
+  <!-- 1. Splash -->
+  <section id="screen-splash" class="screen" aria-labelledby="splash-title">
+    <div class="splash">
+      <h1 id="splash-title" class="splash-title">GENERATION LOVE</h1>
+      <p class="splash-tagline" id="splash-tagline"></p>
+      <button class="option" id="begin" type="button">[BEGIN]</button>
+      <p class="splash-note">Best played with sound.</p>
+    </div>
+  </section>
+
+  <!-- 2. Game -->
+  <section id="screen-game" class="screen" hidden>
+    <div class="frame">
+      <img id="scene-image" class="frame-image" alt="">
+      <img id="scene-overlay" class="frame-image frame-overlay" alt="">
+    </div>
+    <div id="scene-text" class="scene-text" aria-live="polite"></div>
+    <div id="scene-options" class="options"></div>
+  </section>
+
+  <!-- 3. Ending -->
+  <section id="screen-ending" class="screen" hidden>
+    <div class="frame">
+      <img id="ending-image" class="frame-image" alt="">
+      <img id="ending-overlay" class="frame-image frame-overlay" alt="">
+    </div>
+    <h2 id="ending-title" class="ending-title"></h2>
+    <div id="ending-text" class="scene-text"></div>
+    <div class="options">
+      <button class="option" id="restart" type="button">[PLAY AGAIN]</button>
+    </div>
+  </section>
+
+  <!-- Tooltip for yellow keywords -->
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+
+  <!-- Illustration pop-up for clickable keywords -->
+  <div id="illustration" class="illustration" hidden>
+    <div class="illustration-box" role="dialog" aria-modal="true" aria-labelledby="illustration-caption">
+      <img id="illustration-image" class="illustration-image" alt="">
+      <p id="illustration-caption" class="illustration-caption"></p>
+      <button class="option" id="illustration-close" type="button">[CLOSE]</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
