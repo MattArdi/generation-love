@@ -54,19 +54,21 @@ export const story = {
   finalSlides: ["freeMountain", "forestGrave", "freeHouse", "snowMountainTrees"],
   finalAmbient: "birdsong",
 
-  // The [ACKNOWLEDGEMENTS] screen. Items are plain text, or { text, url } for a link.
+  // The [ACKNOWLEDGEMENTS] screen. A section has `text` (paragraphs, no bullets) and/or
+  // `items` (a bulleted list). Both take the usual markup, plus [label](https://...) links.
+  // Items can also be { text, url } to show the address itself.
   acknowledgements: [
     {
       heading: "Made by",
-      items: ["PLACEHOLDER: your name."],
+      text: ["Matthew Ardian Sugiarto (1008060) for 02.180DH Worldbuilding, Fall'26 run."],
     },
     {
       heading: "Pixel art",
-      items: ["PLACEHOLDER: credit the artist and licence of every image in public/img."],
-    },
-    {
-      heading: "Music and sound",
-      items: ["PLACEHOLDER: credit the source and licence of every file in public/audio."],
+      items: [
+        "Backgrounds created by [ansimuz](https://opengameart.org/users/ansimuz) under the CC0 license.",
+        "Additional pixel art from [CraftPix](https://opengameart.org/users/craftpixnet-2d-game-assets) under the CC-BY 3.0 license.",
+        "Pixel art of key game assets {Incubator|@incubator art} and {Free Seed from Mother|@letter art} created by Matthew.",
+      ],
     },
     {
       heading: "Font",
@@ -78,6 +80,25 @@ export const story = {
         { text: "GRAIN, Seeds, sovereignty, struggle (December 2024).", url: "https://grain.org/en/article/7214-seeds-sovereignty-struggle-the-ongoing-battle-against-upov-seed-privatisation" },
         { text: "The Guardian, plant patents and small breeders (January 2024).", url: "https://www.theguardian.com/environment/2024/jan/25/plant-patents-large-companies-intellectual-property-small-breeders" },
         { text: "Singapore Botanic Gardens Seed Bank.", url: "https://sbg.nparks.gov.sg/attractions/museums-and-galleries/seed-bank/" },
+      ],
+    },
+    {
+      heading: "Special thanks",
+      items: [
+        "My father, who raised me to be socially aware, and my mother, who raised me to never be silent about my convictions.",
+        "Sam, whose chicken drumsticks kept me alive while I wrote this textgame 2 hours before the presentation.",
+        "Prof. Debbie, whose mod is probably the most enjoyable mod I've taken in SUTD.",
+        "My horrific sore throat on 8-10 Dec 2026, which led me to lay in... fugue... for two whole days and allowed me to ideate this textgame fully.",
+      ],
+    },
+    {
+      heading: "How and why this topic?",
+      text: [
+        "Mark Rosewater, head designer of the first trading card game Magic: The Gathering, once said that ['restrictions breed creativity'](https://youtu.be/QHHg99hwQGY?t=3204) and I wholeheartedly agree. I decided to set 3 key restrictions:",
+        "1. A textgame. I write very long, so I wanted to try to fix that.",
+        "2. Public or Creative Commons pixel art only. No AI art, images, pixelart, etc!",
+        "3. The story is mine. I used an AI assistant (Claude) to build the website's code, research the real-world sources, and suggest edits and a few short lines, which I reviewed and chose whether to keep.",
+        "Then I went looking for causes. In the end I settled on farming. It started because I wanted to write about a world without copyright (Aaron Swartz is a personal hero of mine). I then realized that this would be jumping the gun -- I should write about how copyright and IP causes sorrow to the world: it takes away cultural innovations that originally benefit the many, and places them in the hands of a few. So I thought close to my heart. At home in Indonesia, I'm a farmer. So why not write about farming?",
       ],
     },
   ],
@@ -102,6 +123,9 @@ export const story = {
   },
 
   illustrations: {
+    // Picture-only versions, for the acknowledgements screen.
+    "incubator-art": { src: "img/incubator.webp", caption: "Incubator, by Matthew." },
+    "letter-art": { src: "img/letter.webp", caption: "Free Seed from Mother, by Matthew." },
     incubator: {
       src: "img/incubator.webp",
       alt: "A COVENANT incubator full of golden seed.",
@@ -150,6 +174,9 @@ export const story = {
     "tea": { tip: "A drink made from the seed. Evidently, free seed tea tastes better." },
     "joined our seed": { tip: "A Mountain People ritual. The community barns are opened, a new variety is added, and the contributor is celebrated." },
     "letter": { illustration: "letter", action: "readLetter" },
+    // Acknowledgements screen
+    "incubator art": { illustration: "incubator-art" },
+    "letter art": { illustration: "letter-art" },
   },
 
   // Looped ambient tracks and one-off sound effects. Drop the files into public/audio/.
@@ -206,7 +233,6 @@ export const story = {
       choices: [
         {
           label: "Sit and daydream on the porch.",
-          moment: true,
           reveal: [
             "I miss mother... ever since she went {mountain-mad}, this house has been doing worse.",
           ],

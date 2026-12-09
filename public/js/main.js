@@ -39,7 +39,8 @@ function escapeHtml(s) {
 }
 
 // [[label|actionId]]  or  {word}  {word|@key}  {word|tooltip}  {word|tooltip|illustrationId}
-const MARKUP = /\[\[([^\]|]+)\|([^\]]+)\]\]|\{([^|{}]+)(?:\|([^|{}]+))?(?:\|([^|{}]+))?\}/g;
+// ...and [label](https://...) for a link (used on the acknowledgements screen).
+const MARKUP = /\[\[([^\]|]+)\|([^\]]+)\]\]|\{([^|{}]+)(?:\|([^|{}]+))?(?:\|([^|{}]+))?\}|\[([^\[\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
 
 function keywordData(word, tip, illo) {
   if (tip === undefined || tip.startsWith("@")) {
@@ -51,13 +52,16 @@ function keywordData(word, tip, illo) {
   return { tip, illo };
 }
 
-function renderParagraph(text, extraClass = "") {
+// Renders the markup in one paragraph, without the <p> around it.
+function renderInline(text) {
   let html = "";
   let last = 0;
   for (const m of text.matchAll(MARKUP)) {
     html += escapeHtml(text.slice(last, m.index));
-    const [, actLabel, actId, word, tip, illo] = m;
-    if (actLabel) {
+    const [, actLabel, actId, word, tip, illo, linkLabel, linkUrl] = m;
+    if (linkLabel) {
+      html += `<a href="${escapeHtml(linkUrl)}" target="_blank" rel="noopener">${escapeHtml(linkLabel)}</a>`;
+    } else if (actLabel) {
       html += `<button type="button" class="act" data-action="${escapeHtml(actId.trim())}">[${escapeHtml(actLabel)}]</button>`;
     } else {
       const k = keywordData(word, tip?.trim(), illo?.trim());
@@ -72,9 +76,13 @@ function renderParagraph(text, extraClass = "") {
     last = m.index + m[0].length;
   }
   html += escapeHtml(text.slice(last));
+  return html;
+}
+
+function renderParagraph(text, extraClass = "") {
   // "1. ...", "2. ..." become numbered items with a hanging indent.
   if (/^\d+\.\s/.test(text)) extraClass = `${extraClass} numbered`.trim();
-  return `<p${extraClass ? ` class="${extraClass}"` : ""}>${html}</p>`;
+  return `<p${extraClass ? ` class="${extraClass}"` : ""}>${renderInline(text)}</p>`;
 }
 
 // Both return the new <p> elements so they can be typed out.
@@ -690,23 +698,29 @@ function renderAcknowledgements() {
     const h = document.createElement("h3");
     h.textContent = section.heading;
     box.appendChild(h);
-    const ul = document.createElement("ul");
-    for (const item of section.items) {
-      const li = document.createElement("li");
-      if (item.url) {
-        if (item.text) li.append(`${item.text} `);
-        const a = document.createElement("a");
-        a.href = item.url;
-        a.target = "_blank";
-        a.rel = "noopener";
-        a.textContent = item.url;
-        li.appendChild(a);
-      } else {
-        li.textContent = item.text ?? item;
-      }
-      ul.appendChild(li);
+    // `text`: paragraphs with no bullets. `items`: a bulleted list.
+    if (section.text) {
+      box.insertAdjacentHTML("beforeend", section.text.map((t) => renderParagraph(t)).join(""));
     }
-    box.appendChild(ul);
+    if (section.items) {
+      const ul = document.createElement("ul");
+      for (const item of section.items) {
+        const li = document.createElement("li");
+        if (item.url) {
+          if (item.text) li.append(`${item.text} `);
+          const a = document.createElement("a");
+          a.href = item.url;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = item.url;
+          li.appendChild(a);
+        } else {
+          li.innerHTML = renderInline(item.text ?? item);
+        }
+        ul.appendChild(li);
+      }
+      box.appendChild(ul);
+    }
   }
 }
 

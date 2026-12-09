@@ -164,8 +164,10 @@ button {
 }
 
 .ack-list ul { margin: 0; padding-left: 22px; }
+.ack-list p { margin: 0 0 12px; }
+.ack-list p.numbered { padding-left: 3ch; text-indent: -3ch; }
 .ack-list li { margin: 0 0 6px; }
-.ack-list a { color: var(--color-text); text-underline-offset: 4px; overflow-wrap: anywhere; }
+.ack-list a { color: var(--color-text); text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
 .ack-list a:hover, .ack-list a:focus-visible { color: var(--color-hover); }
 
 /* ---------- Image frame ---------- */
