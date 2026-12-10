@@ -74,6 +74,14 @@ function renderInline(text) {
       html += `<button type="button" class="kw" data-tip="${escapeHtml(k.tip)}"${illoAttr}>${escapeHtml(word)}</button>`;
     }
     last = m.index + m[0].length;
+    // Keep punctuation straight after a keyword or link on the same line as it
+    // (otherwise "free seed" can end a line and ". It grows" start the next).
+    const punct = text.slice(last).match(/^[^\s{[]+/);
+    if (punct) {
+      const lastTag = html.lastIndexOf("<button") > html.lastIndexOf("<a ") ? html.lastIndexOf("<button") : html.lastIndexOf("<a ");
+      html = `${html.slice(0, lastTag)}<span class="nowrap">${html.slice(lastTag)}${escapeHtml(punct[0])}</span>`;
+      last += punct[0].length;
+    }
   }
   html += escapeHtml(text.slice(last));
   return html;

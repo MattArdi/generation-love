@@ -254,6 +254,8 @@ button {
   margin: 24px 0 0;
 }
 
+.nowrap { white-space: nowrap; }
+
 /* Yellow keywords: hover for a tooltip, some open an illustration on click. */
 .kw {
   color: var(--color-keyword);
