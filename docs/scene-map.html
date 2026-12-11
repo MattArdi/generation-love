@@ -55,7 +55,8 @@
 
   .row {
     display: grid;
-    grid-template-columns: 1fr 34px 1fr 34px 1fr 34px 1fr;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
     align-items: start;
     margin-bottom: 18px;
   }
@@ -143,7 +144,7 @@
   .sub { margin-top: 6px; }
   .legend { margin: 12px 0 20px; }
   .section { margin: 0 0 10px; }
-  .row { margin-bottom: 8px; }
+  .row { margin-bottom: 24px; }
   .turn { font-size: 22px; margin: -2px 0 8px; }
   .card { padding: 10px 10px 12px; }
   .name { margin: 2px 0 8px; }
@@ -151,6 +152,7 @@
   .exits { font-size: 23px; }
   .endings { gap: 30px; }
   .ending .pic { aspect-ratio: 2.4 / 1; }
+  .card.main .pic { aspect-ratio: 2.2 / 1; }
   .foot { margin-top: 18px; }
 </style>
 </head>
@@ -173,7 +175,6 @@
       <p class="desc">We take the POV of the Green Man as he fixes Auntie Mollie's company incubator, which she needs to fertilize the company seed. Auntie Mollie is running out of money.</p>
       <div class="exits"><span class="g">→ [Continue]: Scene 2</span></div>
     </div>
-    <div class="arrow">→</div>
     <div class="card main">
       <div class="num">SCENE 2</div>
       <div class="name">Sitting on the Porch</div>
@@ -181,15 +182,13 @@
       <p class="desc">Money is short for everyone, and Valley may have to let Auntie Mollie go. The Green Man daydreams about his mother, who went insane, going unprotected into the snowy mountains ringing Valley.</p>
       <div class="exits"><span class="g">→ [Continue]: Scene 3</span></div>
     </div>
-    <div class="arrow">→</div>
     <div class="card main">
       <div class="num">SCENE 3</div>
       <div class="name">Finding the Free Seed</div>
       <img class="pic" src="../public/img/commercial_interior.png" alt="">
-      <p class="desc">Under the floorboards of his house, the Green Man finds a letter from his mother and a packet of free seeds. The incubator detects it and offers to trade it for cash, allowing Valley to survive the winter.</p>
+      <p class="desc">Under the floorboards, the Green Man finds a letter from his mother and a packet of free seeds. The incubator detects it and offers to trade it for cash, allowing Valley to survive the winter.</p>
       <div class="exits"><span class="g">→ [Think About It]: Scene 4</span><br><span class="y">→ [Trade The Seeds]: Ending A</span></div>
     </div>
-    <div class="arrow">→</div>
     <div class="card main">
       <div class="num">SCENE 4</div>
       <div class="name">At the Mountains</div>
@@ -198,7 +197,6 @@
       <div class="exits"><span class="g">→ [Climb the Mountains]: Scene 5</span><br><span class="y">→ [Trade the Seeds]: Ending A</span><br><span class="y">→ [Hide the Seeds]: Ending B</span></div>
     </div>
   </div>
-  <div class="turn">↓ continues on the next row</div>
 
   <div class="row">
     <div class="card main">
@@ -208,7 +206,6 @@
       <p class="desc">The Green Man climbs the mountain, Valley shrinking behind him. His vision darkens, finally collapsing in the snow.</p>
       <div class="exits"><span class="g">→ [Wake Up]: Scene 6</span></div>
     </div>
-    <div class="arrow">→</div>
     <div class="card main">
       <div class="num">SCENE 6</div>
       <div class="name">The Mountain People</div>
@@ -216,7 +213,6 @@
       <p class="desc">The Green Man awakens in a Mountain People tent. He learns his mother has died, but her seed has joined the Mountain People's collection.</p>
       <div class="exits"><span class="g">→ [Continue]: Scene 7</span></div>
     </div>
-    <div class="arrow">→</div>
     <div class="card main">
       <div class="num">SCENE 7</div>
       <div class="name">Mountain People Traditions</div>
@@ -224,16 +220,14 @@
       <p class="desc">The Green Man learns how the Mountain People preserve and sustainably grow their free seed. He has to decide if he wants to stay or return to Valley, bringing back the free seed.</p>
       <div class="exits"><span class="g">→ [Go Home]: Scene 8</span><br><span class="y">→ [Stay]: Ending C</span></div>
     </div>
-    <div class="arrow">→</div>
     <div class="card main">
       <div class="num">SCENE 8</div>
       <div class="name">The Return</div>
       <img class="pic" src="../public/img/commercial_house.webp" alt="">
-      <p class="desc">Returning home, the Green Man is offered a choice: turn in the seed or the company will shut down every incubator in Valley. He has enough seed for every family's spring, but not enough to survive winter.</p>
+      <p class="desc">As the Green Man returns home, the company threatens to shut down every incubator in Valley unless he turns in the free seed. He has enough seed for every family's spring, but not enough to survive winter.</p>
       <div class="exits"><span class="g">→ [Keep the Seed]: Scene 9</span><br><span class="y">→ [Sell the Seeds]: Ending A</span></div>
     </div>
   </div>
-  <div class="turn">↓ continues on the next row</div>
 
   <div class="row">
     <div class="card main">
@@ -243,7 +237,6 @@
       <p class="desc">The company switches off every incubator. The Green Man gives all his free seed to Valley and passes away. He asks to be buried at home.</p>
       <div class="exits"><span class="g">→ [Fruits of His Labour]: Scene 10</span></div>
     </div>
-    <div class="arrow">→</div>
     <div class="card main">
       <div class="num">SCENE 10</div>
       <div class="name">Spring</div>
@@ -251,7 +244,6 @@
       <p class="desc">Valley plants the free seed. The harvests are bountiful. Valley celebrates the Green Man.</p>
       <div class="exits"><span class="g">→ [Coda]: Scene 11</span></div>
     </div>
-    <div class="arrow">→</div>
     <div class="card main">
       <div class="num">SCENE 11</div>
       <div class="name">Grave of the Green Man</div>
@@ -259,7 +251,6 @@
       <p class="desc">At the Green Man's grave, the game turns to the player: real threats to the free right to plant, and what you can do.</p>
       <div class="exits"><span class="g">→ [Ending]: Scene 12</span></div>
     </div>
-    <div class="arrow">→</div>
     <div class="card main final">
       <div class="num">SCENE 12</div>
       <div class="name">Thank You For Playing</div>
@@ -302,7 +293,16 @@
     if (hgt > PAGE_H) {
       map.style.transform = `scale(${PAGE_H / hgt})`;
     } else {
-      map.style.marginTop = `${Math.floor((PAGE_H - hgt) / 2)}px`;
+      const free = Math.floor(PAGE_H - hgt);
+      document.body.dataset.free = String(free);
+      if (location.hash === '#showfree') {
+        const box = document.createElement('div');
+        box.style.cssText = `position:absolute;left:50px;right:50px;top:${Math.ceil(hgt)}px;height:${free - 20}px;border:3px dashed #e0413b;color:#e0413b;font-size:40px;display:flex;align-items:center;justify-content:center;`;
+        box.textContent = `FREE SPACE: ${free} px of 2546 (about ${Math.round(free / 2546 * 297)} mm of A4)`;
+        document.body.appendChild(box);
+      } else {
+        map.style.marginTop = `${Math.floor(free / 2)}px`;
+      }
     }
     document.body.dataset.fit = (PAGE_H / hgt).toFixed(3);
     document.body.dataset.ready = '1';
