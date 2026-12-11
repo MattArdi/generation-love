@@ -68,11 +68,7 @@ function keywordsIn(texts) {
 const sectionRow = (label) => row([cell([para([run(label, { bold: true, caps: true, size: 18, color: C.sectionText, spacing: 30 })], { after: 0, keepNext: true })], { span: 2, fill: C.section })]);
 
 function headerRow(kicker, title, meta, accent) {
-  const kids = [
-    para([run(kicker, { size: 17, color: "A6A6A6", caps: true, spacing: 40 })], { after: 20 }),
-    para([run(title, { size: 30, bold: true, color: accent })], { after: meta ? 40 : 0 }),
-  ];
-  if (meta) kids.push(para([run(meta, { size: 17, color: "C9C9C9" })], { after: 0 }));
+  const kids = [para([run(kicker ? `${kicker} - ${title}` : title, { size: 30, bold: true, color: accent })], { after: 0 })];
   return row([cell(kids, { span: 2, fill: C.dark })], { header: true });
 }
 
@@ -85,7 +81,7 @@ function dialogueRow(items) {
       if (num) kids.push(para(inlineRuns(it.slice(num[0].length)), { numbering: { reference: "numbers-" + numberList(), level: 0 } }));
       else kids.push(para(inlineRuns(it)));
     } else if (it.cue) {
-      kids.push(para([run(it.cue, { italics: true, color: C.cue, size: 19 })], { after: 60 }));
+      continue;
     } else if (it.letter) {
       for (const p of it.letter) kids.push(para(inlineRuns(p, { italics: true }), { indent: { left: 360 } }));
     }
@@ -120,7 +116,6 @@ function interactionRow(items) {
       ? run(`"${it.label}"`, { bold: true, color: C.keyword })
       : run(`[${it.label}]`, { bold: true, color: C.action });
     const r = [label, run(`: ${it.result}`)];
-    if (it.note) r.push(run(` (${it.note})`, { italics: true, color: C.cue }));
     return para(r, { after: i === items.length - 1 ? 0 : 80 });
   });
   return row([cell(kids, { span: 2 })]);
@@ -153,7 +148,7 @@ function tips(texts, extra = {}) {
       if (il.letter) desc.push(...il.letter.map((p) => ({ letterLine: p })));
     } else if (k.tip) desc = [k.tip];
     else desc = ["No tooltip."];
-    out.push({ word: k.word, desc: desc.map(toDescPara) });
+    out.push({ word: k.word, desc: desc.filter((d) => d.type !== "note").map(toDescPara) });
   }
   return out;
 }
@@ -174,7 +169,7 @@ const blocks = [];
 
 // Title screen
 blocks.push(sceneTable({
-  kicker: "Start", title: "Title Screen", meta: meta("none, black screen", MUSIC[story.menuAmbient]),
+  kicker: null, title: "Title Screen", meta: meta("none, black screen", MUSIC[story.menuAmbient]),
   dialogue: [
     { cue: "Shown:" },
     story.title,
@@ -401,12 +396,10 @@ for (const [key, kicker, title, picture, from] of endingInfo) {
 
 // ---------- Acknowledgements: its own design ----------
 const A1 = 2300, A2 = W - A1;
-const ackBorder = { style: BorderStyle.SINGLE, size: 4, color: "E3D3A8" };
-const ackNone = { style: BorderStyle.NONE, size: 0, color: "FFFFFF" };
 const ackCell = (children, o = {}) => new TableCell({
   children, width: { size: o.width, type: WidthType.DXA }, columnSpan: o.span,
   margins: { top: 120, bottom: 120, left: 160, right: 160 },
-  borders: { top: ackNone, left: ackNone, right: ackNone, bottom: o.last ? ackNone : ackBorder },
+  borders,
   shading: o.fill ? { fill: o.fill, type: ShadingType.CLEAR, color: "auto" } : undefined,
   verticalAlign: o.valign,
 });
@@ -425,9 +418,7 @@ function ackContent(section) {
 }
 const ackRows = [
   new TableRow({ tableHeader: true, children: [ackCell([
-    para([run("Screen", { size: 17, color: "5C4300", caps: true, spacing: 40 })], { after: 20 }),
-    para([run("Acknowledgements", { size: 30, bold: true, color: C.dark })], { after: 40 }),
-    para([run(meta("none, black screen", MUSIC[story.menuAmbient]), { size: 17, color: "5C4300" })], { after: 0 }),
+    para([run("Acknowledgements", { size: 30, bold: true, color: C.dark })], { after: 0 }),
   ], { span: 2, width: W, fill: C.yellow })] }),
 ];
 const ackSections = [
@@ -448,22 +439,14 @@ ackSections.forEach((s, i) => {
 });
 const ackTable = new Table({
   width: { size: W, type: WidthType.DXA }, columnWidths: [A1, A2], layout: TableLayoutType.FIXED, rows: ackRows,
-  borders: { top: { style: BorderStyle.SINGLE, size: 12, color: C.yellow }, bottom: { style: BorderStyle.SINGLE, size: 12, color: C.yellow }, left: ackNone, right: ackNone, insideHorizontal: ackBorder, insideVertical: ackNone },
+  borders: { top: border, bottom: border, left: border, right: border, insideHorizontal: border, insideVertical: border },
 });
 
 // ---------- document ----------
-const legend = para([
-  run("Legend: ", { bold: true, size: 19, color: C.grey }),
-  run("keyword", { bold: true, size: 19, color: C.keyword }), run(" = yellow word in the game;  ", { size: 19, color: C.grey }),
-  run("[option]", { bold: true, size: 19, color: C.action }), run(" = clickable option;  ", { size: 19, color: C.grey }),
-  run("grey italics", { italics: true, size: 19, color: C.cue }), run(" = what triggers the next text.", { size: 19, color: C.grey }),
-], { after: 280 });
-
 const body = [
   para([run("SEEDS OF LOVE", { bold: true, size: 40, color: C.action, spacing: 60 })], { after: 40 }),
   para([run("Scene Text Map", { size: 26, color: C.ink })], { after: 40 }),
-  para([run("Matthew Ardian Sugiarto (1008060) for 02.180DH Worldbuilding, Fall'26", { size: 19, color: C.grey })], { after: 160 }),
-  legend,
+  para([run("Matthew Ardian Sugiarto (1008060) for 02.180DH Worldbuilding, Fall'26", { size: 19, color: C.grey })], { after: 280 }),
 ];
 const PAGE = { page: { size: { width: 11906, height: 16838 }, margin: { top: 1440, right: 1440, bottom: 1440, left: 1440 } } };
 const sections = [{ properties: PAGE, children: [...body, blocks[0]] }];
