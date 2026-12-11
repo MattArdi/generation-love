@@ -241,7 +241,7 @@
       <div class="num">SCENE 8</div>
       <div class="name">The Return</div>
       <img class="pic" src="../public/img/commercial_house.webp" alt="">
-      <p class="desc">As the Green Man returns home, the company threatens to shut down every incubator in Valley unless he turns in the free seed. He has enough seed for every family's spring, but not enough to survive winter.</p>
+      <p class="desc">As the Green Man returns home, the company threatens to shut down every incubator unless he turns in the free seed. He has enough seed for every family's spring, but not enough to survive winter.</p>
       <div class="exits"><span class="g">→ [Keep the Seed]: Scene 9</span><br><span class="y">→ [Sell the Seeds]: Ending A</span></div>
     </div>
   </div>
@@ -306,7 +306,14 @@
     const map = document.querySelector('.map');
     const PAGE_H = 2546;
     const setFs = (v) => root.style.setProperty('--fs', `${v}px`);
-    const fits = () => map.getBoundingClientRect().height <= PAGE_H;
+    // Rows 5-8 and 9-12 share one height (the taller of the two), so they look alike.
+    const rows = [...document.querySelectorAll('.row')];
+    const evenRows = () => {
+      rows[1].style.height = rows[2].style.height = '';
+      const m = Math.max(rows[1].offsetHeight, rows[2].offsetHeight);
+      rows[1].style.height = rows[2].style.height = `${m}px`;
+    };
+    const fits = () => { evenRows(); return map.getBoundingClientRect().height <= PAGE_H; };
     let fs = 20;
     setFs(fs);
     while (fs < 60) {
