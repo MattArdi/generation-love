@@ -162,6 +162,15 @@
   .num { font-size: calc(var(--fs) * 1.05); }
   .section { font-size: calc(var(--fs) * 1.4); }
   .row { align-items: stretch; }   /* boxes in a row share the tallest one's height */
+
+  /* Green main path, solid ending outlines */
+  .section.main-title { color: var(--color-green); }
+  .card.main { border: 2px solid var(--color-green); }
+  .card.ending { border: 2px solid var(--color-yellow); }
+
+  /* Section headings use whatever height is left once the text is sized (--sec). */
+  :root { --sec: 1.4; }
+  .section { font-size: calc(var(--fs) * var(--sec)); line-height: 1; }
 </style>
 </head>
 <body>
@@ -173,7 +182,7 @@
     <span><b class="y">→ yellow</b>: ending</span>
   </div>
 
-  <div class="section">MAIN PATH</div>
+  <div class="section main-title">MAIN PATH</div>
 
   <div class="row">
     <div class="card main">
@@ -181,14 +190,14 @@
       <div class="name">Auntie Mollie</div>
       <img class="pic" src="../public/img/commercial_mountain.png" alt="">
       <p class="desc">We take the POV of the Green Man as he fixes Auntie Mollie's company incubator, which she needs to fertilize the company seed. Auntie Mollie is running out of money.</p>
-      <div class="exits"><span class="g">→ [Continue]: Scene 2</span></div>
+      <div class="exits"><span class="g">→ [Go Home]: Scene 2</span></div>
     </div>
     <div class="card main">
       <div class="num">SCENE 2</div>
       <div class="name">Sitting on the Porch</div>
       <img class="pic" src="../public/img/commercial_house.webp" alt="">
       <p class="desc">Money is short for everyone, and Valley may have to let Auntie Mollie go. The Green Man daydreams about his mother, who went insane, going unprotected into the snowy mountains ringing Valley.</p>
-      <div class="exits"><span class="g">→ [Continue]: Scene 3</span></div>
+      <div class="exits"><span class="g">→ [Go Inside]: Scene 3</span></div>
     </div>
     <div class="card main">
       <div class="num">SCENE 3</div>
@@ -219,13 +228,13 @@
       <div class="name">The Mountain People</div>
       <img class="pic" src="../public/img/mountain_people.webp" alt="">
       <p class="desc">The Green Man awakens in a Mountain People tent. He learns his mother has died, but her seed has joined the Mountain People's collection.</p>
-      <div class="exits"><span class="g">→ [Continue]: Scene 7</span></div>
+      <div class="exits"><span class="g">→ [Go Outside]: Scene 7</span></div>
     </div>
     <div class="card main">
       <div class="num">SCENE 7</div>
-      <div class="name">Mountain People Traditions</div>
+      <div class="name">Traditions</div>
       <img class="pic" src="../public/img/mountain_people_dusk.png" alt="">
-      <p class="desc">The Green Man learns how the Mountain People preserve and sustainably grow their free seed. He has to decide if he wants to stay or return to Valley, bringing back the free seed.</p>
+      <p class="desc">The Green Man learns how the Mountain People preserve and sustainably grow their free seed. He has to decide if he wants to stay or return to Valley.</p>
       <div class="exits"><span class="g">→ [Go Home]: Scene 8</span><br><span class="y">→ [Stay]: Ending C</span></div>
     </div>
     <div class="card main">
@@ -305,6 +314,13 @@
       if (!fits()) { setFs(fs); break; }
       fs += 0.5;
     }
+    let sec = 1.4;
+    while (sec < 4) {
+      root.style.setProperty('--sec', String(sec + 0.1));
+      if (!fits()) { root.style.setProperty('--sec', String(sec)); break; }
+      sec += 0.1;
+    }
+    document.body.dataset.sec = sec.toFixed(1);
     const hgt = map.getBoundingClientRect().height;
     const free = Math.floor(PAGE_H - hgt);
     document.body.dataset.fs = String(fs);
