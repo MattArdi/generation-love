@@ -154,6 +154,14 @@
   .ending .pic { aspect-ratio: 2.4 / 1; }
   .card.main .pic { aspect-ratio: 2.2 / 1; }
   .foot { margin-top: 18px; }
+
+  /* ---- Text size: one variable (--fs), raised by the script until the page is full ---- */
+  :root { --fs: 23px; }
+  .desc, .exits { font-size: var(--fs); }
+  .name { font-size: calc(var(--fs) * 1.45); }
+  .num { font-size: calc(var(--fs) * 1.05); }
+  .section { font-size: calc(var(--fs) * 1.4); }
+  .row { align-items: stretch; }   /* boxes in a row share the tallest one's height */
 </style>
 </head>
 <body>
@@ -281,28 +289,33 @@
   <p class="foot">seeds-of-love.elirproject.workers.dev</p>
 </div>
 <script>
-  // Every main-path box the same size: as tall as the tallest one.
+  // Boxes in the same row share a height (the grid stretches them), so a long
+  // description only makes its own row taller. Then the text is made as large as
+  // possible while the whole map still fits one A4-proportioned page (1800 x 2546).
   document.fonts.ready.then(() => {
-    const cards = [...document.querySelectorAll('.card.main')];
-    const tallest = Math.max(...cards.map((c) => c.getBoundingClientRect().height));
-    cards.forEach((c) => { c.style.height = `${Math.ceil(tallest)}px`; });
-    // Fit the whole map on one A4-proportioned page (1800 x 2546).
+    const root = document.documentElement;
     const map = document.querySelector('.map');
     const PAGE_H = 2546;
+    const setFs = (v) => root.style.setProperty('--fs', `${v}px`);
+    const fits = () => map.getBoundingClientRect().height <= PAGE_H;
+    let fs = 20;
+    setFs(fs);
+    while (fs < 60) {
+      setFs(fs + 0.5);
+      if (!fits()) { setFs(fs); break; }
+      fs += 0.5;
+    }
     const hgt = map.getBoundingClientRect().height;
-    if (hgt > PAGE_H) {
-      map.style.transform = `scale(${PAGE_H / hgt})`;
+    const free = Math.floor(PAGE_H - hgt);
+    document.body.dataset.fs = String(fs);
+    document.body.dataset.free = String(free);
+    if (location.hash === '#showfree') {
+      const box = document.createElement('div');
+      box.style.cssText = `position:absolute;left:50px;right:50px;top:${Math.ceil(hgt)}px;height:${Math.max(free - 10, 30)}px;border:3px dashed #e0413b;color:#e0413b;font-size:30px;display:flex;align-items:center;justify-content:center;`;
+      box.textContent = `FREE SPACE: ${free} px`;
+      document.body.appendChild(box);
     } else {
-      const free = Math.floor(PAGE_H - hgt);
-      document.body.dataset.free = String(free);
-      if (location.hash === '#showfree') {
-        const box = document.createElement('div');
-        box.style.cssText = `position:absolute;left:50px;right:50px;top:${Math.ceil(hgt)}px;height:${free - 20}px;border:3px dashed #e0413b;color:#e0413b;font-size:40px;display:flex;align-items:center;justify-content:center;`;
-        box.textContent = `FREE SPACE: ${free} px of 2546 (about ${Math.round(free / 2546 * 297)} mm of A4)`;
-        document.body.appendChild(box);
-      } else {
-        map.style.marginTop = `${Math.floor(free / 2)}px`;
-      }
+      map.style.marginTop = `${Math.floor(free / 2)}px`;
     }
     document.body.dataset.fit = (PAGE_H / hgt).toFixed(3);
     document.body.dataset.ready = '1';
