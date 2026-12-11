@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SEEDS OF LOVE: video cards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../public/css/theme.css">
+<style>
+  /* Cards for the showcase video, in the game's look: 1280 x 720 CSS px, recorded at 1.5x. */
+  html, body { margin: 0; height: 100%; background: var(--color-bg); color: var(--color-text);
+    font-family: var(--font); -webkit-font-smoothing: none; overflow: hidden; }
+  .card { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; text-align: center; opacity: 0; transition: opacity 400ms ease; pointer-events: none; }
+  .card.on { opacity: 1; pointer-events: auto; }
+  .card p { margin: 0; white-space: pre; }
+  .kw { color: var(--color-keyword); }
+  .green { color: var(--color-title); }
+  .dim { color: var(--color-dim); }
+
+  #hook { font-size: 60px; line-height: 1.35; }
+  #title .t { font-size: 104px; letter-spacing: 6px; color: var(--color-title); margin-bottom: 22px; }
+  #title .s { font-size: 36px; line-height: 1.3; }
+  #features { font-size: 50px; line-height: 1.4; }
+  #messages { font-size: 48px; line-height: 1.35; }
+  #messages .block { width: fit-content; text-align: left; }
+  #messages .item { padding-left: 3ch; text-indent: -3ch; margin-left: 2ch; }
+  #messages .head { margin-bottom: 10px; }
+  #qr { font-size: 44px; gap: 22px; }
+  #qr img { width: 300px; height: 300px; image-rendering: pixelated; display: block;
+    opacity: 0; transition: opacity 500ms ease; }
+  #qr img.on { opacity: 1; }
+  #qr .url { font-size: 28px; }
+
+  .tooltip { position: fixed; z-index: 40; max-width: 320px; padding: 8px 12px; text-align: left;
+    background: var(--color-tooltip-bg); color: var(--color-tooltip-text); font-size: 22px;
+    line-height: 1.15; pointer-events: none; }
+  .tooltip[hidden] { display: none; }
+  .kw:hover { text-decoration: underline; text-underline-offset: 4px; }
+</style>
+</head>
+<body>
+
+<!-- Each <p> is typed in turn. data-pause: wait before this paragraph (default: the game's 650 ms). -->
+<section class="card" id="hook">
+  <p><span data-wait="500">what if...</span> all the <span class="kw" data-tip="Commercial seed is Fungusproof®, Quattro-Vita-Enhanced®, and Droughtstrong®. But the storms are something else.">seeds</span> in</p>
+  <p data-pause="0">the world were patented?</p>
+</section>
+
+<section class="card" id="title">
+  <p class="t">SEEDS OF LOVE</p>
+  <p class="s">a minimalist text-game by Matthew Ardian,</p>
+  <p class="s" data-pause="0">for 02.180DH Worldbuilding</p>
+</section>
+
+<section class="card" id="features">
+  <p>12 scenes and 3 endings</p>
+  <p>handwritten text</p>
+  <p>creative commons pixel art</p>
+  <p>DIY game engine</p>
+  <p data-edit="browser|phone|PC">playable on </p>
+</section>
+
+<section class="card" id="messages">
+  <div class="block">
+    <p class="head">key messages</p>
+    <p class="item">1. bringing back &amp; valuing <span class="kw">human</span><br><span class="kw">culture</span> in the face of greed,</p>
+    <p class="item">2. our collective journey to a <span class="kw">free &amp;</span><br><span class="kw">open sourced future</span>.</p>
+  </div>
+</section>
+
+<section class="card" id="qr">
+  <p>scan the QR...</p>
+  <img src="../poster/qr.png" alt="QR code to the game">
+  <p class="green">[PLAY NOW]</p>
+  <p class="url dim" data-pause="300">seeds-of-love.elirproject.workers.dev</p>
+</section>
+
+<div class="tooltip" id="tooltip" hidden></div>
+
+<script>
+// The game's typewriter timing (public/js/main.js).
+const TYPE_MS = 28, PARAGRAPH_PAUSE_MS = 650, START_DELAY_MS = 350;
+const DELETE_MS = 45, EDIT_HOLD_MS = 900;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function textNodes(el) {
+  const out = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  while (w.nextNode()) out.push(w.currentNode);
+  return out;
+}
+
+async function typeCard(card) {
+  const ps = [...card.querySelectorAll("p")];
+  const img = card.querySelector("img");
+  // Empty every paragraph first; each keeps its height so the layout never moves vertically.
+  const items = ps.map((p) => {
+    const nodes = textNodes(p), texts = nodes.map((n) => n.nodeValue);
+    p.style.minHeight = p.offsetHeight + "px";
+    nodes.forEach((n) => { n.nodeValue = ""; });
+    return { p, nodes, texts };
+  });
+  card.classList.add("on");
+  await sleep(START_DELAY_MS + 400);
+  for (const [i, it] of items.entries()) {
+    if (i > 0) await sleep(it.p.dataset.pause !== undefined ? +it.p.dataset.pause : PARAGRAPH_PAUSE_MS);
+    if (img && it.p.classList.contains("green")) { img.classList.add("on"); await sleep(600); }
+    for (const [ni, n] of it.nodes.entries()) {
+      const wait = n.parentElement.dataset?.wait;
+      for (const ch of it.texts[ni]) { n.nodeValue += ch; await sleep(TYPE_MS); }
+      if (wait) await sleep(+wait);
+    }
+    // "playable on browser" -> "phone" -> "PC": type, hold, delete, type the next.
+    if (it.p.dataset.edit) {
+      const words = it.p.dataset.edit.split("|"), n = it.nodes.at(-1);
+      for (const [wi, word] of words.entries()) {
+        for (const ch of word) { n.nodeValue += ch; await sleep(TYPE_MS); }
+        if (wi === words.length - 1) break;
+        await sleep(EDIT_HOLD_MS);
+        for (let k = 0; k < word.length; k++) { n.nodeValue = n.nodeValue.slice(0, -1); await sleep(DELETE_MS); }
+        await sleep(250);
+      }
+    }
+  }
+}
+
+async function hideCard(card) { card.classList.remove("on"); await sleep(450); }
+window.play = async (id) => typeCard(document.getElementById(id));
+window.hide = async (id) => hideCard(document.getElementById(id));
+
+// Tooltips, as in the game: shown under the hovered yellow word.
+const tip = document.getElementById("tooltip");
+document.addEventListener("mouseover", (e) => {
+  const kw = e.target.closest(".kw[data-tip]");
+  if (!kw) return;
+  tip.textContent = kw.dataset.tip;
+  tip.hidden = false;
+  const r = kw.getBoundingClientRect();
+  tip.style.left = Math.min(r.left, innerWidth - tip.offsetWidth - 12) + "px";
+  tip.style.top = r.bottom + 10 + "px";
+});
+document.addEventListener("mouseout", (e) => { if (e.target.closest(".kw[data-tip]")) tip.hidden = true; });
+</script>
+</body>
+</html>
