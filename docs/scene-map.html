@@ -135,6 +135,23 @@
     color: var(--color-dim);
     font-size: 24px;
   }
+
+  /* ---- A4 fit: tighter spacing, then scaled to an exact 1800 x 2546 page (A4 ratio) ---- */
+  body { height: 2546px; overflow: hidden; }
+  .map { padding: 36px 50px 30px; transform-origin: top center; }
+  h1 { font-size: 72px; }
+  .sub { margin-top: 6px; }
+  .legend { margin: 12px 0 20px; }
+  .section { margin: 0 0 10px; }
+  .row { margin-bottom: 8px; }
+  .turn { font-size: 22px; margin: -2px 0 8px; }
+  .card { padding: 10px 10px 12px; }
+  .name { margin: 2px 0 8px; }
+  .desc { font-size: 23px; margin: 10px 0 8px; min-height: 0; }
+  .exits { font-size: 23px; }
+  .endings { gap: 30px; }
+  .ending .pic { aspect-ratio: 2.4 / 1; }
+  .foot { margin-top: 18px; }
 </style>
 </head>
 <body>
@@ -278,6 +295,16 @@
     const cards = [...document.querySelectorAll('.card.main')];
     const tallest = Math.max(...cards.map((c) => c.getBoundingClientRect().height));
     cards.forEach((c) => { c.style.height = `${Math.ceil(tallest)}px`; });
+    // Fit the whole map on one A4-proportioned page (1800 x 2546).
+    const map = document.querySelector('.map');
+    const PAGE_H = 2546;
+    const hgt = map.getBoundingClientRect().height;
+    if (hgt > PAGE_H) {
+      map.style.transform = `scale(${PAGE_H / hgt})`;
+    } else {
+      map.style.marginTop = `${Math.floor((PAGE_H - hgt) / 2)}px`;
+    }
+    document.body.dataset.fit = (PAGE_H / hgt).toFixed(3);
     document.body.dataset.ready = '1';
   });
 </script>
