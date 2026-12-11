@@ -75,10 +75,7 @@ const FR = `${OUT}/frames`;
   on();
   await sleep(300);
   await p.evaluate(() => window.play('hook'));
-  await sleep(700);
-  await hover('#hook .kw', 2500);            // the tooltip, as in the game
-  await glide(1320, 760, 20);
-  await sleep(900);
+  await sleep(2800);
   await p.evaluate(() => window.hide('hook'));
   await card('title', 2400);
   await card('features', 1800);
