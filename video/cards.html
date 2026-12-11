@@ -138,7 +138,9 @@ document.addEventListener("mouseover", (e) => {
   tip.hidden = false;
   const r = kw.getBoundingClientRect();
   tip.style.left = Math.min(r.left, innerWidth - tip.offsetWidth - 12) + "px";
-  tip.style.top = r.bottom + 10 + "px";
+  // Under the whole paragraph block, so the tooltip never hides the next line.
+  const block = kw.closest(".card").querySelectorAll("p");
+  tip.style.top = Math.max(r.bottom, block[block.length - 1].getBoundingClientRect().bottom) + 14 + "px";
 });
 document.addEventListener("mouseout", (e) => { if (e.target.closest(".kw[data-tip]")) tip.hidden = true; });
 </script>

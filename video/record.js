@@ -106,8 +106,15 @@ const FR = `${OUT}/frames`;
   await sleep(1300);
   off();
 
-  // Scene 2 off camera, then Scene 3
+  // Scene 2: the daydream, and what "let go" means
   await choose('Head home.');
+  on();
+  await tap(option('Sit and daydream on the porch.'), 400); await park();
+  await sleep(2600);
+  await hover('#scene-text .kw:text-is("let go")', 2800);
+  await park();
+  off();
+  await skip();
   await choose('Head in.');
   await sleep(400);
   on();
@@ -130,23 +137,33 @@ const FR = `${OUT}/frames`;
   await choose('Climb in hope.');
   await p.waitForSelector(option('Climb.'));
   on();
-  for (let i = 0; i < 3; i++) { await tap(option('Climb.'), 200); await sleep(1100); }
+  for (let i = 0; i < 4; i++) { await tap(option('Climb.'), 200); await sleep(1100); }
   await park(); await sleep(300);
   off();
-  for (let i = 0; i < 5; i++) { await p.locator(option('Climb.')).click(); await sleep(500); await skip(); }
+  for (let i = 0; i < 4; i++) { await p.locator(option('Climb.')).click(); await sleep(500); await skip(); }
   await choose('Wake up.');
-  await choose('Leave the tent.');
+  await p.waitForSelector(option('Leave the tent.'));
 
-  // Scene 7: one season, then winter at dusk
-  await p.waitForSelector(option('Next season.'));
-  for (let i = 0; i < 3; i++) { await p.locator(option('Next season.')).click(); await sleep(400); await skip(); }
+  // Scene 6: the seed ritual, then Scene 7: spring, and winter at dusk
+  on();
+  await hover('#scene-text .kw:text-is("joined our seed")', 2800);
+  await tap(option('Leave the tent.'), 400); await park();
+  await sleep(700); await doneTyping(); await sleep(300);
+  await tap(option('Next season.'), 400); await park();
+  await sleep(3200);
+  off(); await skip();
+  for (let i = 0; i < 2; i++) { await p.locator(option('Next season.')).click(); await sleep(400); await skip(); }
   on();
   await tap(option('Next season.'), 400); await park();
   await sleep(4300);
   off(); await skip();
 
   // Scene 8 off camera, Scene 9 fades to black, Scene 10 in green, Scene 11
-  await choose('Return to Valley.');
+  await p.locator(option('Return to Valley.')).click();
+  await p.waitForFunction(() => document.querySelector('#scene-text').textContent.includes('The incubator is still there'), null, { timeout: 60000 });
+  on();
+  await sleep(6500);
+  off(); await skip();
   await choose('Save for spring.');
   await p.locator(option('Continue.')).click();
   await sleep(700); await skip();
@@ -159,7 +176,11 @@ const FR = `${OUT}/frames`;
   await p.waitForSelector(option("Visit the Green Man's grave."));
   on();
   await tap(option("Visit the Green Man's grave."), 400); await park();
-  await sleep(600); await doneTyping(); await sleep(900);
+  await sleep(600); await doneTyping(); await sleep(700);
+  await tap(option('What do you mean?'), 400); await park();
+  await sleep(600); await doneTyping(); await sleep(700);
+  await tap(option('Show me.'), 400); await park();
+  await sleep(4800);
   off();
   await stopCast();
 
@@ -170,7 +191,7 @@ const FR = `${OUT}/frames`;
   await startCast(); await sleep(500);
   on();
   await sleep(300);
-  await card('messages', 5500);
+  await card('messages', 6500);
   marks.qr = now();
   await p.evaluate(() => window.play('qr'));
   await sleep(12500);
